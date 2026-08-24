@@ -62,6 +62,7 @@ description: "Task list for HU12 — Gerar o fechamento quinzenal"
 
 - [ ] T019 [P] Adicionar logging da geração de fechamento (incluindo itens marcados `PENDENTE`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/fechamento/service/FechamentoService.java`
 - [ ] T020 Executar a validação de [quickstart.md](./quickstart.md) (geração do fechamento, conferência dos totais, tentativa de duplicação, item pendente por falta de tarifa/pedágio)
+- [ ] T021 Mesma tarefa que a T013 de [HU17](../HU17-conferir-corrigir-relatorio-quinzenal/tasks.md#Final-Phase-Polish--Cross-Cutting-Concerns) (não uma tarefa duplicada — só referenciada aqui para quem implementar esta HU não perder a dependência): `FechamentoService` MUST chamar `AjusteViagemService.resolverValorVigente` ao calcular `valorPagamentoEntrega`/`valorReembolsoPedagio` de cada `ItemFechamento`, em vez de usar diretamente os campos brutos do snapshot de `Viagem` — dependência cruzada acrescentada depois que esta HU já existia (ver `data-model.md`, "Dependência cruzada com HU17")
 
 ---
 
@@ -76,7 +77,7 @@ description: "Task list for HU12 — Gerar o fechamento quinzenal"
 
 ### Dependência entre features
 
-Esta HU **não é independente**: T012 chama diretamente `TabelaTarifaService.resolverTarifaAplicavel` ([HU09](../HU09-configurar-tabelas-tarifa/tasks.md), tarefa T008 de lá) e consome os valores de pedágio já resolvidos por `PracaPedagioService` ([HU10](../HU10-cadastrar-pracas-pedagio/tasks.md), tarefas T011/T012 de lá). A Phase 3 desta HU só pode começar depois que HU09 e HU10 estiverem, no mínimo, com seus respectivos Foundational + serviços de resolução (T007 de HU09; T011 de HU10) implementados. A periodicidade do período de fechamento é consumida de HU11 (`PeriodicidadeFechamentoConfigService.periodicidadeVigenteEm`), mas essa integração pode usar o valor default `QUINZENAL` até HU11 estar disponível.
+Esta HU **não é independente**: T012 chama diretamente `TabelaTarifaService.resolverTarifaAplicavel` ([HU09](../HU09-configurar-tabelas-tarifa/tasks.md), tarefa T008 de lá) e consome os valores de pedágio já resolvidos por `PracaPedagioService` ([HU10](../HU10-cadastrar-pracas-pedagio/tasks.md), tarefas T011/T012 de lá). A Phase 3 desta HU só pode começar depois que HU09 e HU10 estiverem, no mínimo, com seus respectivos Foundational + serviços de resolução (T007 de HU09; T011 de HU10) implementados. A periodicidade do período de fechamento é consumida de HU11 (`PeriodicidadeFechamentoConfigService.periodicidadeVigenteEm`), mas essa integração pode usar o valor default `QUINZENAL` até HU11 estar disponível. Depois que [HU17](../HU17-conferir-corrigir-relatorio-quinzenal/tasks.md) existir, T021 (Polish) passa a ser bloqueante para o fechamento refletir ajustes do motorista — não bloqueia a Phase 3 original desta HU, só a integração adicional.
 
 ### Within User Story 1
 
