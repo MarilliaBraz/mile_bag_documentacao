@@ -18,3 +18,13 @@ Retorna o detalhe completo de uma entrega específica, para a tela de detalhe ab
 - **Erros**:
   - `403` — a entrega não pertence ao motorista autenticado.
   - `404` — entrega não encontrada, ou não pertence ao tenant.
+
+## `GET /api/v1/motorista/bdos-disponiveis`
+
+Retorna a lista de BDOs confirmados do tenant do motorista autenticado que ainda não têm motorista responsável (FR-007) — de qualquer `origem` (`FOTO_MANUAL` ou `EMAIL_AUTOMATICO`, RF21). Referenciado a partir de `../../HU02-autoatribuir-entrega/contracts/entrega-api.md` (processo assíncrono de recebimento por e-mail).
+
+- **Request**: sem parâmetros — sempre retorna todos os BDOs disponíveis do tenant do motorista autenticado (sem paginação, mesmo raciocínio de `research.md` seção 2).
+- **Response 200**: `{ bdos: [{ bdoId, origem, bdoNumero, passageiroNome, endereco, etiquetaBagagem, dataCaptura }] }`, ordenado por `dataCaptura` ascendente (ver `data-model.md`, `ItemBdoDisponivel`). Lista sempre visível a qualquer motorista do tenant — não é filtrada por quem a capturou, já que ainda não tem responsável.
+- **Erros**: nenhum esperado além de `401` (não autenticado) — a resposta é sempre `200`, inclusive com lista vazia (Acceptance Scenario 8 do spec).
+
+Autoatribuir um item desta lista usa o mesmo endpoint já definido em HU02: `POST /api/v1/entregas/{bdoId}/autoatribuir` (ver `../../HU02-autoatribuir-entrega/contracts/entrega-api.md`) — esta HU não introduz um endpoint de atribuição próprio.

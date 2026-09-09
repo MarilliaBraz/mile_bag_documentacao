@@ -25,7 +25,7 @@ Liga um BDO confirmado (ver `../HU01-capturar-bdo-por-fotografia/data-model.md`)
 
 | Valor | Quando é produzido | HU responsável |
 |---|---|---|
-| `AGUARDANDO_ATRIBUICAO` | BDO confirmado (HU01), ainda sem motorista | HU01 |
+| `AGUARDANDO_ATRIBUICAO` | BDO confirmado, ainda sem motorista — por fotografia (HU01, via de contingência) ou por e-mail automático (RF21, implementado nesta HU) | HU01 / HU02 |
 | `ATRIBUIDA` | Motorista autoatribui a entrega | HU02 (esta HU) |
 | `EM_ANDAMENTO` | Rota escolhida e trajeto da viagem iniciado (regenerado 2026-09-09; ver HU04) | HU04 |
 | `ENCERRADA_COM_SUCESSO` | Comprovante de entrega (POD) registrado | HU06 |
@@ -33,4 +33,20 @@ Liga um BDO confirmado (ver `../HU01-capturar-bdo-por-fotografia/data-model.md`)
 
 Convenção: valores em `SCREAMING_SNAKE_CASE`, por `mile_bag_audite/CONVENTIONS.md` §4.1 (constantes/enums Java).
 
-**Relacionamentos**: uma Entrega referencia exatamente um BDO (HU01). Recebe, nas próximas HUs, uma Viagem (HU03/HU04) e um Comprovante ou Ocorrência (HU06/HU07).
+**Relacionamentos**: uma Entrega referencia exatamente um BDO (de qualquer origem — HU01 ou o recebimento automático desta HU). Recebe, nas próximas HUs, uma Viagem (HU03/HU04) e um Comprovante ou Ocorrência (HU06/HU07).
+
+## Entidade: BDO (segundo caminho de criação — RF21)
+
+A entidade `BDO` é canônica em `../HU01-capturar-bdo-por-fotografia/data-model.md` (todos os campos, incluindo `origem`). Esta HU não redefine a entidade — apenas implementa o segundo caminho de criação dela, produzido pelo `BdoEmailListener` (ver `research.md` e `plan.md` desta HU):
+
+| Campo | Valor produzido por esta HU |
+|---|---|
+| origem | Sempre `EMAIL_AUTOMATICO` |
+| imagemOriginal | Não se aplica — permanece nulo |
+| camposExtraidos | Preenchidos pelo `BdoTelexParser` (texto estruturado, sem OCR), a partir do corpo do e-mail |
+| statusConferencia | Sempre `confirmado`, diretamente na criação — RN01/RI01 não se aplicam a esta via |
+| dataCaptura | Data/hora de recebimento do e-mail |
+
+**Validações específicas desta via**:
+- Um e-mail só resulta em BDO se todos os campos obrigatórios do telex forem reconhecidos pelo parser; caso contrário, nenhum registro é criado (ver Edge Cases do `spec.md`).
+- Um BDO com `origem = EMAIL_AUTOMATICO` nunca transita por `statusConferencia = pendente` — nasce diretamente `confirmado`.

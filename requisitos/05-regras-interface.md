@@ -4,9 +4,9 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 
 ## RI01 — Tela de conferência obrigatória após OCR
 
-**Descrição:** Após a extração automática dos campos do BDO por OCR, o sistema deve apresentar uma tela de conferência exibindo os valores sugeridos, exigindo confirmação (ou correção) do operador antes de permitir o avanço do fluxo. Não deve existir caminho que salve o registro diretamente a partir do OCR sem essa etapa.
+**Descrição:** Após a extração automática dos campos do BDO por OCR (RF01, via de contingência por fotografia), o sistema deve apresentar uma tela de conferência exibindo os valores sugeridos, exigindo confirmação (ou correção) do operador antes de permitir o avanço do fluxo. Não deve existir caminho que salve o registro diretamente a partir do OCR sem essa etapa. Esta regra não se aplica ao BDO recebido automaticamente por e-mail (RF21, via principal) — ver RN01.
 
-**Origem:** Seção 2.2.1.
+**Origem:** Seção 2.2.1. Escopo restrito à via por OCR (RF01) em sessão de trabalho de 2026-09-09.
 
 ## RI02 — Interface do motorista otimizada para uso em campo
 
@@ -76,9 +76,9 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 
 ## RI13 — Painel de atividades com contador de pendentes e retorno pós-baixa
 
-**Descrição:** A tela inicial da aplicação do motorista deve exibir a lista de entregas autoatribuídas ainda pendentes (RD15), com um contador visível de quantas restam. Ao concluir a baixa de uma entrega — comprovante (HU06) ou ocorrência (HU07) —, a interface deve retornar automaticamente a essa lista, com o contador já atualizado, seguindo o princípio de mínimo de toques (RI02).
+**Descrição:** A tela inicial da aplicação do motorista deve exibir duas listas (RD15): os BDOs disponíveis para autoatribuição e as entregas autoatribuídas ainda pendentes, esta última com um contador visível de quantas restam. Tocar num BDO disponível autoatribui a entrega (RF02) com um toque. Ao concluir a baixa de uma entrega — comprovante (HU06) ou ocorrência (HU07) —, a interface deve retornar automaticamente a essa tela, com o contador já atualizado, seguindo o princípio de mínimo de toques (RI02).
 
-**Origem:** Definida em sessão de trabalho de 2026-09-09, a partir da comparação com o fluxograma do ATIVMOB — ver `evidencias/analise-fluxograma-ativmob.md`.
+**Origem:** Definida em sessão de trabalho de 2026-09-09, a partir da comparação com o fluxograma do ATIVMOB — ver `evidencias/analise-fluxograma-ativmob.md`. Lista de BDOs disponíveis acrescentada na mesma sessão, dependência de RF21.
 
 ## RI14 — Marcos de progresso como ações de um toque
 

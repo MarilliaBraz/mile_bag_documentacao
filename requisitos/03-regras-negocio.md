@@ -2,11 +2,11 @@
 
 Políticas da operação de devolução de bagagens que existem independentemente do software e que o sistema deve fazer cumprir.
 
-## RN01 — Conferência obrigatória dos dados extraídos do BDO
+## RN01 — Conferência obrigatória dos dados extraídos do BDO por fotografia
 
-**Descrição:** O reconhecimento automático (OCR) apenas sugere os valores dos campos do BDO; o operador deve confirmá-los antes que o registro seja considerado válido. Nenhum BDO pode ser processado com base apenas na extração automática, sem conferência humana.
+**Descrição:** O reconhecimento automático por OCR (RF01, via de contingência) apenas sugere os valores dos campos do BDO; o operador deve confirmá-los antes que o registro seja considerado válido. Nenhum BDO capturado por fotografia pode ser processado com base apenas na extração automática, sem conferência humana. **Esta regra não se aplica** ao BDO recebido automaticamente por e-mail (RF21, via principal) — a leitura ali é de texto estruturado, não sujeita ao mesmo risco de erro de reconhecimento de imagem que justifica esta conferência; o motorista ainda vê os dados ao autoatribuir a entrega (RF02), o que funciona como checagem natural.
 
-**Origem:** Seção 2.2.1.
+**Origem:** Seção 2.2.1. Escopo restrito à via por OCR (RF01) em sessão de trabalho de 2026-09-09, quando RF21 passou a existir como via principal sem conferência prévia.
 
 ## RN02 — Pagamento calculado sobre o trajeto real reconstruído da viagem
 

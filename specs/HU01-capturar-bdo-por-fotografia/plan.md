@@ -6,7 +6,7 @@
 
 ## Summary
 
-Captura fotográfica do BDO pelo motorista, com extração automática de campos por OCR e confirmação obrigatória em tela de conferência. Primeira etapa do ciclo de entrega (User Story 1 do spec guarda-chuva).
+Captura fotográfica do BDO pelo motorista, com extração automática de campos por OCR e confirmação obrigatória em tela de conferência. Via de contingência do ciclo de entrega, usada quando o recebimento automático por e-mail (RF21, via principal, ver `../HU02-autoatribuir-entrega/plan.md`) falhar, atrasar, ou não reconhecer o formato do e-mail recebido.
 
 ## Technical Context
 

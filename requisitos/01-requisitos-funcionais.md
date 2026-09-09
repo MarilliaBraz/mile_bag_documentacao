@@ -1,16 +1,16 @@
 # Requisitos Funcionais (RF)
 
-## RF01 — Capturar imagem do BDO
+## RF01 — Capturar imagem do BDO (via de contingência)
 
-**Descrição:** O sistema deve permitir o registro do BDO por fotografia, com extração automática dos campos do padrão WorldTracer por OCR (Tesseract) e tela de conferência obrigatória, na qual o reconhecimento sugere os valores e o operador confirma. A imagem original deve ser anexada ao registro como prova documental.
+**Descrição:** O sistema deve permitir o registro do BDO por fotografia, com extração automática dos campos do padrão WorldTracer por OCR (Tesseract) e tela de conferência obrigatória, na qual o reconhecimento sugere os valores e o operador confirma. A imagem original deve ser anexada ao registro como prova documental. Esta é a via de contingência do sistema: o motorista deve poder capturar o BDO por fotografia a qualquer momento, mesmo quando o BDO correspondente já deveria ter chegado automaticamente por e-mail (RF21) e, por algum motivo, não apareceu no sistema — sem essa via, uma falha do RF21 pararia a operação do motorista em campo.
 
-**Origem:** Seções 2.2.1 e 3.6 (RF01).
+**Origem:** Seções 2.2.1 e 3.6 (RF01). Reclassificada como via de contingência em sessão de trabalho de 2026-09-09, quando RF21 (recebimento automático por e-mail) passou a ser a via principal.
 
 ## RF02 — Autoatribuir a entrega
 
-**Descrição:** O motorista deve poder atribuir a si mesmo a entrega no momento da captura fotográfica do BDO.
+**Descrição:** O motorista deve poder atribuir a si mesmo uma entrega a partir de um BDO já disponível no sistema — seja um BDO recém-capturado por fotografia (RF01), seja um BDO recebido automaticamente por e-mail (RF21) e ainda sem motorista responsável.
 
-**Origem:** Seções 2.2.3 e 3.6 (RF02).
+**Origem:** Seções 2.2.3 e 3.6 (RF02). Descrição desacoplada de "momento da captura fotográfica" em 2026-09-09, para cobrir também a autoatribuição a partir de BDOs recebidos por RF21.
 
 ## RF03 — Calcular e recalcular a rota da entrega
 
@@ -104,9 +104,9 @@
 
 ## RF18 — Visualizar o painel de entregas do dia
 
-**Descrição:** O sistema deve exibir ao motorista uma lista com todas as suas entregas autoatribuídas (RF02) ainda não encerradas, com um contador visível de quantas restam pendentes. O motorista deve poder abrir o detalhe de qualquer entrega da lista e, ao concluir a baixa (comprovante ou ocorrência), retornar automaticamente a ela. O sistema não define nem otimiza automaticamente a ordem de execução entre as entregas listadas.
+**Descrição:** O sistema deve exibir ao motorista um painel com duas listas: (a) os BDOs recebidos e ainda sem motorista responsável, disponíveis para autoatribuição (RF02/RF21); e (b) todas as suas entregas já autoatribuídas (RF02) ainda não encerradas, com um contador visível de quantas restam pendentes. O motorista deve poder abrir o detalhe de qualquer entrega da lista (b) e, ao concluir a baixa (comprovante ou ocorrência), retornar automaticamente a ela. O sistema não define nem otimiza automaticamente a ordem de exibição ou de execução em nenhuma das duas listas.
 
-**Origem:** Definida em sessão de trabalho de 2026-09-09, a partir da comparação do ciclo de trabalho do motorista com o fluxograma do app atual (ATIVMOB) — ver `evidencias/analise-fluxograma-ativmob.md` — e da oportunidade já registrada em `evidencias/analise-oportunidades.md` §2.3. **Atenção de escopo:** este requisito é uma visão agregada das entregas já autoatribuídas individualmente pelo motorista (RF02) — não introduz roteirização automática nem otimização de múltiplas paradas, que permanece excluída pela RN12.
+**Origem:** Definida em sessão de trabalho de 2026-09-09, a partir da comparação do ciclo de trabalho do motorista com o fluxograma do app atual (ATIVMOB) — ver `evidencias/analise-fluxograma-ativmob.md` — e da oportunidade já registrada em `evidencias/analise-oportunidades.md` §2.3. **Atenção de escopo:** este requisito é uma visão agregada das entregas já autoatribuídas individualmente pelo motorista (RF02), mais os BDOs ainda não atribuídos por ninguém — não introduz roteirização automática nem otimização de múltiplas paradas, que permanece excluída pela RN12; a lista (a) foi acrescentada em 2026-09-09, quando RF21 passou a gerar BDOs sem motorista responsável, sem um "momento de captura" do próprio motorista para disparar a autoatribuição.
 
 ## RF19 — Registrar marcos de progresso da entrega em campo
 
@@ -119,3 +119,9 @@
 **Descrição:** O sistema deve exibir, na tela da entrega, uma opção que inicia uma ligação telefônica direta ao passageiro, usando o telefone capturado no BDO (RD02).
 
 **Origem:** Definida em sessão de trabalho de 2026-09-09, a partir do print real da tela "Preencher" do ATIVMOB (`evidencias/analise-fluxograma-ativmob.md` §3.4), a pedido da administração/product owner.
+
+## RF21 — Receber o BDO automaticamente por e-mail
+
+**Descrição:** O sistema deve monitorar uma caixa de entrada de e-mail própria de cada tenant (endereço dedicado, self-hosted — mesma infraestrutura de e-mail de RF17/HU18, ex.: `bdo-{tenantId}@recebimento.<domínio-da-plataforma>`), extraindo os campos do BDO a partir do conteúdo recebido (o telex do WorldTracer, em formato de texto estruturado) e registrando automaticamente um BDO no sistema, sem exigir fotografia do motorista (RF01) nem a tela de conferência (RN01/RI01, que continuam existindo, mas escopadas apenas à via por OCR). É a via principal de entrada do BDO no sistema; RF01 é a via de contingência para quando esta via falhar, atrasar, ou o e-mail recebido não estiver no formato esperado.
+
+**Origem:** Definida em sessão de trabalho de 2026-09-09, a pedido da administração/product owner, a partir da confirmação de que, na operação real (Pack & Go/ATIVMOB), o BDO já chega automaticamente ao e-mail do tenant e é cadastrado por API — não apenas impresso no balcão, como o TAP original (seção 1.2) assumia. Ver `evidencias/Projeto_de_software_-_ADS_com_TAP.md`, seções 1.2, 1.4 e 2.1, revisadas na mesma sessão. **Atenção de escopo:** o e-mail é recebido na caixa de entrada do próprio tenant (canal que ele já controla hoje, fora do sistema) — o sistema apenas automatiza a leitura desse canal já existente; isso não constitui integração eletrônica direta com os sistemas da companhia aérea, que permanece excluída por RN12.

@@ -23,7 +23,7 @@ Do ponto de vista da área de conhecimento, o estudo situa-se no campo da Engenh
 
 ### 1.2 Problema
 
-No cenário brasileiro, a ordem de entrega chega à empresa terceirizada em papel: um telex do WorldTracer impresso no balcão da companhia aérea, conhecido no setor como BDO (Baggage Delivery Order). A partir daí, a operação é conduzida com planilhas eletrônicas, mensagens instantâneas e anotações manuais. Os dados do passageiro e o endereço são redigitados; a quilometragem é consultada avulsamente em aplicativos de mapa; o comprovante de entrega circula como fotografia solta em grupos de mensagem; e a apuração do que se deve pagar a cada motorista é remontada manualmente ao final de cada período.
+No cenário brasileiro, a ordem de entrega chega à empresa terceirizada por dois canais: o telex do WorldTracer, enviado por e-mail à caixa de entrada da própria empresa, e o mesmo documento impresso no balcão da companhia aérea, conhecido no setor como BDO (Baggage Delivery Order), o impresso funciona, na prática, como confirmação física e reforço para quando o canal digital falha ou atrasa. Mesmo quando o BDO já chega digitalizado por e-mail, nenhuma ferramenta hoje disponível o registra automaticamente: alguém da equipe ainda lê o e-mail e digita os dados manualmente. A partir daí, a operação é conduzida com planilhas eletrônicas, mensagens instantâneas e anotações manuais. Os dados do passageiro e o endereço são redigitados; a quilometragem é consultada avulsamente em aplicativos de mapa; o comprovante de entrega circula como fotografia solta em grupos de mensagem; e a apuração do que se deve pagar a cada motorista é remontada manualmente ao final de cada período.
 
 Três consequências decorrem desse arranjo. A primeira é o retrabalho e o erro na entrada de dados, que se propagam até a prestação de contas à companhia aérea. A segunda é a ausência de rastreabilidade do cálculo: como a quilometragem usada no pagamento não fica registrada junto à viagem, a divergência entre o valor apurado pela empresa e o esperado pelo motorista é recorrente e insolúvel. A terceira é a fragilidade da prova de entrega, exigida pela contratante em caso de contestação e cada vez mais relevante diante da Resolução 753 da IATA, que determina o rastreamento da bagagem em todas as etapas, inclusive na devolução ao passageiro.
 
@@ -55,7 +55,7 @@ A escolha do tema se justifica pela distância entre as ferramentas hoje dispon�
 
 No mercado nacional já existe o AtivMob, plataforma de registro e gestão de atividades em campo (entregas, coletas, visitas e inspeções) efetivamente utilizada por empresas que prestam o serviço de devolução de bagagens. Trata-se de solução madura na camada de campo: caixa de atividades do motorista, rastreamento em tempo real, foto de comprovante na baixa, registro de ocorrências, formulários configuráveis e vínculo do usuário por convite do administrador. No plano internacional, a SITA oferece o WorldTracer Bag Delivery Service, que recebe eletronicamente a ordem de entrega da companhia aérea e mantém aplicativo do motorista com assinatura de recebimento.
 
-Nenhuma das duas soluções, contudo, cobre o trecho aqui delimitado de ponta a ponta. O WorldTracer BDS pressupõe integração eletrônica com a companhia aérea, condição que raramente se verifica na relação com o pequeno operador brasileiro, que continua recebendo o BDO impresso. O AtivMob, por ser uma plataforma horizontal de atividades, não interpreta o telex do WorldTracer, não conhece a figura da bagagem carona, não aplica tabelas de tarifa negociadas caso a caso e não produz o fechamento financeiro do período. O resultado prático é conhecido: a empresa digitaliza a etapa de campo e mantém, em paralelo, as mesmas planilhas de sempre para a etapa documental e financeira.
+Nenhuma das duas soluções, contudo, cobre o trecho aqui delimitado de ponta a ponta. O WorldTracer BDS pressupõe integração eletrônica direta com o sistema da companhia aérea, condição que raramente se verifica na relação com o pequeno operador brasileiro: ele recebe o BDO passivamente, por e-mail ou impresso no balcão, sem acesso à API da companhia aérea. O AtivMob, por ser uma plataforma horizontal de atividades, não interpreta o telex do WorldTracer nem lê automaticamente o e-mail em que ele chega, não conhece a figura da bagagem carona, não aplica tabelas de tarifa negociadas caso a caso e não produz o fechamento financeiro do período. O resultado prático é conhecido: a empresa digitaliza a etapa de campo e mantém, em paralelo, as mesmas planilhas de sempre para a etapa documental e financeira.
 
 A originalidade da proposta está no recorte e no modelo de entrega. No recorte, porque o Milebag não pretende ser mais um gestor genérico de atividades, e sim um sistema verticalizado no domínio da bagagem irregular, aderente ao documento que a companhia aérea de fato entrega ao operador no Brasil. No modelo, porque a arquitetura multi-tenant permite que empresas de pequeno e médio porte (justamente as que não sustentariam uma implantação dedicada) assinem o serviço e comecem a operar em poucas horas, compartilhando a mesma infraestrutura sem compartilhar dados. A atualidade do tema, por fim, é reforçada pela exigência regulatória de rastreamento da devolução e pela consolidação do modelo SaaS como forma predominante de distribuição de software corporativo.
 
@@ -71,7 +71,7 @@ Quanto à natureza, a pesquisa é aplicada; quanto aos objetivos, exploratória 
 
 O processo em estudo começa quando a companhia aérea localiza a bagagem irregular, confirma sua chegada ao aeroporto de destino e a libera para devolução, emitindo o BDO. A partir desse ponto, a empresa terceirizada assume a responsabilidade operacional: retira as malas, organiza as rotas do dia, executa os deslocamentos, entrega ao passageiro e devolve à contratante a comprovação do serviço prestado.
 
-Hoje, esse trecho é conduzido sem sistema próprio. O documento é fotografado ou anotado, os endereços são digitados em planilhas, as rotas são montadas pela experiência do motorista e os comprovantes trafegam por aplicativos de mensagem. Parte das empresas do setor já adota o AtivMob para padronizar a baixa da atividade e o rastreamento em campo, o que resolve a visibilidade da execução, mas mantém intactos os dois gargalos administrativos: a entrada dos dados do BDO continua manual e a apuração do pagamento permanece fora do sistema.
+Hoje, esse trecho é conduzido sem sistema próprio. O BDO chega por e-mail à caixa de entrada da empresa terceirizada e, em paralelo ou como reforço, impresso no balcão do aeroporto, mas em nenhum dos dois casos os dados são aproveitados automaticamente: alguém ainda lê o e-mail ou o papel e digita os campos em planilhas. Os endereços são digitados em planilhas, as rotas são montadas pela experiência do motorista e os comprovantes trafegam por aplicativos de mensagem. Parte das empresas do setor já adota o AtivMob para padronizar a baixa da atividade e o rastreamento em campo, o que resolve a visibilidade da execução, mas mantém intactos os dois gargalos administrativos: a entrada dos dados do BDO continua manual, mesmo quando o documento já chega em formato digital, e a apuração do pagamento permanece fora do sistema.
 
 Não existe, nesse cenário, um registro único e auditável que ligue o documento emitido pela companhia aérea, o percurso efetivamente realizado, a prova de entrega e o valor pago ao motorista. É essa cadeia que o projeto se propõe a fechar.
 
@@ -79,7 +79,7 @@ Não existe, nesse cenário, um registro único e auditável que ligue o documen
 
 #### 2.2.1 Digitalizar a entrada da ordem de entrega
 
-Substituir a digitação pela captura fotográfica do BDO com extração automática dos campos do padrão WorldTracer, mantendo tela de conferência obrigatória (o reconhecimento sugere, o operador confirma) e preservando a imagem original anexada ao registro como prova documental.
+Substituir a digitação manual por duas vias complementares: o recebimento automático do BDO por e-mail, via principal, que lê o telex do WorldTracer diretamente da caixa de entrada de cada empresa assinante e registra a entrega sem exigir conferência prévia; e a captura fotográfica do BDO com extração automática dos campos por reconhecimento óptico de caracteres, via de contingência para quando o recebimento automático falhar ou atrasar, mantendo tela de conferência obrigatória (o reconhecimento sugere, o operador confirma) e preservando a imagem original anexada ao registro como prova documental.
 
 #### 2.2.2 Tornar o cálculo do pagamento auditável
 
@@ -87,7 +87,7 @@ Reconstruir, ao longo da execução da viagem, o trajeto real percorrido (cálcu
 
 #### 2.2.3 Dar autonomia operacional ao motorista
 
-Permitir a autoatribuição do BDO no momento da fotografia, a escolha entre as rotas alternativas sugeridas pelo serviço de mapas ou o traçado de rota própria, e o registro de ocorrências padronizadas quando a entrega não se concretiza.
+Permitir a autoatribuição de qualquer BDO disponível (recém-fotografado pelo próprio motorista ou já recebido automaticamente por e-mail), a escolha entre as rotas alternativas sugeridas pelo serviço de mapas ou o traçado de rota própria, e o registro de ocorrências padronizadas quando a entrega não se concretiza.
 
 #### 2.2.4 Comprovar a entrega ao passageiro
 
@@ -105,8 +105,8 @@ O levantamento identificou três categorias de solução concorrentes ou parcial
 
 | Característica | AtivMob | WorldTracer BDS (SITA) | Milebag (proposto) |
 |---|---|---|---|
-| Origem da ordem de serviço | Cadastro manual ou integração pontual | Integração eletrônica com a cia. aérea | Foto do BDO impresso com OCR |
-| Leitura do telex WorldTracer | Não possui | Não se aplica (dado nativo) | Sim, com conferência assistida |
+| Origem da ordem de serviço | Cadastro manual ou integração pontual | Integração eletrônica com a cia. aérea | E-mail automático (leitura do telex); foto com OCR como contingência |
+| Leitura do telex WorldTracer | Não possui | Não se aplica (dado nativo) | Sim: automática por e-mail (sem conferência) ou por foto (com conferência assistida) |
 | Verticalização no domínio bagagem | Não (plataforma horizontal) | Sim | Sim |
 | Rastreamento em tempo real | Sim | Sim | Sim |
 | Comprovante de entrega (POD) | Sim | Sim | Sim, com foto e geolocalização |
@@ -187,7 +187,7 @@ Não integram esta versão: integração eletrônica direta com os sistemas das 
 
 O extravio temporário de bagagens é ocorrência rotineira no transporte aéreo. Quando a mala não embarca no mesmo voo do passageiro, a companhia aérea registra a irregularidade no WorldTracer, sistema padrão da IATA, e assume a obrigação de devolvê-la no endereço indicado. Localizada e liberada a bagagem, a devolução domiciliar é executada por empresas terceirizadas, que mantêm motoristas em base nos aeroportos e operam sob contrato com uma ou mais companhias.
 
-No cenário brasileiro, a ordem de entrega chega à empresa terceirizada em papel: um telex do WorldTracer impresso no balcão da companhia aérea, conhecido no setor como BDO (Baggage Delivery Order). A partir daí, a operação é conduzida com planilhas eletrônicas, mensagens instantâneas e anotações manuais. Os dados do passageiro e o endereço são redigitados; a quilometragem é consultada avulsamente em aplicativos de mapa; o comprovante de entrega circula como fotografia solta em grupos de mensagem; e a apuração do que se deve pagar a cada motorista é remontada manualmente ao final de cada período.
+No cenário brasileiro, a ordem de entrega chega à empresa terceirizada por dois canais: o telex do WorldTracer, enviado por e-mail à caixa de entrada da própria empresa, e o mesmo documento impresso no balcão da companhia aérea, conhecido no setor como BDO (Baggage Delivery Order), o impresso funciona, na prática, como confirmação física e reforço para quando o canal digital falha ou atrasa. Mesmo quando o BDO já chega digitalizado por e-mail, nenhuma ferramenta hoje disponível o registra automaticamente: alguém da equipe ainda lê o e-mail e digita os dados manualmente. A partir daí, a operação é conduzida com planilhas eletrônicas, mensagens instantâneas e anotações manuais. Os dados do passageiro e o endereço são redigitados; a quilometragem é consultada avulsamente em aplicativos de mapa; o comprovante de entrega circula como fotografia solta em grupos de mensagem; e a apuração do que se deve pagar a cada motorista é remontada manualmente ao final de cada período.
 
 Desse arranjo decorrem o retrabalho e o erro na entrada de dados, a ausência de rastreabilidade do cálculo do pagamento e a fragilidade da prova de entrega, exigida pela contratante em caso de contestação e cada vez mais relevante diante da Resolução 753 da IATA. Soma-se a isso o problema de acesso à tecnologia: as empresas que executam esse serviço no Brasil são, em sua maioria, de pequeno e médio porte, sem estrutura de tecnologia da informação própria, para as quais soluções instaladas individualmente são economicamente inviáveis. O projeto Milebag propõe uma aplicação web em modelo SaaS multi-tenant que digitaliza esse trecho de última milha, ligando o documento emitido pela companhia aérea ao pagamento do motorista dentro de um mesmo sistema.
 
@@ -243,8 +243,8 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 
 | ID | Requisito | Descrição |
 |---|---|---|
-| RF01 | Capturar imagem do BDO | O sistema deverá permitir o registro do BDO por fotografia, com extração automática dos campos do padrão WorldTracer e tela de conferência obrigatória. |
-| RF02 | Autoatribuir a entrega | O motorista deverá poder atribuir a si a entrega no momento da captura do documento. |
+| RF01 | Capturar imagem do BDO (via de contingência) | O sistema deverá permitir o registro do BDO por fotografia, com extração automática dos campos do padrão WorldTracer e tela de conferência obrigatória, para quando o recebimento automático (RF21) falhar ou atrasar. |
+| RF02 | Autoatribuir a entrega | O motorista deverá poder atribuir a si mesmo qualquer BDO disponível (recém-capturado por fotografia ou já recebido automaticamente por e-mail, RF21). |
 | RF03 | Calcular a rota da entrega | O sistema deverá calcular distância, tempo e trechos com pedágio por meio de serviço de rotas de código aberto sobre dados do OpenStreetMap, permitindo a escolha de rota alternativa ou o traçado de rota própria. |
 | RF04 | Registrar o trajeto real da viagem | O sistema deverá permitir o recálculo livre da rota durante a execução e registrar o trajeto percorrido (cálculos de rota e checkpoints de GPS), consolidando quilometragem e pedágios no encerramento como base do pagamento. |
 | RF05 | Vincular bagagem carona | O sistema deverá permitir vincular bagagens adicionais a uma entrega principal, remunerando apenas a quilometragem complementar. |
@@ -451,8 +451,8 @@ Lista os requisitos funcionais e não funcionais do sistema, seguidos das histó
 
 | ID | Requisito | Descrição |
 |---|---|---|
-| RF01 | Capturar imagem do BDO | Registrar o BDO por fotografia, com extração automática dos campos do padrão WorldTracer por OCR (Tesseract) e tela de conferência obrigatória, na qual o reconhecimento sugere os valores e o operador confirma. A imagem original fica anexada ao registro como prova documental. |
-| RF02 | Autoatribuir a entrega | Permitir que o motorista atribua a si mesmo a entrega no momento da captura fotográfica do BDO. |
+| RF01 | Capturar imagem do BDO (via de contingência) | Registrar o BDO por fotografia, com extração automática dos campos do padrão WorldTracer por OCR (Tesseract) e tela de conferência obrigatória, na qual o reconhecimento sugere os valores e o operador confirma. A imagem original fica anexada ao registro como prova documental. Via de contingência, usada quando RF21 falhar ou atrasar. |
+| RF02 | Autoatribuir a entrega | Permitir que o motorista atribua a si mesmo qualquer BDO disponível no sistema (recém-capturado por fotografia, RF01, ou já recebido automaticamente por e-mail, RF21, e ainda sem motorista responsável). |
 | RF03 | Calcular a rota da entrega | Calcular distância, tempo estimado e trechos com pedágio por serviço de rotas de código aberto (Valhalla ou OSRM) sobre dados do OpenStreetMap, permitindo escolher entre rotas alternativas ou traçar rota própria. |
 | RF04 | Registrar o trajeto real da viagem | O sistema deve permitir que o motorista recalcule a rota quantas vezes forem necessárias durante a execução da viagem, sem bloqueio prévio. Cada cálculo de rota utilizado fica registrado com data e hora e, junto aos marcos de progresso e às coordenadas do comprovante final ou ocorrência, forma uma sequência de checkpoints que reconstrói o trajeto realmente percorrido. O valor de quilometragem, pedágio e tempo usado como base do pagamento é sempre calculado a partir dessa sequência registrada, nunca de um valor único travado no início da viagem. |
 | RF05 | Vincular bagagem carona | Permitir vincular bagagens adicionais a uma entrega principal, remunerando apenas a quilometragem complementar. |
@@ -467,6 +467,9 @@ Lista os requisitos funcionais e não funcionais do sistema, seguidos das histó
 | RF14 | Sincronizar dados capturados offline | Sincronizar automaticamente, ao restabelecer a conectividade, os dados capturados offline pela aplicação do motorista (BDOs, rotas, comprovantes e ocorrências). |
 | RF15 | Emitir relatórios com identidade visual por tenant | Gerar os relatórios do fechamento periódico (PDF) com a identidade visual configurada por cada tenant. |
 | RF16 | Emitir relatório de conferência quinzenal do motorista | Permitir que o motorista visualize, imprima e corrija (com justificativa obrigatória) os dados usados no cálculo do seu pagamento em cada entrega do período. |
+| RF21 | Receber o BDO automaticamente por e-mail | Monitorar uma caixa de entrada própria de cada tenant, extrair os campos do BDO a partir do telex do WorldTracer recebido e registrar a entrega automaticamente, sem exigir fotografia nem conferência prévia. Via principal de entrada do BDO; RF01 é a contingência. |
+
+**Nota (2026-09-09):** esta tabela ainda não inclui RF17-RF20 (mensageria, painel de entregas do dia, marcos de progresso, ligação direta ao passageiro; ver `HUs/README.md`), definidos em sessões de trabalho anteriores a esta atualização e fora do pedido desta sessão (que tratou especificamente das seções 1, 2 e do recebimento do BDO). Fica como pendência avaliar se devem ser incluídos aqui.
 
 ### 5.2 Requisitos não funcionais (RNF)
 
@@ -491,8 +494,8 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 
 | HU | Título | Persona | Requisito(s) |
 |---|---|---|---|
-| HU01 | Capturar o BDO por fotografia | Motorista | RF01 |
-| HU02 | Autoatribuir a entrega | Motorista | RF02 |
+| HU01 | Capturar o BDO por fotografia (via de contingência) | Motorista | RF01 |
+| HU02 | Autoatribuir a entrega | Motorista | RF02, RF21 |
 | HU03 | Calcular e recalcular a rota da entrega | Motorista | RF03 |
 | HU04 | Iniciar a viagem e registrar o trajeto real | Motorista | RF04 |
 | HU05 | Vincular bagagem carona à entrega | Motorista | RF05 |
@@ -501,7 +504,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 | HU08 | Operar offline e sincronizar automaticamente | Motorista | RF14, RNF02 |
 | HU17 | Conferir e corrigir meu relatório quinzenal | Motorista | RF16, RN13 |
 | HU18 | Trocar mensagens com o passageiro | Motorista | RF17, RD02, RD14, RI12 |
-| HU19 | Visualizar o painel de entregas do dia | Motorista | RF18, RD15, RI13 |
+| HU19 | Visualizar o painel de entregas do dia | Motorista | RF18, RD15, RI13, RF21 |
 | HU20 | Registrar marcos de progresso da entrega em campo | Motorista | RF19, RD05, RI14 |
 | HU21 | Ligar diretamente para o passageiro | Motorista | RF20, RD02, RI15 |
 | HU09 | Configurar tabelas de tarifa | Administrador do tenant | RF08 |
@@ -515,27 +518,30 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 
 #### 5.3.1 Motorista
 
-**HU01: Capturar o BDO por fotografia**
+**HU01: Capturar o BDO por fotografia (via de contingência)**
 
-**Como** motorista, **eu quero** fotografar o BDO recebido da companhia aérea, **para que** os dados da entrega sejam registrados no sistema sem que eu precise digitá-los.
+**Como** motorista, **eu quero** fotografar o BDO recebido da companhia aérea quando ele não tiver chegado automaticamente no sistema, **para que** eu não fique parado em campo esperando uma falha do recebimento automático (RF21) ser corrigida.
 
 *Requisito(s) relacionado(s):* RF01
 
 *Critérios de aceite:*
+- Devo poder fotografar um BDO a qualquer momento, mesmo sem saber se ele já chegou automaticamente por e-mail (RF21).
 - Ao fotografar o BDO, o sistema deve extrair automaticamente os campos do padrão WorldTracer por OCR.
-- Antes de confirmar o registro, devo ver uma tela de conferência com os valores sugeridos pelo OCR, podendo corrigi-los (RI01, RN01).
+- Antes de confirmar o registro, devo ver uma tela de conferência com os valores sugeridos pelo OCR, podendo corrigi-los (RI01, RN01): conferência exclusiva desta via; o BDO recebido automaticamente (RF21) não passa por ela.
 - A imagem original do BDO deve ficar anexada ao registro como prova documental (RD02).
 - O registro só é salvo após minha confirmação explícita na tela de conferência.
 
 **HU02: Autoatribuir a entrega**
 
-**Como** motorista, **eu quero** atribuir a mim mesmo a entrega no momento em que capturo o BDO, **para que** eu assuma a responsabilidade pela entrega sem depender de distribuição manual pelo back-office.
+**Como** motorista, **eu quero** atribuir a mim mesmo uma entrega a partir de um BDO disponível no sistema, seja um que acabei de fotografar ou um que já chegou automaticamente por e-mail, **para que** eu assuma a responsabilidade pela entrega sem depender de distribuição manual pelo back-office, e sem precisar fotografar um documento que a empresa já recebeu digitalmente.
 
-*Requisito(s) relacionado(s):* RF02
+*Requisito(s) relacionado(s):* RF02, RF21
 
 *Critérios de aceite:*
-- A opção de autoatribuição deve estar disponível imediatamente após a confirmação do BDO na tela de conferência (HU01).
-- Uma vez autoatribuída, a entrega passa a constar na minha lista de entregas em andamento.
+- A opção de autoatribuição deve estar disponível imediatamente após a confirmação do BDO na tela de conferência, quando eu tiver acabado de fotografar um (HU01).
+- Devo também poder autoatribuir a mim mesmo qualquer BDO que já esteja no sistema e ainda sem motorista responsável, inclusive um recebido automaticamente por e-mail (RF21), a partir da lista de BDOs disponíveis do painel (HU19).
+- Ao autoatribuir um BDO recebido por e-mail, devo ver os mesmos dados que veria na tela de conferência de HU01, mas sem precisar confirmar ou corrigir nada: esse BDO não passa pela conferência de HU01.
+- Uma vez autoatribuída, a entrega passa a constar na minha lista de entregas em andamento (HU19), e some da lista de BDOs disponíveis para outros motoristas.
 
 **HU03: Calcular e recalcular a rota da entrega**
 
@@ -634,16 +640,18 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 
 **HU19: Visualizar o painel de entregas do dia**
 
-**Como** motorista, **eu quero** ver todas as minhas entregas do dia ainda pendentes numa única lista, com um contador de quantas restam, **para que** eu saiba quanto trabalho falta e possa navegar entre elas sem perder o contexto.
+**Como** motorista, **eu quero** ver os BDOs disponíveis para eu atribuir a mim mesmo e todas as minhas entregas do dia ainda pendentes, numa única tela, com um contador de quantas restam, **para que** eu saiba o que já posso pegar para entregar e quanto trabalho falta, sem precisar fotografar um BDO que a empresa já recebeu digitalmente.
 
-*Requisito(s) relacionado(s):* RF18, RD15, RI13
+*Requisito(s) relacionado(s):* RF18, RD15, RI13, RF21
 
 *Critérios de aceite:*
-- A lista deve exibir todas as entregas autoatribuídas a mim (HU02) que ainda não foram encerradas com comprovante (HU06) ou ocorrência (HU07), incluindo bagagens carona vinculadas (HU05).
-- Um contador visível deve mostrar quantas entregas restam pendentes, decrementando a cada baixa registrada.
-- A partir da lista, devo poder abrir o detalhe de qualquer entrega (passageiro, endereço, dados do BDO, bagagens vinculadas).
-- Ao concluir a baixa de uma entrega, devo retornar automaticamente a essa lista, já atualizada.
-- A ordem das entregas na lista é a que eu mesmo determinar (ex.: ordem de captura); o sistema não define nem otimiza automaticamente a sequência de execução entre elas (RN12 permanece intacta: isso não é roteirização automática de múltiplas paradas).
+- Devo ver, numa lista, os BDOs recebidos pelo sistema (por e-mail, RF21, ou por fotografia de outro motorista que não chegou a autoatribuir) que ainda não têm motorista responsável, e poder autoatribuir qualquer um deles a mim com um toque (HU02).
+- Devo ver, numa segunda lista, todas as entregas autoatribuídas a mim (HU02) que ainda não foram encerradas com comprovante (HU06) ou ocorrência (HU07), incluindo bagagens carona vinculadas (HU05).
+- Um contador visível deve mostrar quantas entregas da segunda lista restam pendentes, decrementando a cada baixa registrada.
+- A partir de qualquer uma das duas listas, devo poder abrir o detalhe do BDO/entrega (passageiro, endereço, dados do BDO, bagagens vinculadas).
+- Ao autoatribuir um BDO da primeira lista, ele deve sumir dela e a entrega correspondente deve aparecer na segunda.
+- Ao concluir a baixa de uma entrega, devo retornar automaticamente a esta tela, já atualizada.
+- A ordem de exibição em ambas as listas é a de chegada/captura do BDO; o sistema não define nem otimiza automaticamente nenhuma sequência (RN12 permanece intacta: isso não é roteirização automática de múltiplas paradas).
 
 **HU20: Registrar marcos de progresso da entrega em campo**
 

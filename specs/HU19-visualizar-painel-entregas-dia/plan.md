@@ -6,14 +6,14 @@
 
 ## Summary
 
-Tela inicial do app do motorista: lista agregada das entregas autoatribuídas ainda pendentes, com contador, navegação para o detalhe de cada uma e retorno automático após cada baixa. Read model sobre entidades já existentes (Entrega, BagagemCarona, Trajeto) — não introduz persistência própria.
+Tela inicial do app do motorista, com duas listas: (a) BDOs confirmados ainda sem motorista responsável, disponíveis para autoatribuição de um toque (inclui os recebidos automaticamente por e-mail, RF21); e (b) entregas já autoatribuídas ao motorista ainda pendentes, com contador, navegação para o detalhe de cada uma e retorno automático após cada baixa. Read model sobre entidades já existentes (BDO, Entrega, BagagemCarona, Trajeto) — não introduz persistência própria.
 
 ## Technical Context
 
 Stack completa em [`../001-milebag-user-stories/plan.md`](../001-milebag-user-stories/plan.md). Específico desta HU:
 
-- **Back-end** (`mile_bag_api`): sem pacote novo — implementado como um novo endpoint de leitura dentro de `business/entrega` (mesmo pacote de HU02), já que é uma consulta agregada sobre a entidade `Entrega` e suas relações, sem nova regra de negócio ou persistência. Evita criar um pacote `business/painel` só para uma leitura (princípio de simplicidade, `CONSTITUTION.md` §2.3).
-- **Front-end** (`mile_bag_app`, PWA motorista): nova feature `motorista/painel-entregas`, que passa a ser a tela inicial pós-login do app do motorista (antes disso, HU01/HU02 eram acessadas diretamente).
+- **Back-end** (`mile_bag_api`): sem pacote novo — implementado como dois novos endpoints de leitura dentro de `business/entrega` (mesmo pacote de HU02), já que ambos são consultas agregadas sobre entidades já existentes (`Entrega`, `BDO`), sem nova regra de negócio ou persistência. Evita criar um pacote `business/painel` só para leituras (princípio de simplicidade, `CONSTITUTION.md` §2.3).
+- **Front-end** (`mile_bag_app`, PWA motorista): nova feature `motorista/painel-entregas`, que passa a ser a tela inicial pós-login do app do motorista (antes disso, HU01/HU02 eram acessadas diretamente), agora com as duas listas.
 - Nenhuma dependência técnica nova.
 
 ## Constitution Check
@@ -48,15 +48,15 @@ mile_bag_documentacao/specs/HU19-visualizar-painel-entregas-dia/
 
 ```text
 mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/
-├── controller/     # novo endpoint GET /api/v1/motorista/painel-entregas
-├── service/        # PainelEntregasService — agrega Entrega + BagagemCarona + Trajeto
-└── repository/     # consulta adicional em EntregaRepository (filtro por status pendente)
+├── controller/     # endpoints GET /api/v1/motorista/painel-entregas e GET /api/v1/motorista/bdos-disponiveis
+├── service/        # PainelEntregasService — agrega Entrega + BagagemCarona + Trajeto; BdosDisponiveisService — consulta BDOs sem Entrega
+└── repository/     # consulta adicional em EntregaRepository (filtro por status pendente); consulta em BdoRepository (BDOs sem entrega associada)
 
 mile_bag_app/src/features/motorista/painel-entregas/
-├── components/     # PainelEntregas.tsx (lista + contador), DetalheEntrega.tsx
+├── components/     # PainelEntregas.tsx (as duas listas + contador), ListaBdosDisponiveis.tsx, DetalheEntrega.tsx
 ├── hooks/
 ├── services/
 └── types/
 ```
 
-**Structure Decision**: Sem novo domínio de back-end — a leitura agregada fica dentro de `business/entrega`, reaproveitando o repositório já existente de `Entrega` (HU02). No front-end, nova feature `painel-entregas`, que passa a ser a tela inicial do motorista, precedendo a navegação para `captura-bdo` (HU01) e `rota`/`comprovante-entrega`/`ocorrencia` (HU03–HU07) a partir de cada entrega da lista.
+**Structure Decision**: Sem novo domínio de back-end — as duas leituras agregadas ficam dentro de `business/entrega`, reaproveitando o repositório já existente de `Entrega` (HU02) e o `BdoRepository` já existente de `business/bdo` (HU01/HU02). No front-end, nova feature `painel-entregas`, que passa a ser a tela inicial do motorista, exibindo as duas listas, e precedendo a navegação para `captura-bdo` (HU01) e `rota`/`comprovante-entrega`/`ocorrencia` (HU03–HU07) a partir de cada entrega da lista.

@@ -4,10 +4,10 @@
 
 ## `POST /api/v1/bdos`
 
-Envia a fotografia do BDO e dispara a extração automática de campos.
+Envia a fotografia do BDO e dispara a extração automática de campos. Cria o BDO com `origem = FOTO_MANUAL`. BDOs com `origem = EMAIL_AUTOMATICO` (RF21) são criados por um processo assíncrono de leitura de e-mail, não por este endpoint — ver `../../HU02-autoatribuir-entrega/contracts/`.
 
 - **Request**: multipart/form-data com a imagem capturada.
-- **Response 201**: BDO criado com `statusConferencia = pendente` e `camposExtraidos` preenchidos pelo OCR (alguns podem vir vazios, caso o OCR não os reconheça).
+- **Response 201**: BDO criado com `origem = FOTO_MANUAL`, `statusConferencia = pendente` e `camposExtraidos` preenchidos pelo OCR (alguns podem vir vazios, caso o OCR não os reconheça).
 - **Erros**:
   - `400` — imagem ausente ou em formato não suportado.
   - `401` — motorista não autenticado.
@@ -25,6 +25,6 @@ Confirma (com eventuais correções) os campos extraídos, encerrando a etapa de
 
 ## `GET /api/v1/bdos?possivelDuplicidade=true&campoChave={valor}`
 
-Consulta usada pelo front-end para sinalizar possível duplicidade antes da confirmação (Edge Case do spec).
+Consulta usada pelo front-end para sinalizar possível duplicidade antes da confirmação (Edge Case do spec). Considera BDOs de qualquer `origem` — inclusive um já recebido automaticamente por e-mail (RF21).
 
 - **Response 200**: lista de BDOs existentes com o mesmo campo-chave, para o tenant do usuário autenticado.

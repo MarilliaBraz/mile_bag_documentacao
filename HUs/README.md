@@ -48,8 +48,8 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 
 | HU | Título | Persona | Requisito(s) | Arquivo |
 |---|---|---|---|---|
-| HU01 | Capturar o BDO por fotografia | Motorista | RF01 | `motorista/HU01-capturar-bdo-por-fotografia.md` |
-| HU02 | Autoatribuir a entrega | Motorista | RF02 | `motorista/HU02-autoatribuir-entrega.md` |
+| HU01 | Capturar o BDO por fotografia (via de contingência) | Motorista | RF01 | `motorista/HU01-capturar-bdo-por-fotografia.md` |
+| HU02 | Autoatribuir a entrega | Motorista | RF02, RF21 | `motorista/HU02-autoatribuir-entrega.md` |
 | HU03 | Calcular e recalcular a rota da entrega | Motorista | RF03, RD04, RN14 | `motorista/HU03-calcular-e-escolher-rota.md` |
 | HU04 | Iniciar a viagem e registrar o trajeto real | Motorista | RF03, RF04, RD04, RN02, RN14 | `motorista/HU04-iniciar-viagem-rota-congelada.md` |
 | HU05 | Vincular bagagem carona à entrega | Motorista | RF05 | `motorista/HU05-vincular-bagagem-carona.md` |
@@ -66,6 +66,6 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU16 | Gerenciar planos de assinatura | Administrador da plataforma | RF12 | `administrador-plataforma/HU16-gerenciar-planos-assinatura.md` |
 | HU17 | Conferir e corrigir meu relatório quinzenal | Motorista | RF16, RN13 | `motorista/HU17-conferir-corrigir-relatorio-quinzenal.md` |
 | HU18 | Trocar mensagens com o passageiro | Motorista | RF17, RD02, RD14, RI12 | `motorista/HU18-trocar-mensagens-passageiro.md` |
-| HU19 | Visualizar o painel de entregas do dia | Motorista | RF18, RD15, RI13 | `motorista/HU19-visualizar-painel-entregas-dia.md` |
+| HU19 | Visualizar o painel de entregas do dia | Motorista | RF18, RD15, RI13, RF21 | `motorista/HU19-visualizar-painel-entregas-dia.md` |
 | HU20 | Registrar marcos de progresso da entrega em campo | Motorista | RF19, RD05, RI14 | `motorista/HU20-registrar-marcos-progresso-entrega.md` |
 | HU21 | Ligar diretamente para o passageiro | Motorista | RF20, RD02, RI15 | `motorista/HU21-ligar-diretamente-passageiro.md` |

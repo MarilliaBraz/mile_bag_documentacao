@@ -18,7 +18,15 @@
 
 **Alternatives considered**: Paginação por cursor, como usada em listagens administrativas maiores (ex.: HU12/fechamento) — descartada por falta de evidência de necessidade; pode ser revisitada se o uso real revelar volumes maiores.
 
-## 3. Sem atualização em tempo real (push)
+## 3. Endpoint separado para BDOs disponíveis, não uma terceira lista dentro do mesmo endpoint
+
+**Decision**: `GET /api/v1/motorista/bdos-disponiveis` é um endpoint próprio, distinto de `GET /api/v1/motorista/painel-entregas`, mesmo os dois sendo consumidos pela mesma tela.
+
+**Rationale**: os dois recursos têm fontes de dados e regras de filtro completamente diferentes (`Entrega` do motorista autenticado vs. `BDO` sem `Entrega` de todo o tenant) — combiná-los num único endpoint misturaria duas consultas independentes em uma resposta artificialmente acoplada, só porque a tela as exibe lado a lado. Mesmo raciocínio já usado na decisão 1 desta HU (endpoint dedicado, alinhado 1:1 à necessidade, em vez de generalizar um existente).
+
+**Alternatives considered**: Um único endpoint `GET /api/v1/motorista/painel` retornando `{ bdosDisponiveis, entregasPendentes, contadorPendentes }` — descartado pelo motivo acima; também tornaria mais difícil o cache/invalidação independente de cada lista no front-end (autoatribuir um item da lista de disponíveis não deveria exigir reconsultar entregas, e vice-versa).
+
+## 4. Sem atualização em tempo real (push)
 
 **Decision**: O painel é consultado sob demanda (ver Assumptions do `spec.md`), sem WebSocket ou polling automático.
 

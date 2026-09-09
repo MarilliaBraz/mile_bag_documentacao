@@ -1,22 +1,24 @@
-# Feature Specification: HU01 — Capturar o BDO por fotografia
+# Feature Specification: HU01 — Capturar o BDO por fotografia (via de contingência)
 
 **Feature Branch**: `HU01-capturar-bdo-por-fotografia`
 
 **Created**: 2026-08-20
 
+**Updated**: 2026-09-09 — RF01 deixou de ser a única via de entrada do BDO; ver `../../evidencias/Projeto_de_software_-_ADS_com_TAP.md`, seções 1.2/1.4/2.1.
+
 **Status**: Draft
 
 **Input**: HU de origem: `../../HUs/motorista/HU01-capturar-bdo-por-fotografia.md`
 
-**Fontes**: `../../requisitos/01-requisitos-funcionais.md` (RF01), `../../requisitos/03-regras-negocio.md` (RN01), `../../requisitos/04-regras-dominio.md` (RD02), `../../requisitos/05-regras-interface.md` (RI01). Spec guarda-chuva: `../001-milebag-user-stories/spec.md`.
+**Fontes**: `../../requisitos/01-requisitos-funcionais.md` (RF01, RF21), `../../requisitos/03-regras-negocio.md` (RN01, escopada a esta via), `../../requisitos/04-regras-dominio.md` (RD02), `../../requisitos/05-regras-interface.md` (RI01, escopada a esta via). Spec guarda-chuva: `../001-milebag-user-stories/spec.md`.
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Capturar o BDO por fotografia (Priority: P1)
+### User Story 1 - Capturar o BDO por fotografia quando o recebimento automático falhar (Priority: P1)
 
-Como motorista, eu quero fotografar o BDO recebido da companhia aérea, para que os dados da entrega sejam registrados no sistema sem que eu precise digitá-los.
+Como motorista, eu quero fotografar o BDO recebido da companhia aérea quando ele não tiver chegado automaticamente no sistema, para que eu não fique parado em campo esperando uma falha do recebimento automático (RF21) ser corrigida.
 
-**Why this priority**: É o ponto de entrada de toda entrega — nenhuma das demais HUs (autoatribuição, rota, viagem, comprovante) existe sem um BDO capturado antes. Substitui a digitação manual, causa raiz do retrabalho e erro descritos no problema do projeto.
+**Why this priority**: É a via de contingência de toda entrega — quando o recebimento automático por e-mail (RF21, ver `../HU02-autoatribuir-entrega/`) falha, atrasa ou não reconhece o formato do e-mail recebido, esta é a única forma de o motorista destravar o próprio trabalho sem depender de correção administrativa. Substitui a digitação manual, causa raiz do retrabalho e erro descritos no problema do projeto.
 
 **Independent Test**: Pode ser testada isoladamente fotografando um BDO real e verificando que os campos extraídos aparecem corretamente na tela de conferência, sem depender de nenhuma outra HU.
 
@@ -30,7 +32,7 @@ Como motorista, eu quero fotografar o BDO recebido da companhia aérea, para que
 
 - O que acontece quando o OCR não consegue extrair um ou mais campos obrigatórios? O motorista deve poder preencher manualmente os campos faltantes na própria tela de conferência antes de confirmar.
 - O que acontece quando a foto está ilegível (desfocada, mal enquadrada)? O sistema deve permitir refazer a foto antes de prosseguir para a extração.
-- O que acontece quando o motorista fotografa um BDO já capturado anteriormente (duplicidade)? O sistema deve sinalizar a possível duplicidade ao motorista antes de confirmar um novo registro.
+- O que acontece quando o motorista fotografa um BDO já capturado anteriormente (duplicidade)? O sistema deve sinalizar a possível duplicidade ao motorista antes de confirmar um novo registro — inclusive quando o BDO já existente foi recebido automaticamente por e-mail (RF21) e não por fotografia.
 - O que acontece sem conexão com a internet? A captura e a tela de conferência devem funcionar normalmente, com o registro pendente de sincronização (tratado em HU08).
 
 ## Requirements *(mandatory)*
@@ -43,11 +45,12 @@ Como motorista, eu quero fotografar o BDO recebido da companhia aérea, para que
 - **FR-004**: O sistema MUST permitir a correção manual de qualquer campo extraído automaticamente, na tela de conferência.
 - **FR-005**: O sistema MUST impedir a gravação do registro sem confirmação explícita do motorista na tela de conferência.
 - **FR-006**: O sistema MUST anexar a imagem original da fotografia ao registro do BDO, preservada como prova documental.
-- **FR-007**: O sistema MUST sinalizar ao motorista uma possível duplicidade quando o BDO fotografado já corresponder a um registro existente.
+- **FR-007**: O sistema MUST sinalizar ao motorista uma possível duplicidade quando o BDO fotografado já corresponder a um registro existente, inclusive um recebido automaticamente por e-mail (RF21).
+- **FR-008**: O sistema MUST registrar o BDO criado por esta via com `origem = FOTO_MANUAL`, distinguindo-o dos BDOs recebidos automaticamente por e-mail (RF21, `origem = EMAIL_AUTOMATICO`, ver `../HU02-autoatribuir-entrega/spec.md`).
 
 ### Key Entities
 
-- **BDO**: Documento de origem da entrega. Atributos: campos extraídos do padrão WorldTracer (identificação do passageiro, endereço de entrega, dados do voo/companhia aérea), imagem original anexada, status de conferência (pendente/confirmado).
+- **BDO**: Documento de origem da entrega. Atributos: campos extraídos do padrão WorldTracer (identificação do passageiro, endereço de entrega, dados do voo/companhia aérea), imagem original anexada (obrigatória apenas nesta via), status de conferência (pendente/confirmado), origem (`FOTO_MANUAL` | `EMAIL_AUTOMATICO`). Entidade compartilhada com o fluxo de RF21 — ver `../HU02-autoatribuir-entrega/data-model.md` para o modelo consolidado.
 
 ## Success Criteria *(mandatory)*
 

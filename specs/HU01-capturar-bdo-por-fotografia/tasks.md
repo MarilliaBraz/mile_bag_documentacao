@@ -37,7 +37,7 @@ description: "Task list for HU01 — Capturar o BDO por fotografia"
 
 **⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
 
-- [ ] T004 Criar migração Flyway para a tabela `bdo` (`id`, `tenant_id`, `imagem_original`, `campos_extraidos` — JSON, `status_conferencia`, `data_captura`) em `mile_bag_api/src/main/resources/db/migration/`
+- [ ] T004 Criar migração Flyway para a tabela `bdo` (`id`, `tenant_id`, `origem` — enum `FOTO_MANUAL`/`EMAIL_AUTOMATICO`, `imagem_original`, `campos_extraidos` — JSON, `status_conferencia`, `data_captura`) em `mile_bag_api/src/main/resources/db/migration/`. Tabela compartilhada com o fluxo de RF21 (ver `../HU02-autoatribuir-entrega/tasks.md`) — se essa migração já existir por lá, apenas ajustar/confirmar esta HU usa `origem = FOTO_MANUAL`.
 - [ ] T005 [P] Criar entidade `Bdo` em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/model/Bdo.java`, campos conforme `data-model.md`
 - [ ] T006 [P] Configurar interface de repositório para armazenamento da imagem original (volume em disco com prefixo por tenant) em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/repository/ImagemBdoRepository.java`
 - [ ] T007 Adicionar política de Row Level Security para isolamento por tenant na tabela `bdo`, na mesma migração de T004
@@ -56,7 +56,7 @@ description: "Task list for HU01 — Capturar o BDO por fotografia"
 
 - [ ] T008 [P] [US1] Implementar `BdoRepository` (persistência da entidade `Bdo`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/repository/BdoRepository.java`
 - [ ] T009 [US1] Implementar `BdoOcrService`, integrando Tess4J para extrair os campos do padrão WorldTracer a partir da imagem capturada, em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/service/BdoOcrService.java` (depende de T005)
-- [ ] T010 [US1] Implementar `BdoService`, orquestrando upload da imagem, chamada ao OCR e persistência com `statusConferencia = pendente`, em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/service/BdoService.java` (depende de T008, T009)
+- [ ] T010 [US1] Implementar `BdoService`, orquestrando upload da imagem, chamada ao OCR e persistência com `origem = FOTO_MANUAL` e `statusConferencia = pendente`, em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/service/BdoService.java` (depende de T008, T009)
 - [ ] T011 [US1] Implementar endpoint `POST /api/v1/bdos` (upload multipart + extração) em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/controller/BdoController.java` (depende de T010)
 - [ ] T012 [US1] Implementar endpoint `PATCH /api/v1/bdos/{id}/conferencia`, validando que o registro só grava com `statusConferencia = confirmado` mediante confirmação explícita (FR-003, FR-005), em `BdoController.java` (depende de T010)
 - [ ] T013 [US1] Implementar endpoint `GET /api/v1/bdos?possivelDuplicidade=true&campoChave={valor}` para sinalização de duplicidade, em `BdoController.java` (depende de T010)
@@ -128,7 +128,7 @@ Task: "Implementar TelaConferenciaBdo.tsx em mile_bag_app/.../captura-bdo/compon
 
 ### Observação
 
-Esta HU é a base de toda a cadeia de entrega: HU02 (autoatribuição) depende de um BDO confirmado por esta história. Concluir e validar esta HU antes de iniciar HU02.
+Esta HU é a via de contingência da entrada do BDO no sistema: HU02 (autoatribuição, que também implementa o recebimento automático por e-mail de RF21) depende de um BDO confirmado por esta história ou recebido automaticamente. Concluir e validar esta HU antes de iniciar HU02, já que a tabela `bdo` e a entidade `Bdo` (T004, T005) são compartilhadas entre as duas.
 
 ---
 
