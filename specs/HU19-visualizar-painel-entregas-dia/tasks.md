@@ -1,0 +1,126 @@
+---
+
+description: "Task list for HU19 — Visualizar o painel de entregas do dia"
+---
+
+# Tasks: HU19 — Visualizar o painel de entregas do dia
+
+**Input**: Design documents from `mile_bag_documentacao/specs/HU19-visualizar-painel-entregas-dia/`
+
+**Prerequisites**: plan.md, spec.md, data-model.md, contracts/painel-api.md, research.md, quickstart.md. Depende de HU02, HU04, HU05, HU06 e HU07 já implementadas.
+
+**Tests**: Não solicitados no spec desta HU — nenhuma tarefa de teste incluída.
+
+**Organization**: Esta HU tem uma única User Story (US1, P1) — todas as tarefas de implementação carregam o rótulo `[US1]`.
+
+## Format: `[ID] [P?] [Story?] Description`
+
+- **[P]**: Pode rodar em paralelo (arquivos diferentes, sem dependência de tarefa incompleta)
+- **[US1]**: Tarefa da User Story 1 (única história desta HU)
+- Caminhos de arquivo exatos incluídos em cada descrição
+
+---
+
+## Phase 1: Setup
+
+**Purpose**: Estrutura inicial da feature de front-end (sem pacote novo no back-end — ver `plan.md`)
+
+- [ ] T001 [P] Criar estrutura de pastas `components/`, `hooks/`, `services/`, `types/` em `mile_bag_app/src/features/motorista/painel-entregas/`
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Consulta adicional ao repositório de `Entrega` que bloqueia a implementação da história
+
+**⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
+
+- [ ] T002 Adicionar método `EntregaRepository.buscarPendentesPorMotorista(motoristaId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/repository/EntregaRepository.java`, filtrando `status IN (ATRIBUIDA, EM_ANDAMENTO, REABERTA)` (FR-001)
+
+**Checkpoint**: Fundação pronta — a User Story 1 pode ser implementada
+
+---
+
+## Phase 3: User Story 1 - Ver e navegar pelas entregas pendentes do dia (Priority: P1) 🎯 MVP
+
+**Goal**: O motorista vê todas as entregas pendentes numa lista com contador, abre o detalhe de qualquer uma, e retorna automaticamente ao painel após encerrar uma entrega.
+
+**Independent Test**: Autoatribuir duas ou mais entregas a um motorista, verificar o painel e o contador; encerrar uma e verificar que ela some da lista.
+
+### Implementation for User Story 1
+
+- [ ] T003 [US1] Implementar `PainelEntregasService.consultarPainel(motoristaId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/service/PainelEntregasService.java`, agregando `Entrega` (T002), `BDO` (campos resumidos), `BagagemCarona` (lista vinculada) e a existência de `Trajeto` (HU04) por entrega — depende de T002
+- [ ] T004 [US1] Implementar `PainelEntregasService.consultarDetalhe(entregaId, motoristaId)`, retornando o detalhe completo de uma entrega e validando que ela pertence ao motorista autenticado (`403` caso contrário) — depende de T002
+- [ ] T005 [US1] Implementar endpoint `GET /api/v1/motorista/painel-entregas` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/controller/PainelEntregasController.java`, resolvendo `motoristaId` a partir do claim do token (depende de T003)
+- [ ] T006 [US1] Implementar endpoint `GET /api/v1/entregas/{entregaId}/detalhe` em `PainelEntregasController.java` (depende de T004)
+- [ ] T007 [P] [US1] Implementar `PainelEntregas.tsx` (lista + contador) em `mile_bag_app/src/features/motorista/painel-entregas/components/PainelEntregas.tsx`, como tela inicial pós-login do app do motorista
+- [ ] T008 [P] [US1] Implementar `DetalheEntrega.tsx` em `mile_bag_app/src/features/motorista/painel-entregas/components/DetalheEntrega.tsx`, exibindo passageiro, endereço, dados do BDO e bagagens carona vinculadas (FR-003)
+- [ ] T009 [US1] Implementar chamadas de API (painel, detalhe) em `mile_bag_app/src/features/motorista/painel-entregas/services/painelService.ts` (depende de T005, T006 — contrato de API)
+- [ ] T010 [US1] Conectar `PainelEntregas.tsx` a `DetalheEntrega.tsx` (navegação ao tocar num item da lista) e a cada fluxo de encerramento (HU06/HU07), retornando automaticamente ao painel com os dados atualizados ao concluir (FR-004, depende de T007–T009)
+- [ ] T011 [US1] Garantir que o painel funciona a partir dos dados já sincronizados localmente (Dexie.js/IndexedDB, HU08) quando offline (FR-006), em `mile_bag_app/src/features/motorista/painel-entregas/hooks/usePainel.ts` (depende de T009)
+
+**Checkpoint**: A User Story 1 está funcional e testável de forma independente
+
+---
+
+## Phase Final: Polish & Cross-Cutting Concerns
+
+- [ ] T012 [P] Adicionar logging estruturado da consulta ao painel (volume de itens retornados) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/service/PainelEntregasService.java`
+- [ ] T013 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU19-visualizar-painel-entregas-dia/quickstart.md`)
+- [ ] T014 Dependência cruzada com HU20 (não bloqueante para T001–T013): quando HU20 for implementada, `PainelEntregasService.consultarPainel` (T003) MUST incluir o campo `marcoMaisRecente` na resposta, resolvido a partir do `CheckpointGps` de tipo `a_caminho`/`chegada` mais recente do trajeto de cada entrega — ver `../HU20-registrar-marcos-progresso-entrega/data-model.md` e `contracts/painel-api.md` (campo já documentado no contrato desta HU)
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: sem dependências — pode começar imediatamente
+- **Foundational (Phase 2)**: depende da conclusão do Setup — bloqueia a User Story 1
+- **User Story 1 (Phase 3)**: depende da conclusão da Phase 2 e de HU02/HU04/HU05/HU06/HU07 já implementadas
+- **Polish (Final Phase)**: depende da conclusão da User Story 1
+
+### Within User Story 1
+
+- Serviço (T003, T004) antes dos endpoints (T005, T006)
+- Componentes de UI (T007, T008) podem ser feitos em paralelo aos endpoints de back-end, mas a integração (T009–T011) depende dos contratos de API já implementados
+
+### Parallel Opportunities
+
+- T007 e T008 podem ser desenvolvidos em paralelo entre si e em paralelo às tarefas de back-end (T002–T006)
+
+---
+
+## Parallel Example: User Story 1
+
+```bash
+# Componentes de front-end em paralelo:
+Task: "Implementar PainelEntregas.tsx em mile_bag_app/.../painel-entregas/components/"
+Task: "Implementar DetalheEntrega.tsx em mile_bag_app/.../painel-entregas/components/"
+```
+
+---
+
+## Implementation Strategy
+
+### MVP (única User Story desta HU)
+
+1. Completar Phase 1: Setup
+2. Completar Phase 2: Foundational (bloqueia a história)
+3. Completar Phase 3: User Story 1
+4. **Parar e validar**: rodar `quickstart.md` desta HU de forma isolada (requer HU02/HU04/HU05/HU06/HU07 já validadas)
+5. Entregar/demonstrar — com esta HU concluída, o app do motorista passa a ter uma tela inicial de visão geral, em vez de depender de o motorista lembrar de cada entrega individualmente
+
+### Observação
+
+Esta HU se torna a tela inicial do app do motorista, precedendo a navegação para captura de BDO (HU01), rota/viagem (HU03/HU04), comprovante (HU06) e ocorrência (HU07). HU20 (marcos de progresso) exibirá seu marco mais recente dentro desta mesma lista, quando implementada.
+
+---
+
+## Notes
+
+- `[P]` = arquivos diferentes, sem dependências entre si
+- `[US1]` mapeia a tarefa à única história desta HU, para rastreabilidade
+- Sem tarefas de teste (não solicitadas no spec desta HU)
+- Fazer commit após cada tarefa ou grupo lógico de tarefas
+- Parar no checkpoint da Phase 3 para validar a história isoladamente antes de seguir para HU20/HU21

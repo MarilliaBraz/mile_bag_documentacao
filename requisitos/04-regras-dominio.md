@@ -10,9 +10,9 @@ Conceitos, invariantes e relações estruturais do modelo de domínio do sistema
 
 ## RD02 — BDO (Baggage Delivery Order)
 
-**Descrição:** O BDO é o telex do WorldTracer, impresso pela companhia aérea, que autoriza e formaliza a devolução de uma bagagem irregular ao passageiro. É o documento de origem de toda entrega no sistema — nenhuma entrega existe sem um BDO capturado. Um BDO capturado permanece associado à imagem original como prova documental. Entre os campos extraídos/conferidos está o telefone de contato do passageiro e, quando constar no telex, o e-mail — telefone é usado por RF17 para a mensageria via WhatsApp; e-mail, quando ausente, faz com que a mensageria daquela entrega opere só por WhatsApp (RD14).
+**Descrição:** O BDO é o telex do WorldTracer, impresso pela companhia aérea, que autoriza e formaliza a devolução de uma bagagem irregular ao passageiro. É o documento de origem de toda entrega no sistema — nenhuma entrega existe sem um BDO capturado. Um BDO capturado permanece associado à imagem original como prova documental. Entre os campos extraídos/conferidos está o telefone de contato do passageiro e, quando constar no telex, o e-mail — telefone é usado por RF17 para a mensageria via WhatsApp; e-mail, quando ausente, faz com que a mensageria daquela entrega opere só por WhatsApp (RD14). Também está entre os campos extraídos o **número de etiqueta de bagagem** (tag number do padrão WorldTracer, formato IATA de 10 dígitos) — identifica fisicamente a mala e é o campo que distingue cada BDO quando há mais de uma bagagem na mesma entrega (RD03); já coberto pela extração genérica de RF01, sem exigir um requisito à parte.
 
-**Origem:** Seções 1.2 e 2.2.1. Nota sobre telefone/e-mail acrescentada em 2026-09-08, dependência de RF17.
+**Origem:** Seções 1.2 e 2.2.1. Nota sobre telefone/e-mail acrescentada em 2026-09-08, dependência de RF17. Nota sobre número de etiqueta acrescentada em 2026-09-09, a partir da confirmação do item "etiquetas" da tela "Selecionar atividade" do fluxograma ATIVMOB (`evidencias/analise-fluxograma-ativmob.md` §3.1).
 
 ## RD03 — Entrega principal e bagagem carona
 
