@@ -30,7 +30,7 @@ Gates detalhados no plano-mãe. Para esta HU:
 
 Nenhuma violação. Complexity Tracking não se aplica.
 
-**Nota de dependência (não bloqueante para o registro do marco)**: o disparo de notificação (FR-005) depende de `MensagemService`, ainda não implementado (HU18 sem spec-kit nesta data). Ver `research.md` e `tasks.md` para como esta HU é estruturada para não bloquear nisso.
+**Nota de dependência (não bloqueante para o registro do marco)**: o disparo de notificação (FR-005) depende da implementação real de `MensagemService`, fornecida por HU18 (`../HU18-trocar-mensagens-passageiro/`, com ciclo spec-kit já gerado) — até essa integração ser concluída (`../HU18-trocar-mensagens-passageiro/tasks.md` T026), esta HU usa uma implementação no-op. Ver `research.md` e `tasks.md` para como esta HU foi estruturada para não ficar bloqueada nisso.
 
 ## Project Structure
 

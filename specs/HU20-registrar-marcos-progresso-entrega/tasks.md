@@ -7,7 +7,7 @@ description: "Task list for HU20 — Registrar marcos de progresso da entrega em
 
 **Input**: Design documents from `mile_bag_documentacao/specs/HU20-registrar-marcos-progresso-entrega/`
 
-**Prerequisites**: plan.md, spec.md, data-model.md, contracts/marcos-api.md, research.md, quickstart.md. Depende de HU04 já implementada (`CheckpointGps` e o endpoint de checkpoints). A notificação automática (FR-005) depende de HU18, ainda sem spec-kit — ver T007.
+**Prerequisites**: plan.md, spec.md, data-model.md, contracts/marcos-api.md, research.md, quickstart.md. Depende de HU04 já implementada (`CheckpointGps` e o endpoint de checkpoints). A notificação automática (FR-005) depende de HU18 (`../HU18-trocar-mensagens-passageiro/`, com ciclo spec-kit gerado) estar implementada — ver T007 e T011.
 
 **Tests**: Não solicitados no spec desta HU — nenhuma tarefa de teste incluída.
 

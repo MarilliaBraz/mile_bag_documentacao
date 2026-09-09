@@ -1,0 +1,147 @@
+---
+
+description: "Task list for HU18 — Trocar mensagens com o passageiro"
+---
+
+# Tasks: HU18 — Trocar mensagens com o passageiro
+
+**Input**: Design documents from `mile_bag_documentacao/specs/HU18-trocar-mensagens-passageiro/`
+
+**Prerequisites**: plan.md, spec.md, data-model.md, contracts/mensagens-api.md, research.md, quickstart.md. Depende de HU01 (telefone/e-mail do BDO) já implementada. Integra-se com HU04, HU06, HU07 e HU20 (chamadas de saída) — HU20 já define e usa a interface `MensagemService` com uma implementação no-op; esta HU a substitui pela implementação real.
+
+**Tests**: Não solicitados no spec desta HU — nenhuma tarefa de teste incluída.
+
+**Organization**: Esta HU tem uma única User Story (US1, P1) — todas as tarefas de implementação carregam o rótulo `[US1]`.
+
+## Format: `[ID] [P?] [Story?] Description`
+
+- **[P]**: Pode rodar em paralelo (arquivos diferentes, sem dependência de tarefa incompleta)
+- **[US1]**: Tarefa da User Story 1 (única história desta HU)
+- Caminhos de arquivo exatos incluídos em cada descrição
+
+---
+
+## Phase 1: Setup
+
+**Purpose**: Estrutura inicial de pacotes/feature e infraestrutura de e-mail self-hosted
+
+- [ ] T001 Criar estrutura de pacotes `controller/`, `service/`, `channel/`, `repository/`, `model/` em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/`
+- [ ] T002 [P] Criar estrutura de pastas `components/`, `hooks/`, `services/`, `types/` em `mile_bag_app/src/features/motorista/mensageria/` (reaproveitar se já existir, criada por HU21)
+- [ ] T003 [P] Adicionar serviço de e-mail self-hosted (Postfix + Dovecot) a `mile_bag_infra/docker-compose.yml`, em `mile_bag_infra/services/mail/`
+- [ ] T004 [P] Configurar credenciais de ambiente (token da WhatsApp Cloud API, número de teste; credenciais SMTP/IMAP) em `application-dev.yml`/`application-prod.yml`, nunca hardcoded (gate de parametrização)
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Persistência append-only e isolamento multi-tenant que bloqueiam a implementação da história
+
+**⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
+
+- [ ] T005 Criar migração Flyway para a tabela `mensagem` (`id`, `entrega_id` — FK, `autor`, `canal`, `tipo`, `conteudo`, `status_envio`, `criado_em`, `tipo_evento` — nullable) em `mile_bag_api/src/main/resources/db/migration/`
+- [ ] T006 [P] Criar entidade `Mensagem` em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/model/Mensagem.java`, sem setters após a criação (append-only, conforme `data-model.md`)
+- [ ] T007 Adicionar política de Row Level Security para isolamento por tenant na tabela `mensagem` (via junção com `entrega`), na mesma migração de T005
+- [ ] T008 [P] Definir a interface real `MensagemService` (substituindo/implementando a interface já declarada por HU20 em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/MensagemService.java`) — mover ou referenciar a partir de `business/mensagem/service/`, conforme a decisão de estrutura de pacotes de `plan.md`
+
+**Checkpoint**: Fundação pronta — a User Story 1 pode ser implementada
+
+---
+
+## Phase 3: User Story 1 - Conversar com o passageiro sobre a entrega, sem usar o telefone pessoal (Priority: P1) 🎯 MVP
+
+**Goal**: O motorista envia e recebe mensagens do passageiro numa única conversa por entrega, com escolha automática de canal, e o passageiro é notificado automaticamente nas cinco transições de estado definidas.
+
+**Independent Test**: Com uma entrega com telefone/e-mail capturados, enviar uma mensagem manual, simular uma resposta do passageiro em cada canal, e confirmar que ambas aparecem na mesma conversa; confirmar que uma entrega sem contato mostra o aviso correto.
+
+### Implementation for User Story 1
+
+- [ ] T009 [P] [US1] Implementar `MensagemRepository`, sem métodos de atualização expostos (append-only), em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/repository/MensagemRepository.java`
+- [ ] T010 [P] [US1] Implementar `WhatsAppClient`, cliente HTTP para a WhatsApp Cloud API (envio de texto livre e de template), em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/channel/WhatsAppClient.java` (depende de T004)
+- [ ] T011 [P] [US1] Implementar `EmailChannel`, envio via SMTP com `Reply-To` único por entrega e listener IMAP para recebimento, em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/channel/EmailChannel.java` (depende de T003, T004)
+- [ ] T012 [US1] Implementar `MensagemService.enviarManual(entregaId, motoristaId, conteudo)`: resolve o(s) canal(is) disponível(is) a partir do telefone/e-mail do BDO da entrega (FR-003), chama `WhatsAppClient`/`EmailChannel`, persiste a `Mensagem` com `statusEnvio` resultante (FR-009); rejeita com `404` quando não houver nenhum contato (FR-007) — em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/service/MensagemService.java` (depende de T009, T010, T011)
+- [ ] T013 [US1] Implementar `MensagemService.notificarAutomatica(entregaId, tipoEvento)` — a implementação real da interface já declarada por HU20 (T002 de `../HU20-registrar-marcos-progresso-entrega/tasks.md`), gerando `Mensagem` com `autor = SISTEMA`, `tipo = AUTOMATICA` (FR-005), sem falhar quando não houver contato disponível (no-op silencioso, mesmo comportamento já assumido por HU20) — depende de T012
+- [ ] T014 [US1] Implementar seleção automática entre texto livre e template pré-aprovado no `WhatsAppClient`, conforme a janela de 24h desde a última mensagem do passageiro (FR-008, ver `research.md` item 4) — depende de T010
+- [ ] T015 [US1] Implementar endpoint `POST /api/v1/webhooks/whatsapp`, validando a assinatura do webhook da Meta, resolvendo a entrega pelo telefone de origem (entrega em aberto mais recente com esse contato — `research.md` item 3), e sinalizando ambiguidade quando houver mais de uma, em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/controller/WhatsAppWebhookController.java` (depende de T009, T011)
+- [ ] T016 [US1] Implementar o listener IMAP que consulta a caixa de entrada de e-mail, resolve o `entregaId` a partir do endereço de destino (`entrega-{id}@...`), e persiste a `Mensagem` recebida, em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/service/EmailInboundListener.java` (depende de T009, T011)
+- [ ] T017 [US1] Implementar endpoint `GET /api/v1/entregas/{entregaId}/mensagens` (conversa completa + `contatoDisponivel`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/controller/MensagemController.java` (depende de T009)
+- [ ] T018 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/mensagens` (envio manual) em `MensagemController.java` (depende de T012)
+- [ ] T019 [P] [US1] Implementar `Conversa.tsx` (linha do tempo de mensagens manuais e automáticas) em `mile_bag_app/src/features/motorista/mensageria/components/Conversa.tsx`
+- [ ] T020 [P] [US1] Implementar `CampoMensagem.tsx` (campo de texto + botão de envio, mínimo de toques — RI02/RI12) em `mile_bag_app/src/features/motorista/mensageria/components/CampoMensagem.tsx`
+- [ ] T021 [P] [US1] Implementar `AvisoSemContato.tsx` (aviso claro quando não há telefone nem e-mail — FR-006) em `mile_bag_app/src/features/motorista/mensageria/components/AvisoSemContato.tsx`
+- [ ] T022 [US1] Implementar chamadas de API (consultar conversa, enviar mensagem) em `mile_bag_app/src/features/motorista/mensageria/services/mensagemService.ts` (depende de T017, T018)
+- [ ] T023 [US1] Integrar `Conversa.tsx`, `CampoMensagem.tsx` e `AvisoSemContato.tsx` (condicionado a `contatoDisponivel`) na tela de detalhe da entrega (`DetalheEntrega.tsx`, HU19, `mile_bag_app/src/features/motorista/painel-entregas/components/DetalheEntrega.tsx`) — depende de T019–T022
+
+**Checkpoint**: A User Story 1 está funcional e testável de forma independente
+
+---
+
+## Phase Final: Polish & Cross-Cutting Concerns
+
+- [ ] T024 [P] Adicionar logging estruturado de cada envio/recebimento de mensagem, incluindo falhas de envio e ambiguidades de associação (T015), em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/service/MensagemService.java`
+- [ ] T025 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU18-trocar-mensagens-passageiro/quickstart.md`)
+- [ ] T026 Substituir `NoOpMensagemService` (HU20, `../HU20-registrar-marcos-progresso-entrega/tasks.md` T003) pela implementação real de T013 na injeção de dependência de `ViagemService` — conforme já previsto em HU20/tasks.md T011
+- [ ] T027 Adicionar as chamadas de integração pendentes em outras HUs já implementadas: `ViagemService.iniciarViagem` (HU04) → `notificarAutomatica(..., VIAGEM_INICIADA)`; `ComprovanteService.registrarComprovante` (HU06) → `notificarAutomatica(..., COMPROVANTE_REGISTRADO)`; `OcorrenciaService.registrarOcorrencia` (HU07) → `notificarAutomatica(..., OCORRENCIA_REGISTRADA)` — depende de T013
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: sem dependências — pode começar imediatamente
+- **Foundational (Phase 2)**: depende da conclusão do Setup — bloqueia a User Story 1
+- **User Story 1 (Phase 3)**: depende da conclusão da Phase 2 e de HU01 já implementada
+- **Polish (Final Phase)**: depende da conclusão da User Story 1; T026/T027 dependem também de HU20/HU04/HU06/HU07 já implementadas
+
+### Within User Story 1
+
+- Repositório e canais (T009–T011) antes do serviço de orquestração (T012, T013)
+- Serviço (T012, T013) antes dos endpoints (T015, T017, T018) e do webhook (T015, T016)
+- Componentes de UI (T019–T021) podem ser feitos em paralelo ao back-end, mas a integração (T022, T023) depende dos contratos de API já implementados
+
+### Parallel Opportunities
+
+- T002, T003, T004 (Setup) podem rodar em paralelo com T001
+- T010 e T011 (canais WhatsApp e e-mail) podem rodar em paralelo entre si
+- T019, T020, T021 (componentes de UI) podem rodar em paralelo entre si e com o back-end
+
+---
+
+## Parallel Example: User Story 1
+
+```bash
+# Canais de comunicação em paralelo:
+Task: "Implementar WhatsAppClient em mile_bag_api/.../business/mensagem/channel/WhatsAppClient.java"
+Task: "Implementar EmailChannel em mile_bag_api/.../business/mensagem/channel/EmailChannel.java"
+
+# Componentes de front-end em paralelo:
+Task: "Implementar Conversa.tsx em mile_bag_app/.../mensageria/components/"
+Task: "Implementar CampoMensagem.tsx em mile_bag_app/.../mensageria/components/"
+```
+
+---
+
+## Implementation Strategy
+
+### MVP (única User Story desta HU)
+
+1. Completar Phase 1: Setup
+2. Completar Phase 2: Foundational (bloqueia a história)
+3. Completar Phase 3: User Story 1
+4. **Parar e validar**: rodar `quickstart.md` desta HU de forma isolada (requer HU01 já validada; ambiente de teste da WhatsApp Cloud API e do servidor de e-mail configurados)
+5. Completar Phase Final, incluindo T026/T027 — só nesse momento a notificação automática de HU20 (e os hooks de HU04/HU06/HU07) passam a funcionar de ponta a ponta
+6. Entregar/demonstrar
+
+### Observação
+
+Esta HU fecha um ciclo de dependências cruzadas aberto por HU20: a interface `MensagemService` e sua implementação no-op (`../HU20-registrar-marcos-progresso-entrega/tasks.md` T002/T003) existiam justamente para que HU20 não ficasse bloqueada esperando esta HU. T026/T027 são o ponto em que essa dívida técnica intencional é resolvida.
+
+---
+
+## Notes
+
+- `[P]` = arquivos diferentes, sem dependências entre si
+- `[US1]` mapeia a tarefa à única história desta HU, para rastreabilidade
+- Sem tarefas de teste (não solicitadas no spec desta HU)
+- Fazer commit após cada tarefa ou grupo lógico de tarefas
+- Parar no checkpoint da Phase 3 para validar a história isoladamente antes de completar a Phase Final (integração com HU04/HU06/HU07/HU20)

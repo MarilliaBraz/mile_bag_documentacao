@@ -25,7 +25,7 @@ description: "Task list for HU21 — Ligar diretamente para o passageiro"
 
 **Purpose**: Estrutura inicial da feature de front-end (sem mudança no back-end — ver `plan.md`)
 
-- [ ] T001 Criar pasta `components/` em `mile_bag_app/src/features/motorista/mensageria/` (nova feature, que também abrigará a conversa de HU18 quando implementada — RI15)
+- [ ] T001 Criar (ou reaproveitar, se já criada por HU18) a pasta `components/` em `mile_bag_app/src/features/motorista/mensageria/` — feature compartilhada com a conversa de HU18 (RI15)
 
 ---
 

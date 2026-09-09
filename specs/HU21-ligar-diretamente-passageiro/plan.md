@@ -13,7 +13,7 @@ Botão de ligação direta (link `tel:`) na tela da entrega, usando o telefone j
 Stack completa em [`../001-milebag-user-stories/plan.md`](../001-milebag-user-stories/plan.md). Específico desta HU:
 
 - **Back-end** (`mile_bag_api`): nenhuma mudança. O telefone já é retornado pelo detalhe da entrega (`GET /api/v1/entregas/{entregaId}/detalhe`, contrato de HU19) — esta HU só passa a exibi-lo como link.
-- **Front-end** (`mile_bag_app`, PWA motorista): um componente simples que renderiza `<a href="tel:{telefone}">`, condicionado à presença do telefone. Fica em `features/motorista/mensageria/`, mesmo local reservado para a conversa de HU18 (RI15), ainda que HU18 não exista nesta data.
+- **Front-end** (`mile_bag_app`, PWA motorista): um componente simples que renderiza `<a href="tel:{telefone}">`, condicionado à presença do telefone. Fica em `features/motorista/mensageria/`, mesmo local usado pela conversa de HU18 (RI15, `../HU18-trocar-mensagens-passageiro/plan.md`).
 - Nenhuma dependência técnica nova.
 
 ## Constitution Check
@@ -50,4 +50,4 @@ mile_bag_app/src/features/motorista/mensageria/
 └── components/BotaoLigar.tsx     # link tel:, condicionado à presença de telefone (RD02)
 ```
 
-**Structure Decision**: Sem mudança no back-end. No front-end, o componente entra em `features/motorista/mensageria/` — pasta que também vai abrigar a conversa de HU18 quando implementada, seguindo a regra de posicionamento de RI15 ("mesmo local"). Como HU18 ainda não existe, esta HU cria a pasta.
+**Structure Decision**: Sem mudança no back-end. No front-end, o componente entra em `features/motorista/mensageria/` — pasta compartilhada com a conversa de HU18, seguindo a regra de posicionamento de RI15 ("mesmo local"). Qualquer uma das duas HUs pode criar a pasta primeiro, dependendo da ordem de implementação.

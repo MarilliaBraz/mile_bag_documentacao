@@ -8,7 +8,7 @@
 
 **Input**: HU de origem: `../../HUs/motorista/HU21-ligar-diretamente-passageiro.md`
 
-**Fontes**: `../../requisitos/01-requisitos-funcionais.md` (RF20), `../../requisitos/04-regras-dominio.md` (RD02), `../../requisitos/05-regras-interface.md` (RI15). Spec guarda-chuva: `../001-milebag-user-stories/spec.md` (fora da consolidação — ver `../../README.md`). Depende de HU01 (`../HU01-capturar-bdo-por-fotografia/`), origem do telefone do passageiro (RD02). Relacionada a HU18 (mensageria, `../../HUs/motorista/HU18-trocar-mensagens-passageiro.md`, ainda sem spec-kit) — RI15 pede que a ligação fique no mesmo local da conversa, mas as duas HUs são independentes uma da outra.
+**Fontes**: `../../requisitos/01-requisitos-funcionais.md` (RF20), `../../requisitos/04-regras-dominio.md` (RD02), `../../requisitos/05-regras-interface.md` (RI15). Spec guarda-chuva: `../001-milebag-user-stories/spec.md` (fora da consolidação — ver `../../README.md`). Depende de HU01 (`../HU01-capturar-bdo-por-fotografia/`), origem do telefone do passageiro (RD02). Relacionada a HU18 (mensageria, `../HU18-trocar-mensagens-passageiro/spec.md`) — RI15 pede que a ligação fique no mesmo local da conversa, mas as duas HUs são independentes uma da outra.
 
 **Nota de origem**: definida em sessão de trabalho de 2026-09-09, a partir do print real da tela "Preencher" do ATIVMOB (`../../evidencias/analise-fluxograma-ativmob.md` §3.4), que mostra um botão "Ligar para cliente" no app atual.
 

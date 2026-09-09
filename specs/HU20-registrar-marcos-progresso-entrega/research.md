@@ -10,11 +10,11 @@
 
 **Alternatives considered**: Nenhuma — a reutilização já estava prevista no desenho de HU04.
 
-## 2. Como lidar com a dependência de HU18 (ainda sem spec-kit) para a notificação
+## 2. Como lidar com a dependência de HU18 (spec-kit gerado depois desta HU) para a notificação
 
-**Decision**: Definir a interface `MensagemService.notificarAutomatica(entregaId, tipoEvento)` como o ponto de integração esperado, chamada por `ViagemService.registrarCheckpoint` (HU04) a cada marco. Enquanto HU18 não estiver implementada, essa chamada é um *no-op* documentado (ou uma interface com implementação vazia) — o registro do marco em si (FR-001–FR-004, FR-006, FR-007) funciona de ponta a ponta independentemente.
+**Decision**: Definir a interface `MensagemService.notificarAutomatica(entregaId, tipoEvento)` como o ponto de integração esperado, chamada por `ViagemService.registrarCheckpoint` (HU04) a cada marco. Enquanto HU18 não estiver *implementada* (mesmo já com spec-kit gerado — `../HU18-trocar-mensagens-passageiro/`), essa chamada é um *no-op* documentado (ou uma interface com implementação vazia) — o registro do marco em si (FR-001–FR-004, FR-006, FR-007) funciona de ponta a ponta independentemente.
 
-**Rationale**: HU20 não pode ficar bloqueada esperando HU18 (mensageria) ser implementada — o valor de campo do registro do marco (visibilidade no painel, HU19) já é entregável sozinho. Definir a interface agora, mesmo sem a implementação de HU18, evita retrabalho de acoplamento quando HU18 for implementada: `ViagemService` já chama o método certo, só falta a classe concreta.
+**Rationale**: HU20 não pode ficar bloqueada esperando HU18 (mensageria) ser implementada — o valor de campo do registro do marco (visibilidade no painel, HU19) já é entregável sozinho. Definir a interface agora, mesmo antes da implementação de HU18, evita retrabalho de acoplamento quando ela for concluída: `ViagemService` já chama o método certo, só falta a classe concreta (ver `../HU18-trocar-mensagens-passageiro/tasks.md` T026).
 
 **Alternatives considered**: Esperar HU18 estar pronta antes de iniciar HU20 — descartado, atrasaria sem necessidade um recurso que os entregadores já validam em campo (reclamações de horário não avisado, `../../evidencias/reclame-aqui-pack-and-go.md`) e que não depende tecnicamente de HU18 para a parte de registro/visibilidade.
 

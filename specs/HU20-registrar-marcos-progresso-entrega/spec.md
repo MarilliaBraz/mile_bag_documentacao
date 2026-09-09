@@ -8,7 +8,7 @@
 
 **Input**: HU de origem: `../../HUs/motorista/HU20-registrar-marcos-progresso-entrega.md`
 
-**Fontes**: `../../requisitos/01-requisitos-funcionais.md` (RF19), `../../requisitos/04-regras-dominio.md` (RD05), `../../requisitos/05-regras-interface.md` (RI14). Spec guarda-chuva: `../001-milebag-user-stories/spec.md` (fora da consolidação — ver `../../README.md`). Depende de HU04 (`../HU04-iniciar-viagem-rota-congelada/`), que já modela o `CheckpointGps` e o endpoint `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` reaproveitados aqui. Integra-se com HU18 (mensageria, `../../HUs/motorista/HU18-trocar-mensagens-passageiro.md`) para a notificação automática ao passageiro — HU18 ainda não tem ciclo spec-kit nesta data (ver Assumptions).
+**Fontes**: `../../requisitos/01-requisitos-funcionais.md` (RF19), `../../requisitos/04-regras-dominio.md` (RD05), `../../requisitos/05-regras-interface.md` (RI14). Spec guarda-chuva: `../001-milebag-user-stories/spec.md` (fora da consolidação — ver `../../README.md`). Depende de HU04 (`../HU04-iniciar-viagem-rota-congelada/`), que já modela o `CheckpointGps` e o endpoint `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` reaproveitados aqui. Integra-se com HU18 (mensageria, `../HU18-trocar-mensagens-passageiro/spec.md`, com ciclo spec-kit gerado em 2026-09-09, depois desta HU) para a notificação automática ao passageiro (ver Assumptions).
 
 **Nota de origem**: definida em sessão de trabalho de 2026-09-09, a partir do print real da tela "Preencher" do ATIVMOB (`../../evidencias/analise-fluxograma-ativmob.md` §3.4), que mostra os passos "Estou a caminho" e "Chegada no cliente" antes do desfecho final da entrega.
 
@@ -63,6 +63,6 @@ Esta HU não introduz nenhuma entidade nova — reaproveita `CheckpointGps`, já
 
 ## Assumptions
 
-- **Dependência em aberto com HU18**: o disparo da notificação (FR-005) depende do serviço de mensageria de HU18 (`MensagemService`), que ainda não tem ciclo spec-kit nesta data. Esta HU define a interface esperada (`MensagemService.notificarAutomatica(entregaId, tipoEvento)`) e pode ser implementada e validada de ponta a ponta (registro dos marcos, reflexo no painel) mesmo antes de HU18 existir — a notificação em si fica pendente até HU18 ser implementada (ver `tasks.md`).
+- **Dependência em aberto com HU18**: o disparo da notificação (FR-005) depende da implementação do serviço de mensageria de HU18 (`MensagemService`, `../HU18-trocar-mensagens-passageiro/`, com ciclo spec-kit já gerado). Esta HU define a interface esperada (`MensagemService.notificarAutomatica(entregaId, tipoEvento)`) e pode ser implementada e validada de ponta a ponta (registro dos marcos, reflexo no painel) independentemente da ordem de implementação — a notificação em si só funciona depois que HU18 for implementada (ver `tasks.md`).
 - Não há limite de quantas vezes um marco pode ser registrado na mesma entrega (Edge Case) — cada toque é um novo registro, sem deduplicação.
 - A ordem sugerida na interface ("a caminho" antes de "chegada") é apenas uma recomendação de UX (RI14), não uma regra de negócio.
