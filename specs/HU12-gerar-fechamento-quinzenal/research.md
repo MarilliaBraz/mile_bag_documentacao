@@ -2,7 +2,7 @@
 
 **Feature**: [spec.md](./spec.md) | **Plano**: [plan.md](./plan.md)
 
-A escolha de biblioteca de geração de PDF (PDFBox / JasperReports) já está registrada em [`../001-milebag-user-stories/research.md`](../001-milebag-user-stories/research.md), seção **"8. Geração de relatórios do fechamento"**, e o princípio de nunca recalcular sobre dados congelados está na seção **"7. Congelamento (snapshot) da rota"** do mesmo documento. Esta HU aplica ambos, sem introduzir tecnologia nova.
+A escolha de biblioteca de geração de PDF (PDFBox / JasperReports) já está registrada em [`../001-milebag-user-stories/research.md`](../001-milebag-user-stories/research.md), seção **"8. Geração de relatórios do fechamento"**, e o princípio de nunca recalcular sobre dados já consolidados está na seção **"7. Trajeto reconstruído da viagem"** (regenerada em 2026-09-09) do mesmo documento. Esta HU aplica ambos, sem introduzir tecnologia nova.
 
 ## Idempotência da geração de fechamento
 

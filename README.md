@@ -29,8 +29,8 @@ Histórias de usuário, organizadas por persona (motorista, administrador do ten
 
 Especificações no formato spec-kit, geradas a partir das HUs em `HUs/`. Usado pelo fluxo `/speckit-*` (Claude Code) para planejamento e geração de tarefas.
 
-- `001-milebag-user-stories/` — spec consolidada com as 16 HUs originais (derivadas do TAP) agrupadas em 3 User Stories priorizadas (visão geral do produto). HU17 (ver abaixo) foi definida depois, diretamente em sessão de trabalho, e não está incluída nessa consolidação.
-- `HU01-.../` a `HU17-.../` — uma pasta por HU (17 ao todo), cada uma com o ciclo completo do spec-kit: `spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` e `tasks.md`. `plan.md`/`research.md` de cada HU referenciam por link relativo os equivalentes em `001-milebag-user-stories/` para não repetir a definição da stack e da Constitution Check. `tasks.md` segue a fase única User Story 1 (a própria HU) — Setup → Foundational → US1 🎯 MVP → Polish —, sem tarefas de teste (não solicitadas nos specs).
+- `001-milebag-user-stories/` — spec consolidada com as 16 HUs originais (derivadas do TAP) agrupadas em 3 User Stories priorizadas (visão geral do produto). HU17 a HU21 (ver abaixo) foram definidas depois, diretamente em sessão de trabalho, e não estão incluídas nessa consolidação.
+- `HU01-.../` a `HU17-.../` — uma pasta por HU (17 ao todo), cada uma com o ciclo completo do spec-kit: `spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` e `tasks.md`. `plan.md`/`research.md` de cada HU referenciam por link relativo os equivalentes em `001-milebag-user-stories/` para não repetir a definição da stack e da Constitution Check. `tasks.md` segue a fase única User Story 1 (a própria HU) — Setup → Foundational → US1 🎯 MVP → Polish —, sem tarefas de teste (não solicitadas nos specs). HU18 a HU21 (mensageria, painel de entregas do dia, marcos de progresso e ligação direta ao passageiro, ver abaixo) ainda não têm ciclo spec-kit gerado.
 
 ### `sessao/`
 

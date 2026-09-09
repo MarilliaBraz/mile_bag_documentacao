@@ -6,7 +6,7 @@
 
 ## Summary
 
-Job de agregação que, para um tenant e período, percorre as entregas concluídas, resolve a tarifa aplicável (domínio `tarifa`, [HU09](../HU09-configurar-tabelas-tarifa/plan.md)) e o valor de pedágio congelado no snapshot de cada uma, e emite dois relatórios separados (pagamento de entregas; reembolso de pedágios). Faz parte do domínio `fechamento` já mapeado no [plano-mãe](../001-milebag-user-stories/plan.md).
+Job de agregação que, para um tenant e período, percorre as entregas concluídas, resolve a tarifa aplicável (domínio `tarifa`, [HU09](../HU09-configurar-tabelas-tarifa/plan.md)) e o valor de pedágio consolidado no trajeto de cada uma (HU04, regenerado 2026-09-09), e emite dois relatórios separados (pagamento de entregas; reembolso de pedágios). Faz parte do domínio `fechamento` já mapeado no [plano-mãe](../001-milebag-user-stories/plan.md).
 
 ## Technical Context
 
@@ -20,7 +20,7 @@ Mesmos gates avaliados no [plano-mãe](../001-milebag-user-stories/plan.md#const
 
 | Gate | Avaliação para HU12 |
 |---|---|
-| Confiabilidade e rastreabilidade dos dados | PASS — cálculo determinístico a partir de dados já congelados (snapshot de rota, tarifa e pedágio resolvidos), sem consulta a serviços externos no momento do fechamento (FR-001, FR-002) |
+| Confiabilidade e rastreabilidade dos dados | PASS — cálculo determinístico a partir de dados já consolidados (trajeto encerrado, tarifa e pedágio resolvidos), sem consulta a serviços externos no momento do fechamento (FR-001, FR-002) |
 | Separação `core`/`business` (backend) | PASS — subpacote `business/fechamento` orquestra, mas não duplica, a lógica de `tarifa` e `pedagio` (reuso, não cópia) |
 | Isolamento entre tenants (RNF01) | PASS — fechamento e seus itens carregam coluna de tenant; a consulta de entregas do período já é filtrada por tenant via RLS (FR-008) |
 | Simplicidade antes de generalidade | PASS — sem agendamento automático nem reprocessamento sofisticado nesta HU (ver Assumptions do spec.md) |
@@ -41,7 +41,7 @@ mile_bag_api/src/main/java/com/marillia/milebag/business/fechamento/
 mile_bag_app/src/features/back-office/fechamento/    # tela de geração e download do fechamento (HU12)
 ```
 
-**Dependências de implementação**: esta HU só pode ser implementada depois de `business/tarifa` ([HU09](../HU09-configurar-tabelas-tarifa/plan.md)) e `business/pedagio` ([HU10](../HU10-cadastrar-pracas-pedagio/plan.md)), e depende do domínio `entrega`/`rota` (snapshot de viagem) descrito no [plano-mãe](../001-milebag-user-stories/plan.md).
+**Dependências de implementação**: esta HU só pode ser implementada depois de `business/tarifa` ([HU09](../HU09-configurar-tabelas-tarifa/plan.md)) e `business/pedagio` ([HU10](../HU10-cadastrar-pracas-pedagio/plan.md)), e depende do domínio `entrega`/`rota`/`viagem` (trajeto da viagem, HU04) descrito no [plano-mãe](../001-milebag-user-stories/plan.md).
 
 ## Complexity Tracking
 

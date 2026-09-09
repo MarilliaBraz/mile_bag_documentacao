@@ -73,7 +73,7 @@ description: "Task list for HU10 — Cadastrar praças de pedágio"
 
 ### Dependência entre features
 
-O snapshot de rota (spec-mãe, FR-007) e HU12 (fechamento quinzenal) consomem `PracaPedagioService.valorVigenteEm` (T011) e `calcularReembolso` (T012) — HU10 deve estar implementada antes da implementação de HU12 (ver [tasks.md de HU12](../HU12-gerar-fechamento-quinzenal/tasks.md)). Esta HU (HU10), isoladamente, não depende de nenhuma outra.
+O trajeto da viagem (HU04, `CalculoRota`, regenerado 2026-09-09) e HU12 (fechamento quinzenal) consomem `PracaPedagioService.valorVigenteEm` (T011) e `calcularReembolso` (T012) — HU10 deve estar implementada antes da implementação de HU12 (ver [tasks.md de HU12](../HU12-gerar-fechamento-quinzenal/tasks.md)). Esta HU (HU10), isoladamente, não depende de nenhuma outra.
 
 ### Within User Story 1
 

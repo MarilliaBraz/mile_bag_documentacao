@@ -31,7 +31,7 @@ Como administrador do tenant, quero configurar as tarifas pagas por entrega, par
 
 - O que acontece quando uma entrega se enquadra simultaneamente em uma tarifa por motorista e em uma tarifa por região? A tarifa por motorista prevalece sobre a tarifa por região, que prevalece sobre a tarifa padrão do tenant — ordem de especificidade decrescente.
 - O que acontece quando o administrador tenta cadastrar uma tarifa sem valor fixo nem valor por quilômetro? O cadastro deve ser rejeitado — ao menos um dos dois componentes é obrigatório.
-- O que acontece quando uma tarifa é alterada depois que viagens já foram concluídas com a tarifa anterior? As viagens já concluídas não são recalculadas — apenas fechamentos futuros usam o novo valor (ver [snapshot de rota](../001-milebag-user-stories/spec.md), FR-007, que congela a base de cálculo de quilometragem; a tarifa aplicada no fechamento é a vigente no momento da apuração, não do início da viagem).
+- O que acontece quando uma tarifa é alterada depois que viagens já foram concluídas com a tarifa anterior? As viagens já concluídas não são recalculadas — apenas fechamentos futuros usam o novo valor (ver [trajeto da viagem](../001-milebag-user-stories/spec.md), FR-007, regenerado em 2026-09-09, que consolida a base de cálculo de quilometragem no encerramento; a tarifa aplicada no fechamento é a vigente no momento da apuração, não do início da viagem).
 
 ## Requirements *(mandatory)*
 

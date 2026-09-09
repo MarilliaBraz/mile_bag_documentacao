@@ -20,7 +20,7 @@ Mesmos gates avaliados no [plano-mãe](../001-milebag-user-stories/plan.md#const
 
 | Gate | Avaliação para HU10 |
 |---|---|
-| Confiabilidade e rastreabilidade dos dados | PASS — histórico de valores com vigência nunca sobrescrito (FR-002), mesmo princípio do snapshot imutável de rota |
+| Confiabilidade e rastreabilidade dos dados | PASS — histórico de valores com vigência nunca sobrescrito (FR-002), mesmo princípio dos registros append-only do trajeto da viagem (HU04, regenerado 2026-09-09) |
 | Separação `core`/`business` (backend) | PASS — subpacote `business/pedagio` autocontido |
 | Isolamento entre tenants (RNF01) | PASS — praça de pedágio carrega coluna de tenant, sujeita à mesma RLS do restante do domínio |
 

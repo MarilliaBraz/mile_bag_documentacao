@@ -30,4 +30,4 @@ Histórico de valores de uma praça, nunca sobrescrito (FR-002).
 **Relacionamentos**:
 - `PracaPedagio` 1:N `PracaPedagioValor`.
 - `PracaPedagio` N:1 `Tenant`.
-- O snapshot de viagem (ver [spec-mãe](../001-milebag-user-stories/spec.md#key-entities)) grava o **valor resolvido** no momento do congelamento, não uma referência viva a `PracaPedagioValor` — por isso alterações futuras de valor não afetam viagens já congeladas (FR-003).
+- O trajeto da viagem (ver [spec-mãe](../001-milebag-user-stories/spec.md#key-entities), regenerado em 2026-09-09) grava o **valor resolvido** de cada trecho de pedágio identificado a cada `CalculoRota`, e consolida o valor final na `pracasPedagioFinal` no momento do encerramento — não uma referência viva a `PracaPedagioValor` — por isso alterações futuras de valor não afetam trajetos já consolidados (FR-003).

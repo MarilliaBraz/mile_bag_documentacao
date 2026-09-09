@@ -14,11 +14,11 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 
 **Origem:** Seção 3.6 (RNF04).
 
-## RI03 — Escolha de rota entre alternativas ou traçado próprio
+## RI03 — Escolha de rota entre alternativas ou traçado próprio, a qualquer momento da execução
 
-**Descrição:** Ao calcular a rota de uma entrega, a interface deve apresentar ao motorista as rotas alternativas sugeridas pelo serviço de mapas e permitir, como opção explícita, o traçado de uma rota própria diferente das sugeridas.
+**Descrição:** Ao calcular ou recalcular a rota de uma entrega — a qualquer momento durante a execução da viagem, não só antes de partir —, a interface deve apresentar ao motorista as rotas alternativas sugeridas pelo serviço de mapas e permitir, como opção explícita, o traçado de uma rota própria diferente das sugeridas. Cada recálculo deve deixar claro ao motorista que o cálculo anterior continua preservado no histórico do trajeto (RD04), não é descartado.
 
-**Origem:** Seção 2.2.3.
+**Origem:** Seção 2.2.3. Recálculo a qualquer momento da execução acrescentado em sessão de trabalho de 2026-09-09, acompanhando a revisão de RD04/RN02.
 
 ## RI04 — Aplicação do motorista como PWA instalável
 
@@ -26,11 +26,11 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 
 **Origem:** Seção 2.5 (Quadro 3).
 
-## RI05 — Indicação visível de operação offline e status de sincronização
+## RI05 — Indicação visível de operação offline e status de sincronização por item
 
-**Descrição:** Quando a aplicação do motorista estiver operando sem conexão, a interface deve indicar esse estado ao usuário e sinalizar quando os dados capturados estiverem pendentes de sincronização ou já sincronizados.
+**Descrição:** Quando a aplicação do motorista estiver operando sem conexão, a interface deve indicar esse estado ao usuário. Além de um indicador agregado de quantos itens estão pendentes, cada comprovante, ocorrência ou marco de progresso (RF19) capturado deve exibir seu próprio status individual — "pendente de sincronização", "sincronizado com sucesso" ou "falha ao sincronizar" — para que o motorista tenha certeza, item a item, de que o registro chegou ao back-office.
 
-**Origem:** Seções 2.5 e 3.6 (RNF02).
+**Origem:** Seções 2.5 e 3.6 (RNF02). Granularidade por item acrescentada em sessão de trabalho de 2026-09-09, motivada pelo passo "fora do sistema" do fluxograma ATIVMOB — reenvio manual de fotos por WhatsApp ao grupo "Monitoramentos" por falta de confiança na sincronização (`evidencias/analise-fluxograma-ativmob.md` §3.3).
 
 ## RI06 — Back-office responsivo para administrador do tenant e provedor
 
@@ -64,6 +64,30 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 
 ## RI11 — Relatório quinzenal do motorista imprimível, com ajuste sempre justificado
 
-**Descrição:** A tela de relatório quinzenal do motorista deve ser otimizada para impressão (layout limpo, sem elementos de navegação, pronta para gerar PDF/imprimir). Cada linha editável (quilometragem, tarifa aplicada, valor de pedágio) deve exigir o preenchimento do campo de justificativa antes de permitir salvar a correção — não deve existir caminho para registrar um ajuste sem justificativa. O valor original congelado deve continuar visível (ex.: riscado ou em um histórico), ao lado do valor ajustado.
+**Descrição:** A tela de relatório quinzenal do motorista deve ser otimizada para impressão (layout limpo, sem elementos de navegação, pronta para gerar PDF/imprimir). Cada linha editável (quilometragem, tarifa aplicada, valor de pedágio) deve exigir o preenchimento do campo de justificativa antes de permitir salvar a correção — não deve existir caminho para registrar um ajuste sem justificativa. O valor originalmente consolidado do trajeto (RD04) deve continuar visível (ex.: riscado ou em um histórico), ao lado do valor ajustado.
 
-**Origem:** Definida em sessão de trabalho de 2026-08-21, a pedido da administração/product owner (RN13, RF16).
+**Origem:** Definida em sessão de trabalho de 2026-08-21, a pedido da administração/product owner (RN13, RF16). Redação ajustada em 2026-09-09 ("valor original congelado" → "valor originalmente consolidado do trajeto"), acompanhando a revisão de RD04/RN02.
+
+## RI12 — Conversa por entrega, acessível ao motorista no app e ao passageiro por canal externo
+
+**Descrição:** A aplicação do motorista deve exibir, para cada entrega, uma conversa única com o passageiro (mensagens manuais e notificações automáticas em uma mesma linha do tempo), seguindo o mesmo princípio de mínimo de toques (RI02). O passageiro acessa essa mesma conversa por um canal externo ao sistema autenticado, restrito apenas à entrega em questão — sem exigir cadastro, senha ou instalação de aplicativo.
+
+**Origem:** Definida em sessão de trabalho de 2026-09-08, a pedido da administração/product owner (RF17, RD14).
+
+## RI13 — Painel de atividades com contador de pendentes e retorno pós-baixa
+
+**Descrição:** A tela inicial da aplicação do motorista deve exibir a lista de entregas autoatribuídas ainda pendentes (RD15), com um contador visível de quantas restam. Ao concluir a baixa de uma entrega — comprovante (HU06) ou ocorrência (HU07) —, a interface deve retornar automaticamente a essa lista, com o contador já atualizado, seguindo o princípio de mínimo de toques (RI02).
+
+**Origem:** Definida em sessão de trabalho de 2026-09-09, a partir da comparação com o fluxograma do ATIVMOB — ver `evidencias/analise-fluxograma-ativmob.md`.
+
+## RI14 — Marcos de progresso como ações de um toque
+
+**Descrição:** A tela da entrega deve oferecer os marcos "a caminho do endereço" e "chegada no endereço" (RF19) como ações de um toque cada, seguindo o princípio de mínimo de toques (RI02). O painel de entregas do dia (RD15/HU19) deve refletir o marco mais recente de cada entrega, além do contador geral de pendentes.
+
+**Origem:** Definida em sessão de trabalho de 2026-09-09, a partir do print real da tela "Preencher" do ATIVMOB (`evidencias/analise-fluxograma-ativmob.md` §3.4).
+
+## RI15 — Botão de ligação direta ao passageiro
+
+**Descrição:** A tela da entrega deve exibir um botão de ligação direta (ex.: link `tel:`) para o telefone do passageiro (RD02, RF20), disponível no mesmo local onde a conversa por entrega é exibida (RI12).
+
+**Origem:** Definida em sessão de trabalho de 2026-09-09, a partir do print real da tela "Preencher" do ATIVMOB (`evidencias/analise-fluxograma-ativmob.md` §3.4).

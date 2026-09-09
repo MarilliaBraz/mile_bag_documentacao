@@ -6,7 +6,7 @@
 
 ## Summary
 
-Relatório sob demanda (não persistido) das entregas do motorista autenticado no período de fechamento em andamento, com os valores vigentes usados no cálculo do pagamento, pronto para impressão. Para cada entrega, o motorista pode registrar um Ajuste de viagem — uma correção pontual em quilometragem, tarifa aplicada ou valor de pedágio, sempre com justificativa obrigatória — sem jamais sobrescrever o snapshot original da Viagem (HU04). O fechamento (HU12) passa a consumir o valor vigente (ajustado, se houver) em vez do valor bruto do snapshot.
+Relatório sob demanda (não persistido) das entregas do motorista autenticado no período de fechamento em andamento, com os valores vigentes usados no cálculo do pagamento, pronto para impressão. Para cada entrega, o motorista pode registrar um Ajuste de viagem — uma correção pontual em quilometragem, tarifa aplicada ou valor de pedágio, sempre com justificativa obrigatória — sem jamais sobrescrever os valores finais consolidados do Trajeto (HU04, regenerado 2026-09-09). O fechamento (HU12) passa a consumir o valor vigente (ajustado, se houver) em vez do valor bruto consolidado do trajeto.
 
 ## Technical Context
 
@@ -58,7 +58,7 @@ mile_bag_app/src/features/motorista/
 └── relatorio-quinzenal/  # tela de relatório imprimível + formulário de ajuste com justificativa obrigatória
 ```
 
-**Structure Decision**: `AjusteViagem` fica em `business/viagem`, junto da entidade `Viagem` (HU04) — é a mesma decisão de agrupamento já tomada em HU04 (viagem como pacote próprio, irmão de `business/rota`); um ajuste é conceitualmente parte do agregado da viagem, não um domínio à parte. Evita um pacote `business/ajuste` isolado para uma única entidade pequena, mesmo raciocínio aplicado em HU16 para `PlanoAssinatura`.
+**Structure Decision**: `AjusteViagem` fica em `business/viagem`, junto da entidade `Trajeto` (HU04, renomeada de `Viagem` em 2026-09-09) — é a mesma decisão de agrupamento já tomada em HU04 (viagem como pacote próprio, irmão de `business/rota`); um ajuste é conceitualmente parte do agregado da viagem, não um domínio à parte. Evita um pacote `business/ajuste` isolado para uma única entidade pequena, mesmo raciocínio aplicado em HU16 para `PlanoAssinatura`.
 
 ## Complexity Tracking
 

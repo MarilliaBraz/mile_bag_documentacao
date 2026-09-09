@@ -45,28 +45,28 @@ description: "Task list for HU17 — Conferir e corrigir meu relatório quinzena
 
 ## Phase 3: User Story 1 - Conferir e corrigir meu relatório quinzenal antes do fechamento (Priority: P1) 🎯 MVP
 
-**Goal**: O motorista visualiza e imprime seu relatório do período em andamento e pode corrigir, com justificativa obrigatória, os valores calculados (quilometragem, tarifa aplicada, pedágio) de suas próprias entregas, sem que isso apague o valor originalmente congelado.
+**Goal**: O motorista visualiza e imprime seu relatório do período em andamento e pode corrigir, com justificativa obrigatória, os valores calculados (quilometragem, tarifa aplicada, pedágio) de suas próprias entregas, sem que isso apague o valor finalmente consolidado do trajeto.
 
-**Independent Test**: Com uma entrega já com viagem congelada (HU04), acessar o relatório, tentar salvar uma correção sem justificativa (deve ser recusado), salvar uma correção com justificativa (deve ser aceito e refletido no relatório), e confirmar que o valor original continua visível no histórico.
+**Independent Test**: Com uma entrega já com trajeto consolidado (HU04), acessar o relatório, tentar salvar uma correção sem justificativa (deve ser recusado), salvar uma correção com justificativa (deve ser aceito e refletido no relatório), e confirmar que o valor original continua visível no histórico.
 
 ### Implementation for User Story 1
 
-- [ ] T005 [P] [US1] Implementar `RelatorioMotoristaService.consultarRelatorio(motoristaId, periodoInicio, periodoFim)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/RelatorioMotoristaService.java`, retornando as entregas do motorista com viagem congelada no período, com os valores vigentes (depende de T004; FR-001)
-- [ ] T006 [US1] Implementar `AjusteViagemService.resolverValorVigente(viagemId, campo)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/AjusteViagemService.java` — retorna o `valorNovo` do ajuste mais recente daquele campo, ou o valor original do snapshot da `Viagem` se não houver ajuste; usado por T005 e por HU12 (T013) (depende de T004)
-- [ ] T007 [US1] Implementar `AjusteViagemService.registrarAjuste(viagemId, motoristaId, campo, valorNovo, justificativa)`, validando que a viagem pertence a uma entrega do `motoristaId` informado (FR-007), que a viagem existe (FR-008), e que `justificativa` não é vazia (FR-004) — calcula `valorAnterior` chamando `resolverValorVigente` antes de persistir o novo registro (depende de T004, T006)
+- [ ] T005 [P] [US1] Implementar `RelatorioMotoristaService.consultarRelatorio(motoristaId, periodoInicio, periodoFim)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/RelatorioMotoristaService.java`, retornando as entregas do motorista com trajeto consolidado no período, com os valores vigentes (depende de T004; FR-001)
+- [ ] T006 [US1] Implementar `AjusteViagemService.resolverValorVigente(trajetoId, campo)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/AjusteViagemService.java` — retorna o `valorNovo` do ajuste mais recente daquele campo, ou o valor final consolidado do `Trajeto` se não houver ajuste; usado por T005 e por HU12 (T013) (depende de T004)
+- [ ] T007 [US1] Implementar `AjusteViagemService.registrarAjuste(trajetoId, motoristaId, campo, valorNovo, justificativa)`, validando que o trajeto pertence a uma entrega do `motoristaId` informado (FR-007), que o trajeto existe e está consolidado (FR-008), e que `justificativa` não é vazia (FR-004) — calcula `valorAnterior` chamando `resolverValorVigente` antes de persistir o novo registro (depende de T004, T006)
 - [ ] T008 [US1] Implementar `RelatorioMotoristaController` com `GET /api/v1/motorista/relatorio-quinzenal` em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/controller/RelatorioMotoristaController.java`, resolvendo `motoristaId` a partir do claim do token — nunca de parâmetro do cliente (depende de T005)
 - [ ] T009 [US1] Implementar `AjusteViagemController` com `POST /api/v1/motorista/viagens/{viagemId}/ajustes` e `GET /api/v1/motorista/viagens/{viagemId}/ajustes` em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/controller/AjusteViagemController.java`, retornando 400/403/404 conforme `contracts/relatorio-motorista-api.md` (depende de T007)
 - [ ] T010 [US1] Criar tela de relatório em `mile_bag_app/src/features/motorista/relatorio-quinzenal/RelatorioQuinzenal.tsx`, consumindo `GET /api/v1/motorista/relatorio-quinzenal`, com folha de estilo `@media print` dedicada — sem navegação, layout pronto para impressão (depende de T008; FR-002, RI11)
 - [ ] T011 [US1] Criar `AjusteForm.tsx` em `mile_bag_app/src/features/motorista/relatorio-quinzenal/`, com um campo de justificativa obrigatório que bloqueia o botão de salvar enquanto vazio, consumindo `POST /api/v1/motorista/viagens/{viagemId}/ajustes`, integrado a cada linha editável de `RelatorioQuinzenal.tsx` (depende de T009, T010; FR-003, FR-004, Acceptance Scenario 2)
-- [ ] T012 [US1] Exibir, em `RelatorioQuinzenal.tsx`, o valor originalmente congelado ao lado do valor vigente quando `temAjuste = true`, com um link para o histórico completo de ajustes daquela viagem (`GET .../ajustes`) (depende de T010; RI11, Acceptance Scenario 3 e 5)
+- [ ] T012 [US1] Exibir, em `RelatorioQuinzenal.tsx`, o valor finalmente consolidado do trajeto ao lado do valor vigente quando `temAjuste = true`, com um link para o histórico completo de ajustes daquele trajeto (`GET .../ajustes`) (depende de T010; RI11, Acceptance Scenario 3 e 5)
 
-**Checkpoint**: Relatório e registro de ajuste funcionais de ponta a ponta — testável de forma independente, desde que uma Viagem já exista (produzida por HU04).
+**Checkpoint**: Relatório e registro de ajuste funcionais de ponta a ponta — testável de forma independente, desde que um Trajeto consolidado já exista (produzido por HU04).
 
 ---
 
 ## Final Phase: Polish & Cross-Cutting Concerns
 
-- [ ] T013 Ajustar `FechamentoService` (HU12, `mile_bag_api/.../business/fechamento/service/`) para chamar `AjusteViagemService.resolverValorVigente` ao montar cada `ItemFechamento`, em vez de usar diretamente os campos brutos do snapshot de `Viagem` (depende de T006; FR-006, dependência cruzada com HU12 — ver `research.md` item 4)
+- [ ] T013 Ajustar `FechamentoService` (HU12, `mile_bag_api/.../business/fechamento/service/`) para chamar `AjusteViagemService.resolverValorVigente` ao montar cada `ItemFechamento`, em vez de usar diretamente os campos finais brutos de `Trajeto` (depende de T006; FR-006, dependência cruzada com HU12 — ver `research.md` item 4)
 - [ ] T014 [P] Adicionar índice em `ajuste_viagem (viagem_id, campo, criado_em DESC)` para a consulta de "valor mais recente" não degradar conforme o histórico cresce
 - [ ] T015 Executar a validação descrita em [quickstart.md](./quickstart.md)
 
@@ -83,7 +83,7 @@ description: "Task list for HU17 — Conferir e corrigir meu relatório quinzena
 
 ### Dependência entre features (fora desta HU)
 
-- Esta HU **depende de** [HU04](../HU04-iniciar-viagem-rota-congelada/spec.md): não há o que ajustar antes de uma `Viagem` existir (FR-008).
+- Esta HU **depende de** [HU04](../HU04-iniciar-viagem-rota-congelada/spec.md): não há o que ajustar antes de um `Trajeto` consolidado existir (FR-008).
 - [HU12](../HU12-gerar-fechamento-quinzenal/spec.md) **depende desta HU** para refletir ajustes no pagamento: T013 é a integração — se HU12 já estiver implementada sem essa chamada, T013 é o ponto de reconciliação.
 - [HU09](../HU09-configurar-tabelas-tarifa/spec.md) e [HU10](../HU10-cadastrar-pracas-pedagio/spec.md) não são pré-requisito direto desta HU (o motorista corrige o valor final aplicado, não reconfigura a tabela de tarifa ou o cadastro de pedágio).
 

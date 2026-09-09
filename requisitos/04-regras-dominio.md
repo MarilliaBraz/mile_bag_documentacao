@@ -10,9 +10,9 @@ Conceitos, invariantes e relações estruturais do modelo de domínio do sistema
 
 ## RD02 — BDO (Baggage Delivery Order)
 
-**Descrição:** O BDO é o telex do WorldTracer, impresso pela companhia aérea, que autoriza e formaliza a devolução de uma bagagem irregular ao passageiro. É o documento de origem de toda entrega no sistema — nenhuma entrega existe sem um BDO capturado. Um BDO capturado permanece associado à imagem original como prova documental.
+**Descrição:** O BDO é o telex do WorldTracer, impresso pela companhia aérea, que autoriza e formaliza a devolução de uma bagagem irregular ao passageiro. É o documento de origem de toda entrega no sistema — nenhuma entrega existe sem um BDO capturado. Um BDO capturado permanece associado à imagem original como prova documental. Entre os campos extraídos/conferidos está o telefone de contato do passageiro e, quando constar no telex, o e-mail — telefone é usado por RF17 para a mensageria via WhatsApp; e-mail, quando ausente, faz com que a mensageria daquela entrega opere só por WhatsApp (RD14).
 
-**Origem:** Seções 1.2 e 2.2.1.
+**Origem:** Seções 1.2 e 2.2.1. Nota sobre telefone/e-mail acrescentada em 2026-09-08, dependência de RF17.
 
 ## RD03 — Entrega principal e bagagem carona
 
@@ -20,17 +20,19 @@ Conceitos, invariantes e relações estruturais do modelo de domínio do sistema
 
 **Origem:** Seções 2.2 e 3.6 (RF05).
 
-## RD04 — Snapshot de rota (viagem)
+## RD04 — Trajeto da viagem
 
-**Descrição:** No início de cada viagem, é registrado um snapshot imutável composto por: quilometragem de ida, quilometragem de volta, praças de pedágio do trajeto e tempo estimado. Esse snapshot, uma vez criado, é o dado de referência único para o cálculo do pagamento — não é substituído por novas consultas ao serviço de mapas.
+**Descrição:** O trajeto de uma viagem é reconstruído a partir de uma sequência de registros datados: (a) cada cálculo de rota (RF03) usado pelo motorista durante a execução — incluindo recálculos por desvio —, com quilometragem de ida/volta, praças de pedágio e tempo estimado de cada cálculo; e (b) os checkpoints de GPS capturados nos momentos em que o app já está em uso — partida (RF04), marcos de progresso "a caminho"/"chegada" (RF19) e o comprovante final ou ocorrência (RD06/RD07, que já trazem coordenadas). Ao encerrar a entrega, o sistema consolida essa sequência em quilometragem, pedágio e tempo finais, usados como base do pagamento (RN02). Diferente do modelo anterior, nenhum desses registros é travado como imutável antes do fim da viagem — o motorista pode recalcular a rota quantas vezes forem necessárias, sem perder o histórico dos cálculos anteriores.
 
-**Origem:** Seções 2.2.2 e 3.6 (RF04).
+**Origem:** Seções 2.2.2 e 3.6 (RF04 original — antigo "snapshot de rota"). Revisado em sessão de trabalho de 2026-09-09, a pedido da administração/product owner: o motorista precisa poder se desviar por problemas reais na estrada, mas a empresa continua precisando conferir a quilometragem realmente percorrida. Substitui o modelo de snapshot único imutável por uma sequência de registros que reconstrói o trajeto real. Ver `evidencias/analise-fluxograma-ativmob.md` §3.2 e RN02/RN14.
 
 ## RD05 — Ciclo de vida da entrega
 
-**Descrição:** Uma entrega percorre os seguintes estados: BDO capturado → autoatribuído a um motorista → rota calculada e snapshot congelado → em execução → encerrada com comprovante de entrega (POD) OU com ocorrência registrada e BDO reaberto (retornando ao início do ciclo). Uma entrega não transita para "encerrada com sucesso" sem POD registrado.
+**Descrição:** Uma entrega percorre os seguintes estados: BDO capturado → autoatribuído a um motorista → rota calculada e viagem iniciada (RD04) → em execução → encerrada com comprovante de entrega (POD) OU com ocorrência registrada e BDO reaberto (retornando ao início do ciclo). Uma entrega não transita para "encerrada com sucesso" sem POD registrado.
 
-**Origem:** Seções 2.2.1 a 2.2.4 e 3.6 (RF01–RF07).
+Durante o estado "em execução", o motorista pode registrar dois marcos de progresso opcionais e sequenciais — **"a caminho do endereço"** e **"chegada no endereço"** (RF19) — que são apenas informativos: não bloqueiam nem exigem-se como pré-condição para o registro direto do comprovante (RF06) ou de ocorrência (RF07). Cada marco registrado dispara uma notificação automática ao passageiro (RD14/RF17) e é refletido no painel de entregas do dia (RD15).
+
+**Origem:** Seções 2.2.1 a 2.2.4 e 3.6 (RF01–RF07). Marcos de progresso acrescentados em sessão de trabalho de 2026-09-09, a partir da comparação com a tela real "Preencher" do ATIVMOB (`evidencias/analise-fluxograma-ativmob.md` §3.4).
 
 ## RD06 — Comprovante de entrega (POD)
 
@@ -76,6 +78,18 @@ Conceitos, invariantes e relações estruturais do modelo de domínio do sistema
 
 ## RD13 — Ajuste de viagem
 
-**Descrição:** Um ajuste é um registro que corrige um dos valores calculados de uma viagem já congelada (quilometragem de ida/volta, tarifa aplicada ou valor de pedágio), feito pelo próprio motorista, sempre com justificativa obrigatória e data/hora do ajuste. O ajuste nunca sobrescreve o snapshot original da viagem (RD04) — ele é um registro adicional, vinculado à viagem, que passa a ser o valor usado no fechamento (RN13) enquanto o valor congelado original permanece preservado no histórico, para auditoria.
+**Descrição:** Um ajuste é um registro que corrige um dos valores finais calculados de uma viagem já encerrada (quilometragem de ida/volta, tarifa aplicada ou valor de pedágio), feito pelo próprio motorista, sempre com justificativa obrigatória e data/hora do ajuste. Diferente da justificativa de divergência exigida durante a execução da viagem (RN14), o ajuste de RD13 acontece depois, na conferência do relatório quinzenal (RN13/HU17). O ajuste nunca sobrescreve o valor final consolidado do trajeto (RD04) — ele é um registro adicional, vinculado à viagem, que passa a ser o valor usado no fechamento (RN13) enquanto o valor originalmente consolidado permanece preservado no histórico, para auditoria.
 
-**Origem:** Definida em sessão de trabalho de 2026-08-21, a pedido da administração/product owner (RN13, RF16).
+**Origem:** Definida em sessão de trabalho de 2026-08-21, a pedido da administração/product owner (RN13, RF16). Redação ajustada em 2026-09-09 (de "viagem congelada"/"snapshot" para "trajeto consolidado"), acompanhando a revisão de RD04/RN02 — o mecanismo de ajuste continua o mesmo.
+
+## RD14 — Mensagem
+
+**Descrição:** Uma mensagem é um registro de comunicação vinculado a uma entrega específica, com autor (motorista, passageiro ou o próprio sistema, no caso de notificação automática de mudança de status), canal (WhatsApp ou e-mail), conteúdo, data/hora e tipo (manual ou automática). O passageiro não é um perfil de usuário do sistema (RD12) — ele acessa e responde à conversa pelo próprio WhatsApp ou cliente de e-mail, sem autenticação equivalente à dos demais perfis. O canal usado em cada mensagem é determinado pelo contato disponível na entrega (RD02): WhatsApp quando há telefone; e-mail quando há e-mail; ambos, quando os dois estão disponíveis. Uma mensagem nunca existe desvinculada de uma entrega.
+
+**Origem:** Definida em sessão de trabalho de 2026-09-08, a pedido da administração/product owner (RF17). Não consta no TAP original — TAP excluía "atendimento ao passageiro final" do escopo (RN12), exclusão removida nesta mesma sessão. Canais (WhatsApp e e-mail) decididos na mesma sessão — ver exceção a RNF08.
+
+## RD15 — Painel de entregas do dia
+
+**Descrição:** O painel de entregas do dia é uma visão agregada, calculada a partir das entregas já autoatribuídas ao motorista (RD05) e ainda não encerradas, sem constituir uma entidade própria despachada pelo backoffice. Reúne também as bagagens carona vinculadas (RD03) às entregas principais listadas. Exibe um contador de quantas entregas restam pendentes de baixa. A ordem de exibição das entregas no painel é definida pelo próprio motorista (ex.: ordem de captura do BDO) — o sistema não calcula nem sugere automaticamente a sequência ótima de execução entre elas, o que constituiria roteirização automática de múltiplas paradas, excluída pela RN12.
+
+**Origem:** Definida em sessão de trabalho de 2026-09-09, a partir da comparação com o fluxograma do ATIVMOB (`evidencias/analise-fluxograma-ativmob.md`) e da oportunidade já registrada em `evidencias/analise-oportunidades.md` §2.3.

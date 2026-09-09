@@ -2,9 +2,11 @@
 
 **Feature**: [../spec.md](../spec.md)
 
+**Regenerado em 2026-09-09** — os dois endpoints abaixo passam a ser chamáveis a qualquer momento durante a execução da viagem, não só antes de HU04 iniciar a viagem. A navegação exibida ao motorista usa sempre estes cálculos internos — não há endpoint ou handoff para app de mapas externo.
+
 ## `POST /api/v1/entregas/{entregaId}/rotas/calcular`
 
-Calcula as alternativas de rota entre a base do motorista e o endereço de entrega do BDO associado.
+Calcula as alternativas de rota entre a posição atual do motorista (ou a base, se a viagem ainda não começou) e o endereço de entrega do BDO associado. Pode ser chamado quantas vezes forem necessárias, inclusive com a viagem já em execução (recálculo por desvio).
 
 - **Request**: opcionalmente, coordenadas de destino ajustadas manualmente (quando a geocodificação automática falhou).
 - **Response 200**: lista de alternativas de rota (distância, tempo estimado, trechos com pedágio).
@@ -14,10 +16,11 @@ Calcula as alternativas de rota entre a base do motorista e o endereço de entre
 
 ## `POST /api/v1/entregas/{entregaId}/rotas/selecionar`
 
-Registra a rota escolhida pelo motorista (sugerida ou própria), como preparação para o início da viagem (HU04).
+Registra a rota escolhida pelo motorista (sugerida ou própria). Se a viagem ainda não foi iniciada, fica como a seleção corrente, consumida por `POST /api/v1/entregas/{entregaId}/viagem/iniciar` (contrato de HU04) como o `CalculoRota` inicial. Se a viagem já está em execução, este mesmo endpoint aciona `ViagemService.registrarCalculoRota` (HU04) e a seleção vira um novo `CalculoRota` no histórico do trajeto, sem apagar os anteriores.
 
 - **Request**: `tipoSelecao` (`sugerida` ou `propria`), identificador da alternativa (quando sugerida) ou traçado manual + `justificativa` (quando própria).
-- **Response 200**: seleção registrada, pronta para ser congelada por `POST /api/v1/entregas/{entregaId}/viagem/iniciar` (contrato de HU04).
+- **Response 200**: seleção registrada — como cálculo inicial (viagem ainda não iniciada) ou como novo `CalculoRota` do trajeto em execução (HU04).
 - **Erros**:
   - `400` — `tipoSelecao = propria` sem `justificativa`.
   - `404` — entrega não encontrada ou não pertence ao tenant.
+  - `409` — a viagem desta entrega já está encerrada (trajeto consolidado, HU04); não é possível registrar novo cálculo.

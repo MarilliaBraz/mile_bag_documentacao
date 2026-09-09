@@ -14,9 +14,9 @@ Não há decisão de stack nova além do que já está em [`../001-milebag-user-
 
 ## 2. Um registro de ajuste por correção, não um "editar em lugar"
 
-**Decision**: Cada correção gera um novo registro `AjusteViagem` (campo, valor anterior, valor novo, justificativa, autor, data). Não existe operação de UPDATE sobre um ajuste já salvo, nem sobre o snapshot da `Viagem`.
+**Decision**: Cada correção gera um novo registro `AjusteViagem` (campo, valor anterior, valor novo, justificativa, autor, data). Não existe operação de UPDATE sobre um ajuste já salvo, nem sobre os campos finais consolidados do `Trajeto`.
 
-**Rationale**: É a única forma de cumprir FR-005/RD13 (histórico completo preservado) e o princípio de auditabilidade — um valor "corrigido de novo" produz um novo registro, não some o rastro do anterior. Consistente com o padrão já usado no projeto para o snapshot de rota em si (RN02): nada congelado é sobrescrito, só complementado.
+**Rationale**: É a única forma de cumprir FR-005/RD13 (histórico completo preservado) e o princípio de auditabilidade — um valor "corrigido de novo" produz um novo registro, não some o rastro do anterior. Consistente com o padrão já usado no projeto para os registros do trajeto em si (RN02, regenerada 2026-09-09): nenhum registro do histórico é sobrescrito, só complementado — seja o `CalculoRota`/`CheckpointGps` append-only de HU04, seja o `AjusteViagem` desta HU.
 
 **Alternatives considered**: Um único registro de "valor vigente" por (viagem, campo), atualizado a cada correção — descartado por apagar o histórico de correções anteriores, contrariando FR-005 e o Acceptance Scenario 5 do spec.
 
@@ -30,7 +30,7 @@ Não há decisão de stack nova além do que já está em [`../001-milebag-user-
 
 ## 4. Como o Fechamento (HU12) passa a resolver o valor vigente
 
-**Decision**: Ao montar cada `ItemFechamento`, o serviço de fechamento consulta, para a `Viagem` da entrega, o `AjusteViagem` mais recente de cada campo (`KM_IDA`, `KM_VOLTA`, `TARIFA_APLICADA`, `VALOR_PEDAGIO`); se existir, usa o valor ajustado; senão, usa o valor original do snapshot da `Viagem`. Isso é uma pequena extensão da lógica de `HU12`, documentada como dependência cruzada em `data-model.md` desta HU e em `../HU12-gerar-fechamento-quinzenal/data-model.md`.
+**Decision**: Ao montar cada `ItemFechamento`, o serviço de fechamento consulta, para o `Trajeto` da entrega, o `AjusteViagem` mais recente de cada campo (`KM_IDA`, `KM_VOLTA`, `TARIFA_APLICADA`, `VALOR_PEDAGIO`); se existir, usa o valor ajustado; senão, usa o valor final consolidado do `Trajeto`. Isso é uma pequena extensão da lógica de `HU12`, documentada como dependência cruzada em `data-model.md` desta HU e em `../HU12-gerar-fechamento-quinzenal/data-model.md`.
 
 **Rationale**: É exatamente o que FR-006 e RN13 exigem — sem essa extensão, o ajuste do motorista nunca chegaria a afetar o pagamento, esvaziando o propósito da HU.
 

@@ -16,14 +16,14 @@
 
 Como administrador do tenant, quero gerar o fechamento periódico de pagamento de entregas e de reembolso de pedágios, para que eu saiba exatamente quanto devo pagar a cada motorista, sem apuração manual.
 
-**Why this priority**: Única HU desta pasta — é o ponto em que os dados registrados durante a operação (entregas com snapshot congelado, tarifas, pedágios) se transformam em valor a pagar. É o motivo de ser do "módulo financeiro" (spec-mãe, User Story 2).
+**Why this priority**: Única HU desta pasta — é o ponto em que os dados registrados durante a operação (entregas com trajeto consolidado, tarifas, pedágios) se transformam em valor a pagar. É o motivo de ser do "módulo financeiro" (spec-mãe, User Story 2).
 
-**Independent Test**: Pode ser testado com um tenant que já tenha entregas concluídas com snapshot de rota congelado (dependência de HU04 no spec-mãe) e tarifas/pedágios cadastrados (HU09, HU10) — gerando o fechamento do período e conferindo os totais por motorista contra um cálculo manual de referência.
+**Independent Test**: Pode ser testado com um tenant que já tenha entregas concluídas com trajeto de viagem consolidado (dependência de HU04 no spec-mãe, regenerado 2026-09-09) e tarifas/pedágios cadastrados (HU09, HU10) — gerando o fechamento do período e conferindo os totais por motorista contra um cálculo manual de referência.
 
 **Acceptance Scenarios**:
 
 1. **Given** que o período de fechamento se encerrou e existem entregas concluídas nesse período, **When** o administrador solicita a geração do fechamento, **Then** o sistema calcula, para cada motorista, o valor de pagamento de entregas e o valor de reembolso de pedágios, separadamente.
-2. **Given** que uma entrega tem snapshot de rota congelado, **When** o fechamento calcula o valor dessa entrega, **Then** o cálculo usa exclusivamente os valores do snapshot (quilometragem, pedágios) — nunca uma nova consulta ao serviço de mapas (RN02).
+2. **Given** que uma entrega tem o trajeto da viagem já consolidado (encerrado), **When** o fechamento calcula o valor dessa entrega, **Then** o cálculo usa exclusivamente os valores finais do trajeto (`kmIdaFinal`, `kmVoltaFinal`, `pracasPedagioFinal`) — nunca uma nova consulta ao serviço de mapas (RN02).
 3. **Given** que uma entrega está sujeita a mais de uma tarifa aplicável (motorista, região, padrão), **When** o fechamento calcula o valor de pagamento, **Then** aplica a tarifa resolvida com a mesma regra de especificidade de [HU09](../HU09-configurar-tabelas-tarifa/spec.md).
 4. **Given** que o fechamento foi gerado, **When** o administrador consulta o resultado, **Then** os relatórios de pagamento de entregas e de reembolso de pedágios são apresentados como documentos distintos (RN08).
 5. **Given** que um fechamento já foi gerado para um período, **When** o administrador tenta gerar novamente o fechamento do mesmo período, **Then** o sistema impede a duplicação ou reaproveita o fechamento já existente, nunca produzindo dois fechamentos para o mesmo período e tenant.
@@ -40,8 +40,8 @@ Como administrador do tenant, quero gerar o fechamento periódico de pagamento d
 
 ### Functional Requirements
 
-- **FR-001**: O sistema MUST calcular, para um período de fechamento, o valor de pagamento de entregas devido a cada motorista, com base nos snapshots de rota congelados e nas tarifas resolvidas para cada entrega concluída no período.
-- **FR-002**: O sistema MUST calcular, para o mesmo período, o valor de reembolso de pedágio devido a cada motorista, com base nos valores de pedágio congelados no snapshot de cada entrega.
+- **FR-001**: O sistema MUST calcular, para um período de fechamento, o valor de pagamento de entregas devido a cada motorista, com base nos trajetos de viagem já consolidados e nas tarifas resolvidas para cada entrega concluída no período.
+- **FR-002**: O sistema MUST calcular, para o mesmo período, o valor de reembolso de pedágio devido a cada motorista, com base nos valores de pedágio consolidados no trajeto de cada entrega.
 - **FR-003**: O sistema MUST apresentar o valor de pagamento de entregas e o valor de reembolso de pedágios como totais separados, nunca somados em uma única linha.
 - **FR-004**: O sistema MUST considerar, no fechamento de um período, apenas entregas encerradas com comprovante dentro desse período.
 - **FR-005**: O sistema MUST impedir a geração de mais de um fechamento para o mesmo tenant e o mesmo período.

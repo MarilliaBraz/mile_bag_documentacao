@@ -41,7 +41,7 @@ O arquivo `.specify/memory/constitution.md` (raiz de `Projeto_PI`) está com os 
 | Gate | Fonte | Avaliação |
 |---|---|---|
 | Simplicidade antes de generalidade | `CONSTITUTION.md` §2.3 | PASS — estrutura por domínio (tenant, BDO, entrega, rota, POD, ocorrência, tarifa, pedágio, fechamento, plano) sem camadas especulativas |
-| Confiabilidade e rastreabilidade dos dados | `CONSTITUTION.md` §2.1 | PASS — snapshot imutável de rota (FR-007) e histórico de ocorrências preservado (FR-011) já fazem parte do spec |
+| Confiabilidade e rastreabilidade dos dados | `CONSTITUTION.md` §2.1 | PASS — trajeto append-only da viagem (FR-007, regenerado 2026-09-09) e histórico de ocorrências preservado (FR-011) já fazem parte do spec |
 | Segurança e privacidade por padrão | `CONSTITUTION.md` §2.4 | PASS — isolamento entre tenants (FR-022) e conformidade LGPD são requisitos não funcionais do spec |
 | Separação `core`/`business` (backend) | `CONVENTIONS.md` §1.1 | PASS — ver Project Structure |
 | Organização por `feature` (frontend) | `CONVENTIONS.md` §1.2 | PASS — ver Project Structure |
@@ -81,7 +81,8 @@ mile_bag_api/                              # Back-end — Java 21 / Spring Boot 
 │   │   ├── tenant/                        # tenant, plano de assinatura, onboarding (US1, US2)
 │   │   ├── bdo/                           # captura, OCR, conferência (US1)
 │   │   ├── entrega/                       # ciclo de vida da entrega, bagagem carona (US1, US2)
-│   │   ├── rota/                          # cálculo de rota e snapshot de viagem (US1)
+│   │   ├── rota/                          # cálculo/recálculo de rota (US1)
+│   │   ├── viagem/                        # trajeto da viagem — Trajeto/CalculoRota/CheckpointGps (US1, regenerado 2026-09-09; ver HU04)
 │   │   ├── comprovante/                   # POD — comprovante de entrega (US1)
 │   │   ├── ocorrencia/                    # ocorrências e reabertura de BDO (US2)
 │   │   ├── tarifa/                        # tabelas de tarifa (US2)

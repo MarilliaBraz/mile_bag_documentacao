@@ -62,13 +62,24 @@ Este documento resolve os itens marcados `NEEDS CLARIFICATION` no Technical Cont
 
 **Alternatives considered**: Sincronização em tempo real via WebSocket foi descartada implicitamente pela própria natureza do requisito (RNF02 exige operação *sem* conexão); não se aplica a um cenário que precisa funcionar offline por definição.
 
-## 7. Congelamento (snapshot) da rota
+## 7. Trajeto reconstruído da viagem
 
-**Decision**: A viagem armazena uma cópia imutável dos valores calculados no momento do início (quilometragem de ida/volta, pedágios, tempo estimado) como um registro próprio, e não como referência a um cálculo recalculável.
+**Regenerado em 2026-09-09** — substitui a decisão original de snapshot único imutável, gravado no início da viagem. Ver `../../evidencias/analise-fluxograma-ativmob.md` §3.2 e `../../sessao/2026-09-09.md`.
 
-**Rationale**: Requisito de negócio explícito (RN02 em `requisitos/03-regras-negocio.md`, RD04): o valor pago deve ser sempre reconstituível a partir do dado congelado, nunca de uma nova consulta. Tecnicamente, isso é um "value object" imutável persistido junto à entidade Viagem — não um ponteiro para uma tabela de tarifas ou de rotas que pode mudar depois.
+**Contexto da mudança**: a decisão original (congelar a rota no início da viagem, sem permitir alteração) resolvia bem o problema de divergência de quilometragem entre empresa e motorista (seção 1.2 do documento de evidência), mas tinha um custo real: o motorista ficava sem meios de reagir a problemas reais na estrada (trânsito, obras, bloqueios) depois de iniciada a viagem. A administração/product owner pediu explicitamente a remoção dessa trava, mantendo a necessidade original de a empresa conferir a quilometragem realmente percorrida para o financeiro do motorista e do tenant.
 
-**Alternatives considered**: Recalcular sob demanda a partir da tabela de tarifas/pedágios vigente foi descartado — é exatamente o comportamento que o documento de evidência aponta como causa da divergência recorrente entre empresa e motorista (seção 1.2), que o projeto existe para eliminar.
+**Decision**: A viagem passa a armazenar um **Trajeto** — um agregado append-only composto por (a) uma sequência de `CalculoRota` (um registro por cálculo/recálculo de rota, nunca editado, apenas adicionado) e (b) uma sequência de `CheckpointGps` (coordenadas capturadas pontualmente em momentos-chave: partida, marcos de progresso "a caminho"/"chegada" — RF19 —, e o comprovante/ocorrência final — RD06/RD07). O motorista pode recalcular a rota livremente durante toda a execução, sem aprovação prévia. Somente no encerramento da entrega o sistema consolida a sequência completa em quilometragem de ida/volta, pedágios e tempo finais — esses campos finais, uma vez escritos, tornam-se somente leitura (correções posteriores passam pelo mecanismo de Ajuste, RD13/HU17, não por reescrita direta).
+
+**Rationale**: Requisito de negócio explícito (RN02/RN14 em `requisitos/03-regras-negocio.md`, RD04): o valor pago deve continuar sempre reconstituível a partir de dados registrados, nunca de uma nova consulta feita *depois* do encerramento — esse princípio de auditabilidade não mudou. O que mudou é *quando* e *como* o dado se torna a referência: em vez de travar no início (impedindo reação a imprevistos), o sistema acumula o histórico completo da execução e só consolida no fim. Uma divergência grande entre o trajeto final e a rota inicialmente sugerida não é bloqueada, mas exige justificativa do motorista (RN14) — preservando o sinal de alerta para o administrador do tenant sem impedir o motorista de trabalhar.
+
+**Restrição técnica que moldou a decisão — GPS em PWA**: a app do motorista é um PWA (RI04), que não sustenta rastreamento contínuo e confiável de GPS em segundo plano — a limitação se agrava se a navegação delegasse a um app externo (Google Maps/Waze), quando o PWA perde o foco. Por isso a decisão de manter a navegação sempre dentro do próprio app (RF03, mesma sessão) foi o que viabilizou o modelo de checkpoints pontuais (capturados só quando o app já está em primeiro plano) em vez de depender de rastreamento contínuo.
+
+**Alternatives considered** (avaliadas com a administração/product owner antes da decisão):
+1. **Rota recalculável com histórico versionado, sem GPS** — menor custo técnico e de bateria, mas não captura o trajeto *real* (só o que foi calculado, não o que foi de fato percorrido) se o motorista esquecer de recalcular após um desvio.
+2. **Trilha de GPS contínua durante toda a execução** — a evidência mais forte de auditoria (prova real do trajeto), mas inviável com confiabilidade nesta arquitetura de PWA (consumo de bateria, perda de sinal em túneis/áreas de sombra, e principalmente a perda de rastreamento ao alternar para um app de navegação externo).
+3. **Híbrido — a escolhida**: combina a Alternativa 1 (rota recalculável) com checkpoints de GPS pontuais (Alternativa 2, mas só em momentos discretos, não contínuos), ancorando a sequência de cálculos com evidência real de posição sem depender de rastreamento em segundo plano.
+
+O antigo "recalcular sob demanda a partir da tabela de tarifas/pedágios vigente, sem qualquer registro histórico" continua descartado pelo mesmo motivo original — é o comportamento que causava a divergência recorrente entre empresa e motorista (seção 1.2 do documento de evidência) que o projeto existe para eliminar; a diferença é que agora o sistema *permite* recálculo de rota, mas sempre com histórico completo preservado, nunca substituindo silenciosamente um valor já usado.
 
 ## 8. Geração de relatórios do fechamento
 

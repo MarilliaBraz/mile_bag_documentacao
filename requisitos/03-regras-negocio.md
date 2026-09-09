@@ -8,11 +8,11 @@ Políticas da operação de devolução de bagagens que existem independentement
 
 **Origem:** Seção 2.2.1.
 
-## RN02 — Pagamento calculado sobre o snapshot congelado da rota
+## RN02 — Pagamento calculado sobre o trajeto real reconstruído da viagem
 
-**Descrição:** O valor pago ao motorista deve ser calculado exclusivamente a partir do snapshot de rota (quilometragem, pedágios, tempo) registrado no início da viagem, nunca de uma nova consulta ao serviço de mapas feita posteriormente. O valor deve ser sempre reconstituível a partir desse dado congelado.
+**Descrição:** O valor pago ao motorista deve ser calculado a partir da sequência de cálculos de rota (RF03) e checkpoints de GPS (partida, marcos de progresso RF19, comprovante final ou ocorrência RD06/RD07) registrados durante a execução da viagem (RD04) — não de um único valor travado no início. O motorista pode recalcular a rota livremente durante a execução, sem exigir aprovação prévia, para refletir desvios reais. Cada cálculo e cada checkpoint permanecem no histórico da viagem, de forma que o valor final continue sempre reconstituível a partir desses registros.
 
-**Origem:** Seções 2.2.2 e 3.4.
+**Origem:** Seções 2.2.2 e 3.4. Revisada em sessão de trabalho de 2026-09-09, a pedido da administração/product owner: a trava original ("nunca de uma nova consulta ao serviço de mapas feita posteriormente") impedia o motorista de se adaptar a problemas reais na estrada. A necessidade original de auditabilidade — o valor pago sempre reconstituível a partir de um dado registrado — foi preservada; só o mecanismo mudou, de um snapshot único imutável para uma sequência de registros ao longo da execução (RD04). Ver `evidencias/analise-fluxograma-ativmob.md` §3.2 e RN14 (nova), que trata de grandes divergências.
 
 ## RN03 — Cobrança de bagagem carona limitada à quilometragem complementar
 
@@ -70,14 +70,24 @@ Políticas da operação de devolução de bagagens que existem independentement
 
 ## RN12 — Exclusões de escopo da operação
 
-**Descrição:** As seguintes atividades não fazem parte da operação suportada pelo sistema e não devem ser tratadas como responsabilidade dele: integração eletrônica direta com sistemas das companhias aéreas; emissão de documentos fiscais; cobrança automática de assinaturas via gateway de pagamento; roteirização automática com otimização de múltiplas paradas; atendimento ao passageiro final; e tratamento de indenizações por extravio definitivo.
+**Descrição:** As seguintes atividades não fazem parte da operação suportada pelo sistema e não devem ser tratadas como responsabilidade dele: integração eletrônica direta com sistemas das companhias aéreas; emissão de documentos fiscais; cobrança automática de assinaturas via gateway de pagamento; roteirização automática com otimização de múltiplas paradas; e tratamento de indenizações por extravio definitivo.
 
-**Origem:** Seções 2.6 e 3.5 (fora do escopo).
+**Origem:** Seções 2.6 e 3.5 (fora do escopo). Revisada em 2026-09-08: a exclusão original também continha "atendimento ao passageiro final", removida a pedido da administração/product owner para viabilizar RF17 (mensageria motorista-passageiro). As demais cinco exclusões permanecem válidas e não foram reavaliadas nesta sessão.
 
 ## RN13 — Motorista pode conferir e corrigir seu próprio relatório quinzenal, sempre com justificativa
 
-**Descrição:** Todo motorista pode visualizar e imprimir seu próprio relatório de entregas do período de fechamento (as mesmas entregas que compõem o fechamento gerado pelo tenant em RN08), para conferência antes do pagamento. Nesse relatório, o motorista pode corrigir diretamente os dados calculados de uma entrega específica — quilometragem, tarifa aplicada e valor de pedágio —, mas toda correção exige o preenchimento de uma justificativa obrigatória e fica registrada como um ajuste datado e atribuído ao motorista, sem apagar o valor originalmente congelado (RN02). O fechamento usa o valor mais recente (ajustado, se houver) no cálculo do pagamento.
+**Descrição:** Todo motorista pode visualizar e imprimir seu próprio relatório de entregas do período de fechamento (as mesmas entregas que compõem o fechamento gerado pelo tenant em RN08), para conferência antes do pagamento. Nesse relatório, o motorista pode corrigir diretamente os dados calculados de uma entrega específica — quilometragem, tarifa aplicada e valor de pedágio —, mas toda correção exige o preenchimento de uma justificativa obrigatória e fica registrada como um ajuste datado e atribuído ao motorista, sem apagar o valor originalmente consolidado do trajeto (RD04). O fechamento usa o valor mais recente (ajustado, se houver) no cálculo do pagamento.
 
-**Por que isso não contradiz RN02:** o snapshot de rota continua imutável e nunca é sobrescrito silenciosamente — o ajuste é um registro adicional, vinculado à viagem, com motivo e autoria explícitos (alinhado ao princípio de auditabilidade de `mile_bag_audite/CONSTITUTION.md` §2). RN02 proíbe substituir o valor congelado por uma *nova consulta automática* ao serviço de mapas; não proíbe uma correção humana, justificada e rastreável.
+**Por que isso não contradiz RN02:** o trajeto consolidado da viagem (RD04) continua preservado no histórico e nunca é sobrescrito silenciosamente — o ajuste é um registro adicional, vinculado à viagem, com motivo e autoria explícitos (alinhado ao princípio de auditabilidade de `mile_bag_audite/CONSTITUTION.md` §2). RN02 (revisada em 2026-09-09) permite que o motorista recalcule a rota livremente durante a execução; não permite que o valor final consolidado seja alterado silenciosamente depois de encerrado — só por meio de um ajuste humano, justificado e rastreável (esta RN13).
 
-**Origem:** Definida em sessão de trabalho de 2026-08-21, a pedido da administração/product owner — não consta no TAP original (seção 3.6). Resolve diretamente o problema de divergência entre o valor apurado pela empresa e o esperado pelo motorista, citado como uma das causas do projeto (seção 1.2 do TAP).
+**Origem:** Definida em sessão de trabalho de 2026-08-21, a pedido da administração/product owner — não consta no TAP original (seção 3.6). Resolve diretamente o problema de divergência entre o valor apurado pela empresa e o esperado pelo motorista, citado como uma das causas do projeto (seção 1.2 do TAP). Redação ajustada em 2026-09-09 (de "snapshot congelado" para "trajeto consolidado"), acompanhando a revisão de RD04/RN02 — o mecanismo do ajuste continua o mesmo.
+
+## RN14 — Divergência significativa de trajeto exige justificativa, sem bloquear a execução
+
+**Descrição:** Uma divergência é considerada significativa quando a quilometragem total do trajeto reconstruído (ida + volta, RD04) supera a quilometragem da rota inicialmente sugerida — o primeiro cálculo de RF03 feito na viagem, antes de qualquer recálculo — em pelo menos **20% OU pelo menos 3 km, o que for maior**. Combinar percentual com um piso absoluto evita dois falsos positivos: em trajetos curtos, uma pequena distância a mais já vira um percentual alto; em trajetos longos, um percentual baixo já representa uma distância grande.
+
+Quando a divergência atinge esse limiar, o motorista deve informar uma justificativa antes de encerrar a entrega (comprovante ou ocorrência) — o sistema não pode bloquear nem impedir que ele conclua a entrega por causa dessa divergência. A justificativa fica registrada junto ao trajeto, para conferência posterior do administrador do tenant.
+
+O limiar padrão (20% ou 3 km, o que for maior) é configurável por tenant (RF13/RI10) — tenants com operações em regiões de trajetos tipicamente mais longos, ou mais sujeitas a obras/trânsito, podem ajustar esse valor para a realidade deles.
+
+**Origem:** Definida em sessão de trabalho de 2026-09-09, como contrapartida à flexibilização de RN02 — preserva o objetivo original de mitigar risco de divergência de quilometragem sem travar a rota do motorista. Limiar (20% ou 3 km, o maior) e configurabilidade por tenant definidos em sessão de trabalho de 2026-09-09.

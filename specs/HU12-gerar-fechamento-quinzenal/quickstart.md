@@ -2,7 +2,7 @@
 
 **Pré-requisitos**:
 - Tenant provisionado, com tarifas ([HU09](../HU09-configurar-tabelas-tarifa/quickstart.md)) e praças de pedágio ([HU10](../HU10-cadastrar-pracas-pedagio/quickstart.md)) já cadastradas.
-- Ao menos duas entregas concluídas com comprovante dentro do período a ser fechado, com snapshot de rota congelado (spec-mãe, HU04).
+- Ao menos duas entregas concluídas com comprovante dentro do período a ser fechado, com trajeto de viagem consolidado (spec-mãe, HU04, regenerado 2026-09-09).
 - Uma terceira entrega concluída sem tarifa aplicável cadastrada, para validar o cenário de pendência.
 
 ## Passos

@@ -31,7 +31,7 @@ Atualiza valores ou vigência de uma tarifa existente.
 
 - **Request**: mesmos campos de valor de `POST`.
 - **Response 200**: tarifa atualizada.
-- **Nota**: não recalcula viagens já congeladas nem fechamentos já emitidos (Edge Case do spec.md) — afeta apenas apurações futuras.
+- **Nota**: não recalcula trajetos já consolidados (viagens já encerradas) nem fechamentos já emitidos (Edge Case do spec.md) — afeta apenas apurações futuras.
 
 ## `DELETE /api/v1/tarifas/{id}`
 

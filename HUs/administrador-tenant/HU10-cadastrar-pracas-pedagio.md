@@ -11,4 +11,4 @@
 **Critérios de aceite:**
 - Devo poder cadastrar uma praça de pedágio com valor e data de vigência (RD08).
 - O cálculo de reembolso deve sempre considerar o trajeto de ida e de volta (RN06).
-- Ao atualizar o valor de uma praça, o valor anterior deve ser preservado com sua data de vigência, para não alterar viagens já congeladas (RN02).
+- Ao atualizar o valor de uma praça, o valor anterior deve ser preservado com sua data de vigência, para não alterar viagens já encerradas e com trajeto consolidado (RN02).

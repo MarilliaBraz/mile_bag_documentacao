@@ -27,7 +27,7 @@ Liga um BDO confirmado (ver `../HU01-capturar-bdo-por-fotografia/data-model.md`)
 |---|---|---|
 | `AGUARDANDO_ATRIBUICAO` | BDO confirmado (HU01), ainda sem motorista | HU01 |
 | `ATRIBUIDA` | Motorista autoatribui a entrega | HU02 (esta HU) |
-| `EM_ANDAMENTO` | Rota escolhida e viagem congelada (snapshot) | HU04 |
+| `EM_ANDAMENTO` | Rota escolhida e trajeto da viagem iniciado (regenerado 2026-09-09; ver HU04) | HU04 |
 | `ENCERRADA_COM_SUCESSO` | Comprovante de entrega (POD) registrado | HU06 |
 | `REABERTA` | Ocorrência de não entrega registrada | HU07 |
 

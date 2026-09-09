@@ -1,13 +1,15 @@
 ---
 
-description: "Task list for HU03 — Calcular e escolher a rota da entrega"
+description: "Task list for HU03 — Calcular e recalcular a rota da entrega"
 ---
 
-# Tasks: HU03 — Calcular e escolher a rota da entrega
+# Tasks: HU03 — Calcular e recalcular a rota da entrega
 
 **Input**: Design documents from `mile_bag_documentacao/specs/HU03-calcular-e-escolher-rota/`
 
-**Prerequisites**: plan.md, spec.md, data-model.md, contracts/rota-api.md, research.md, quickstart.md. Depende de HU02 já implementada (entrega autoatribuída).
+**Regenerated**: 2026-09-09 — acrescenta o recálculo liberado durante a execução da viagem (T013a) e a confirmação de navegação sempre interna (T004).
+
+**Prerequisites**: plan.md, spec.md, data-model.md, contracts/rota-api.md, research.md, quickstart.md. Depende de HU02 já implementada (entrega autoatribuída). A integração com HU04 (T013a) depende de HU04 implementada, mas pode ser adiada sem bloquear o restante desta HU (ver Implementation Strategy).
 
 **Tests**: Não solicitados no spec desta HU — nenhuma tarefa de teste incluída.
 
@@ -28,7 +30,7 @@ description: "Task list for HU03 — Calcular e escolher a rota da entrega"
 - [ ] T001 Criar estrutura de pacotes `controller/`, `service/`, `repository/`, `model/` em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/`
 - [ ] T002 [P] Criar estrutura de pastas `components/`, `hooks/`, `services/`, `types/` em `mile_bag_app/src/features/motorista/rota/`
 - [ ] T003 [P] Configurar cliente HTTP para o serviço de rotas open source (Valhalla, conforme decisão default em `../001-milebag-user-stories/research.md`, seção 5) em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RoutingClient.java` (esqueleto de configuração, sem lógica de negócio)
-- [ ] T004 [P] Criar componente de mapa compartilhado (Leaflet sobre OpenStreetMap, com atribuição visível — RI08) em `mile_bag_app/src/shared/mapa/MapaBase.tsx`, reutilizável por esta HU e por HU04
+- [ ] T004 [P] Criar componente de mapa compartilhado (Leaflet sobre OpenStreetMap, com atribuição visível — RI08) em `mile_bag_app/src/shared/mapa/MapaBase.tsx`, reutilizável por esta HU e por HU04 — sem nenhum link ou botão de abertura de app de mapas externo (FR-008, decidido 2026-09-09)
 
 ---
 
@@ -38,7 +40,7 @@ description: "Task list for HU03 — Calcular e escolher a rota da entrega"
 
 **⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
 
-- [ ] T005 Criar migração Flyway para a tabela `proposta_rota` (`entrega_id` — FK única, substituída a cada novo cálculo; `origem`, `destino`, `alternativas` — JSON, `tipo_selecao`, `justificativa`) em `mile_bag_api/src/main/resources/db/migration/`
+- [ ] T005 Criar migração Flyway para a tabela `proposta_rota` (`entrega_id` — FK única, substituída a cada novo cálculo enquanto a viagem não foi iniciada; `origem`, `destino`, `alternativas` — JSON, `tipo_selecao`, `justificativa`) em `mile_bag_api/src/main/resources/db/migration/`
 - [ ] T006 [P] Criar entidade `PropostaRota` em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/model/PropostaRota.java`, campos conforme `data-model.md`
 - [ ] T007 Adicionar política de Row Level Security para isolamento por tenant na tabela `proposta_rota` (via `tenant_id` ou junção com `entrega`), na mesma migração de T005
 
@@ -46,20 +48,21 @@ description: "Task list for HU03 — Calcular e escolher a rota da entrega"
 
 ---
 
-## Phase 3: User Story 1 - Calcular e escolher a rota da entrega (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Calcular e recalcular a rota da entrega (Priority: P1) 🎯 MVP
 
-**Goal**: O motorista vê rotas alternativas (distância, tempo, pedágios) até o endereço de entrega e escolhe uma delas ou traça uma rota própria com justificativa.
+**Goal**: O motorista vê rotas alternativas (distância, tempo, pedágios) até o endereço de entrega e escolhe uma delas ou traça uma rota própria com justificativa — antes de partir ou a qualquer momento durante a execução da viagem.
 
-**Independent Test**: Com uma entrega já autoatribuída (HU02), solicitar o cálculo de rota e validar que distância, tempo e pedágios aparecem corretamente para o endereço do BDO.
+**Independent Test**: Com uma entrega já autoatribuída (HU02), solicitar o cálculo de rota e validar que distância, tempo e pedágios aparecem corretamente para o endereço do BDO; com a viagem já iniciada (HU04), recalcular e validar que o histórico do trajeto preserva ambos os cálculos.
 
 ### Implementation for User Story 1
 
-- [ ] T008 [P] [US1] Implementar `PropostaRotaRepository`, com upsert por `entregaId` (cada novo cálculo substitui o anterior — Edge Case do spec), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/repository/PropostaRotaRepository.java`
+- [ ] T008 [P] [US1] Implementar `PropostaRotaRepository`, com upsert por `entregaId` (cada novo cálculo substitui o anterior enquanto a viagem não foi iniciada — Edge Case do spec), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/repository/PropostaRotaRepository.java`
 - [ ] T009 [US1] Implementar `RoutingClient`, integrando o serviço de rotas (Valhalla/OSRM) para cálculo de distância, tempo estimado e trechos com pedágio, em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RoutingClient.java` (depende de T003)
 - [ ] T010 [US1] Implementar `GeocodingClient`, integrando o serviço de geocodificação (Nominatim/Photon) para resolver o endereço de entrega do BDO, em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/GeocodingClient.java`
-- [ ] T011 [US1] Implementar `RotaService`, orquestrando geocodificação, cálculo de alternativas e persistência (substituindo cálculo anterior da mesma entrega), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RotaService.java` (depende de T008, T009, T010)
+- [ ] T011 [US1] Implementar `RotaService`, orquestrando geocodificação, cálculo de alternativas e persistência (substituindo cálculo anterior da mesma entrega enquanto a viagem não foi iniciada), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RotaService.java` (depende de T008, T009, T010)
 - [ ] T012 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/rotas/calcular`, aceitando coordenadas manuais opcionais de destino (FR-006), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/controller/RotaController.java` (depende de T011)
 - [ ] T013 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/rotas/selecionar`, validando `justificativa` obrigatória quando `tipoSelecao = propria` (FR-005), em `RotaController.java` (depende de T011)
+- [ ] T013a [US1] Em `RotaService.selecionar`, verificar se a entrega já tem um trajeto em execução (HU04); se sim, chamar `ViagemService.registrarCalculoRota` (HU04) em vez de fazer upsert em `proposta_rota`, e retornar `409` se o trajeto já estiver encerrado (FR-007) — em `RotaService.java` (depende de T011, e de HU04/T013 implementada; pode ser adiada até HU04 estar pronta sem bloquear T008–T019)
 - [ ] T014 [US1] Adicionar validação: endereço não geocodificável sem coordenada manual retorna `422`, em `RotaService.java`
 - [ ] T015 [P] [US1] Implementar exibição das rotas alternativas no mapa (distância, tempo, pedágios) em `mile_bag_app/src/features/motorista/rota/components/MapaRotas.tsx` (usa `shared/mapa/MapaBase.tsx`)
 - [ ] T016 [P] [US1] Implementar UI de traçado de rota própria com campo de justificativa obrigatório em `mile_bag_app/src/features/motorista/rota/components/RotaPropria.tsx`
@@ -127,7 +130,7 @@ Task: "Implementar RotaPropria.tsx em mile_bag_app/.../rota/components/"
 
 ### Observação
 
-Esta HU é pré-requisito direto de HU04 (congelamento da rota) — a Proposta de Rota selecionada aqui é o insumo do snapshot imutável de Viagem. Validar esta HU antes de iniciar HU04.
+Esta HU é pré-requisito direto de HU04 (registro do trajeto) — a Proposta de Rota selecionada aqui é o insumo de cada `CalculoRota` do Trajeto, tanto o inicial quanto os recálculos feitos durante a execução (T013a). Validar T001–T019 (exceto T013a) antes de iniciar HU04; T013a pode ser implementada em seguida, já com HU04 disponível.
 
 ---
 

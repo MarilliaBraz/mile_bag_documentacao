@@ -12,5 +12,5 @@
 - Devo poder visualizar e imprimir um relatório com todas as minhas entregas do período de fechamento em andamento, incluindo os valores usados no cálculo do pagamento de cada uma (RI11).
 - Para uma entrega específica, devo poder corrigir diretamente a quilometragem, a tarifa aplicada ou o valor de pedágio usado no cálculo (RD13).
 - Não devo conseguir salvar nenhuma correção sem preencher uma justificativa (RI11, RN13).
-- O valor originalmente congelado na viagem deve continuar visível e preservado, mesmo depois de eu registrar um ajuste — a correção não apaga o dado original (RD13, RN02).
+- O valor originalmente consolidado do trajeto da viagem deve continuar visível e preservado, mesmo depois de eu registrar um ajuste — a correção não apaga o dado original (RD13, RN02).
 - O fechamento gerado pelo administrador do tenant deve usar o valor mais recente (meu ajuste, se eu tiver feito algum) no cálculo do pagamento (RN13).

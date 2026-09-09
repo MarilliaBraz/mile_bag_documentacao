@@ -16,7 +16,7 @@
 
 Como administrador do tenant, quero cadastrar as praças de pedágio e seus valores, para que o reembolso de pedágio pago aos motoristas seja calculado corretamente.
 
-**Why this priority**: Única HU desta pasta. É pré-requisito para que o snapshot de rota (spec-mãe, FR-007) tenha valores de pedágio a atribuir, e para que o fechamento (HU12) calcule o reembolso de pedágio.
+**Why this priority**: Única HU desta pasta. É pré-requisito para que o trajeto da viagem (spec-mãe, FR-007, regenerado 2026-09-09) tenha valores de pedágio a atribuir em cada `CalculoRota`, e para que o fechamento (HU12) calcule o reembolso de pedágio.
 
 **Independent Test**: Pode ser testado cadastrando uma praça com valor e data de vigência, atualizando esse valor posteriormente, e conferindo que o histórico de valores anteriores permanece consultável — sem depender do cálculo de rota nem do fechamento estarem implementados.
 
@@ -24,13 +24,13 @@ Como administrador do tenant, quero cadastrar as praças de pedágio e seus valo
 
 1. **Given** que uma praça de pedágio ainda não está cadastrada, **When** o administrador cadastra a praça com um valor e uma data de vigência, **Then** a praça passa a existir no cadastro do tenant, disponível para ser referenciada em rotas futuras.
 2. **Given** que uma praça já tem um valor vigente, **When** o administrador cadastra um novo valor com uma nova data de vigência, **Then** o valor anterior é preservado com sua data de vigência original, e não é sobrescrito.
-3. **Given** que uma viagem já foi congelada com o valor de pedágio vigente na época, **When** o valor da praça é atualizado posteriormente, **Then** o snapshot da viagem já congelada permanece inalterado.
+3. **Given** que uma viagem já teve seu trajeto consolidado (encerrado) com o valor de pedágio vigente na época, **When** o valor da praça é atualizado posteriormente, **Then** o trajeto já consolidado permanece inalterado.
 4. **Given** que o reembolso de uma viagem está sendo calculado, **When** o sistema aplica o valor da praça, **Then** o valor é sempre contabilizado em dobro (ida e volta), conforme RN06.
 
 ### Edge Cases
 
 - O que acontece quando o administrador cadastra uma nova data de vigência anterior à data de vigência de um valor já existente para a mesma praça? O cadastro deve ser rejeitado ou exigir confirmação explícita, para não introduzir ambiguidade sobre qual valor vale em uma data específica.
-- O que acontece quando uma rota passa por uma praça de pedágio ainda não cadastrada no tenant? Tratado no spec-mãe (Edge Cases) — a viagem pode ser congelada mesmo assim, sinalizando o trecho sem valor cadastrado.
+- O que acontece quando uma rota passa por uma praça de pedágio ainda não cadastrada no tenant? Tratado no spec-mãe (Edge Cases) — o cálculo de rota (HU03) e o trajeto (HU04) continuam normalmente mesmo assim, sinalizando o trecho sem valor cadastrado.
 - O que acontece quando duas praças de pedágio diferentes têm o mesmo nome em tenants diferentes? Cada tenant mantém seu próprio cadastro; não há colisão entre tenants (RNF01).
 
 ## Requirements *(mandatory)*
@@ -53,7 +53,7 @@ Como administrador do tenant, quero cadastrar as praças de pedágio e seus valo
 ### Measurable Outcomes
 
 - **SC-001**: O administrador consegue cadastrar uma praça de pedágio e seu valor em uma única operação, sem apoio técnico externo.
-- **SC-002**: Ao atualizar o valor de uma praça já usada em viagens passadas, 100% dos snapshots de viagens anteriores permanecem com o valor original (verificável por amostragem).
+- **SC-002**: Ao atualizar o valor de uma praça já usada em viagens passadas, 100% dos trajetos de viagens anteriores já consolidados permanecem com o valor original (verificável por amostragem).
 - **SC-003**: O valor de reembolso calculado para qualquer viagem sempre corresponde ao dobro do valor de pedágio vigente na data da viagem (ida + volta), sem exceção.
 
 ## Assumptions
