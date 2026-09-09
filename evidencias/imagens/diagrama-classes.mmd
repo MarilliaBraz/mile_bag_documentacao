@@ -1,0 +1,260 @@
+%%{init: {'theme':'neutral'}}%%
+classDiagram
+    %% ===== Acesso e multi-tenancy =====
+    class PlanoAssinatura {
+        -id : UUID
+        -nome : String
+        -limiteMotoristasAtivos : int
+        -limiteVolumeMensalBdos : int
+        +comportaNovoMotorista(qtdAtual : int) boolean
+        +comportaVolumeBdo(qtdAtual : int) boolean
+    }
+
+    class ConviteAdministrador {
+        -id : UUID
+        -emailDestinatario : String
+        -status : ConviteStatus
+        -criadoEm : DateTime
+        -expiraEm : DateTime
+        +usar(senha : String) Usuario
+        +expirar()
+    }
+
+    class ConviteStatus {
+        <<enumeration>>
+        PENDENTE
+        USADO
+        EXPIRADO
+        INVALIDADO
+    }
+
+    class Tenant {
+        -id : UUID
+        -identificadorEmpresa : String
+        -nome : String
+        -status : String
+        -criadoEm : DateTime
+        +associarPlano(plano : PlanoAssinatura)
+        +convidarAdministrador(email : String) ConviteAdministrador
+    }
+
+    class Usuario {
+        <<abstract>>
+        #id : UUID
+        #nome : String
+        #email : String
+        #senhaHash : String
+        #ativo : boolean
+        +autenticar(senha : String) boolean
+    }
+
+    class Motorista {
+        +autoatribuirEntrega(bdo : Bdo) Entrega
+        +registrarOcorrencia(motivo : MotivoOcorrencia, descricao : String) Ocorrencia
+    }
+
+    class AdministradorTenant {
+        +configurarTarifa(tarifa : TabelaTarifa)
+        +gerarFechamento(periodoInicio : Date, periodoFim : Date) Fechamento
+    }
+
+    class AdministradorPlataforma {
+        +cadastrarTenant(nome : String, identificador : String) Tenant
+        +gerenciarPlano(nome : String, limiteMotoristas : int) PlanoAssinatura
+    }
+
+    Usuario <|-- Motorista
+    Usuario <|-- AdministradorTenant
+    Usuario <|-- AdministradorPlataforma
+    PlanoAssinatura "1" o-- "0..*" Tenant : assina
+    Tenant "1" *-- "0..*" ConviteAdministrador : emite
+    ConviteAdministrador ..> ConviteStatus
+
+    %% ===== Operação da entrega =====
+    class Bdo {
+        -id : UUID
+        -imagemOriginal : String
+        -camposExtraidos : String
+        -etiquetaBagagem : String
+        -statusConferencia : String
+        -dataCaptura : DateTime
+        +extrairCamposOcr()
+        +confirmarConferencia(camposCorrigidos : String)
+    }
+
+    class Entrega {
+        -id : UUID
+        -status : EntregaStatus
+        +iniciarViagem(origemSelecao : String) Trajeto
+        +encerrarComSucesso(pod : ComprovanteEntrega)
+        +reabrir(ocorrencia : Ocorrencia)
+    }
+
+    class EntregaStatus {
+        <<enumeration>>
+        AGUARDANDO_ATRIBUICAO
+        ATRIBUIDA
+        EM_ANDAMENTO
+        ENCERRADA_COM_SUCESSO
+        REABERTA
+    }
+
+    class BagagemCarona {
+        -id : UUID
+        -quilometragemComplementar : decimal
+        -criadoEm : DateTime
+        +calcularKmComplementar() decimal
+    }
+
+    class Trajeto {
+        -id : UUID
+        -status : String
+        -dataInicio : DateTime
+        -kmIdaFinal : decimal
+        -kmVoltaFinal : decimal
+        -tempoFinal : int
+        -justificativaDivergencia : String
+        +consolidar()
+        +calcularValorBase(tarifa : TabelaTarifa) decimal
+    }
+
+    class CalculoRota {
+        -id : UUID
+        -kmIda : decimal
+        -kmVolta : decimal
+        -tempoEstimado : int
+        -origemSelecao : String
+        -dataHora : DateTime
+        -ehRotaInicial : boolean
+    }
+
+    class CheckpointGps {
+        -id : UUID
+        -tipo : String
+        -latitude : double
+        -longitude : double
+        -dataHora : DateTime
+        -ausente : boolean
+    }
+
+    class AjusteViagem {
+        -id : UUID
+        -campo : String
+        -valorAnterior : decimal
+        -valorNovo : decimal
+        -justificativa : String
+        -criadoEm : DateTime
+        +validar() boolean
+    }
+
+    class ComprovanteEntrega {
+        -id : UUID
+        -fotoDocumentoUrl : String
+        -identificacaoRecebedor : String
+        -dataHora : DateTime
+        -latitude : double
+        -longitude : double
+        +validarCompletude() boolean
+    }
+
+    class Ocorrencia {
+        -id : UUID
+        -descricaoAdicional : String
+        -dataHora : DateTime
+        +reabrirBdo()
+    }
+
+    class MotivoOcorrencia {
+        -id : UUID
+        -nome : String
+        -ativo : boolean
+    }
+
+    class Mensagem {
+        -id : UUID
+        -autor : String
+        -canal : String
+        -tipo : String
+        -conteudo : String
+        -statusEnvio : String
+        -tipoEvento : String
+        -criadoEm : DateTime
+        +enviar()
+    }
+
+    Bdo "1" --> "0..1" Entrega : origina entrega principal
+    Bdo "1" --> "0..1" BagagemCarona : origina bagagem carona
+    Entrega "1" o-- "0..*" BagagemCarona : agrupa
+    Entrega "1" *-- "0..1" Trajeto : possui
+    Trajeto "1" *-- "1..*" CalculoRota : registra
+    Trajeto "1" *-- "0..*" CheckpointGps : registra
+    Trajeto "1" o-- "0..*" AjusteViagem : recebe
+    Entrega "1" *-- "0..1" ComprovanteEntrega : possui
+    Entrega "1" o-- "0..*" Ocorrencia : registra
+    Ocorrencia "0..*" --> "1" MotivoOcorrencia : classifica-se por
+    Entrega "1" *-- "0..*" Mensagem : conversa
+    Entrega ..> EntregaStatus
+    Motorista "1" --> "0..*" Entrega : autoatribui
+
+    %% ===== Financeiro =====
+    class TabelaTarifa {
+        -id : UUID
+        -escopo : EscopoTarifa
+        -regiao : String
+        -valorFixo : decimal
+        -valorPorKm : decimal
+        -vigenteDesde : Date
+        +calcularValor(km : decimal) decimal
+    }
+
+    class EscopoTarifa {
+        <<enumeration>>
+        PADRAO
+        MOTORISTA
+        REGIAO
+    }
+
+    class PracaPedagio {
+        -id : UUID
+        -nome : String
+        +valorVigente(data : Date) PracaPedagioValor
+    }
+
+    class PracaPedagioValor {
+        -id : UUID
+        -valor : decimal
+        -vigenteDesde : Date
+    }
+
+    class Fechamento {
+        -id : UUID
+        -periodoInicio : Date
+        -periodoFim : Date
+        -geradoEm : DateTime
+        -status : String
+        +gerar()
+        +emitirRelatorioPagamento()
+        +emitirRelatorioPedagio()
+    }
+
+    class ItemFechamento {
+        -id : UUID
+        -valorPagamentoEntrega : decimal
+        -valorReembolsoPedagio : decimal
+        -statusItem : String
+        +calcularValorFinal() decimal
+    }
+
+    Tenant "1" *-- "0..*" TabelaTarifa : possui
+    TabelaTarifa ..> EscopoTarifa
+    Tenant "1" *-- "0..*" PracaPedagio : cadastra
+    PracaPedagio "1" *-- "1..*" PracaPedagioValor : historia
+    Tenant "1" *-- "0..*" Fechamento : gera
+    Fechamento "1" *-- "0..*" ItemFechamento : consolida
+    ItemFechamento "0..*" --> "1" Entrega : refere-se a
+    Tenant "1" *-- "0..*" Bdo : registra
+    Tenant "1" *-- "0..*" MotivoOcorrencia : configura
+
+    note for Trajeto "Consolidado no encerramento da entrega;<br/>motorista recalcula a rota livremente<br/>durante a execução (RN02, RN14)."
+    note for AjusteViagem "Registro aditivo: corrige o valor vigente,<br/>nunca altera o trajeto consolidado (RN13)."
+    note for Mensagem "Passageiro não é um perfil de usuário<br/>do sistema; responde por WhatsApp<br/>ou e-mail, sem conta (RD14)."

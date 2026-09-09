@@ -1,11 +1,12 @@
-# MILEBAG - Gestão de Última Milha de Bagagens
-
-**Faculdade SENAI FATESG**
-Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
-
-**Autora:** Marillia Braz Neves Brito
-Goiânia, 2026
-
+---
+title: "MILEBAG"
+subtitle: "Gestão de Última Milha de Bagagens"
+author:
+  - "Faculdade SENAI FATESG"
+  - "Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas"
+  - "Marillia Braz Neves Brito"
+date: "Goiânia, 2026"
+lang: "pt-BR"
 ---
 
 ## 1 Introdução
@@ -82,7 +83,7 @@ Substituir a digitação pela captura fotográfica do BDO com extração automá
 
 #### 2.2.2 Tornar o cálculo do pagamento auditável
 
-Registrar, no início da viagem, um snapshot da rota escolhida (quilometragem de ida e volta, praças de pedágio e tempo estimado), de modo que o valor pago seja sempre reconstituível a partir de um dado congelado, e não de uma consulta futura ao serviço de mapas.
+Reconstruir, ao longo da execução da viagem, o trajeto real percorrido (cálculos de rota e checkpoints de GPS), consolidando quilometragem de ida e volta, praças de pedágio e tempo estimado apenas no encerramento da entrega, de modo que o valor pago seja sempre reconstituível a partir desse trajeto registrado, e não de uma nova consulta ao serviço de mapas feita depois.
 
 #### 2.2.3 Dar autonomia operacional ao motorista
 
@@ -100,7 +101,7 @@ Atender, em uma única instância da aplicação, a diversas empresas de entrega
 
 O levantamento identificou três categorias de solução concorrentes ou parcialmente concorrentes: a plataforma vertical da própria indústria aérea (WorldTracer BDS), as plataformas horizontais de gestão de atividades em campo, categoria em que se destaca o AtivMob, por já ser utilizado pelas empresas do setor, e as plataformas genéricas de last mile, voltadas ao comércio eletrônico.
 
-**Quadro 1 — Comparativo entre as soluções de mercado e o Milebag**
+**Quadro 1: Comparativo entre as soluções de mercado e o Milebag**
 
 | Característica | AtivMob | WorldTracer BDS (SITA) | Milebag (proposto) |
 |---|---|---|---|
@@ -123,13 +124,13 @@ Duas conclusões orientam o projeto. A primeira é funcional: o diferencial defe
 
 No Milebag, cada empresa terceirizada de entrega constitui um tenant. Todos os tenants são atendidos por uma única instância da aplicação e por um único banco de dados, no qual as tabelas do domínio carregam um discriminador de propriedade e o isolamento é imposto por políticas de segurança em nível de linha (Row Level Security), ativadas a partir da identidade do tenant contida no token de autenticação.
 
-**Quadro 2 — Estratégias de isolamento em aplicações multi-tenant**
+**Quadro 2: Estratégias de isolamento em aplicações multi-tenant**
 
 | Estratégia | Descrição | Vantagens | Motivo da não adoção |
 |---|---|---|---|
 | Banco por tenant | Uma base de dados isolada para cada empresa | Isolamento físico e restauração individual | Custo e esforço de manutenção incompatíveis com o porte dos assinantes |
 | Esquema por tenant | Base única com um schema por empresa | Bom isolamento e migração controlada | Degradação da manutenção conforme cresce o número de tenants |
-| Tabelas compartilhadas (adotada) | Base e esquema únicos, com coluna discriminadora e Row Level Security | Menor custo por tenant, atualização única e provisionamento imediato | — |
+| Tabelas compartilhadas (adotada) | Base e esquema únicos, com coluna discriminadora e Row Level Security | Menor custo por tenant, atualização única e provisionamento imediato | - |
 
 São consequências diretas dessa decisão: o provisionamento de uma nova empresa não exige implantação de infraestrutura, apenas a criação do registro do tenant e o convite ao primeiro administrador; a evolução do sistema é aplicada simultaneamente a todos os assinantes; e o isolamento passa a ser responsabilidade explícita da camada de dados e da camada de autenticação, tornando-se requisito não funcional crítico, verificado por testes automatizados de vazamento entre tenants.
 
@@ -137,7 +138,7 @@ A parametrização por tenant abrange tabelas de tarifa, motivos de ocorrência,
 
 ### 2.5 Tecnologias utilizadas
 
-**Quadro 3 — Tecnologias previstas para o desenvolvimento**
+**Quadro 3: Tecnologias previstas para o desenvolvimento**
 
 | Camada | Tecnologia | Justificativa |
 |---|---|---|
@@ -164,7 +165,7 @@ Não integram esta versão: integração eletrônica direta com os sistemas das 
 
 ---
 
-## 3 TAP — Termo de Abertura do Projeto
+## 3 TAP: Termo de Abertura do Projeto
 
 ### 3.1 Identificação do projeto
 
@@ -214,7 +215,7 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 - Captura do BDO por fotografia, com extração automática dos campos por OCR e conferência assistida.
 - Autoatribuição da entrega pelo motorista no momento da captura do documento.
 - Cálculo de rota, quilometragem, tempo e pedágios por serviço de mapas, com escolha de rota alternativa ou própria.
-- Congelamento (snapshot) da rota utilizada como base do pagamento.
+- Registro do trajeto real percorrido (rota recalculável durante a execução mais checkpoints de GPS), consolidado no encerramento como base do pagamento.
 - Tratamento de bagagem carona, com cobrança apenas da quilometragem complementar.
 - Registro do comprovante de entrega (POD) com foto, recebedor, data, hora e geolocalização.
 - Registro de ocorrências padronizadas e reabertura do BDO quando a entrega não se concretiza.
@@ -222,6 +223,11 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 - Cadastro de praças de pedágio e respectivos valores, utilizados no cálculo do reembolso.
 - Fechamento quinzenal com relatórios de pagamento de entregas e de reembolso de pedágios.
 - Aplicação do motorista em modo offline, com sincronização automática.
+- Conferência e correção, pelo motorista, do próprio relatório quinzenal antes do fechamento.
+- Painel de entregas do dia do motorista, com contador de pendentes.
+- Registro de marcos de progresso da entrega (a caminho, chegada), com aviso automático ao passageiro.
+- Troca de mensagens entre motorista e passageiro sobre a entrega, por WhatsApp e/ou e-mail, incluindo avisos automáticos de status.
+- Ligação direta ao passageiro a partir da tela da entrega.
 
 **Fora do escopo**
 
@@ -229,7 +235,7 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 - Emissão de documentos fiscais.
 - Cobrança automática das assinaturas por meio de gateway de pagamento.
 - Roteirização automática com otimização de múltiplas paradas.
-- Aplicativo destinado ao passageiro final.
+- Atendimento amplo ao passageiro final (call center, avaliação do motorista pelo passageiro, conta de usuário para o passageiro); a troca de mensagens vinculada a uma entrega específica (RF17) é a única exceção viabilizada, decidida em sessão de trabalho de 2026-09-08.
 - Tratamento de indenizações por extravio definitivo.
 - Etapas anteriores da cadeia (check-in, manuseio em solo e localização da bagagem pela companhia aérea).
 
@@ -240,7 +246,7 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 | RF01 | Capturar imagem do BDO | O sistema deverá permitir o registro do BDO por fotografia, com extração automática dos campos do padrão WorldTracer e tela de conferência obrigatória. |
 | RF02 | Autoatribuir a entrega | O motorista deverá poder atribuir a si a entrega no momento da captura do documento. |
 | RF03 | Calcular a rota da entrega | O sistema deverá calcular distância, tempo e trechos com pedágio por meio de serviço de rotas de código aberto sobre dados do OpenStreetMap, permitindo a escolha de rota alternativa ou o traçado de rota própria. |
-| RF04 | Congelar a quilometragem da viagem | O sistema deverá congelar a quilometragem e os pedágios no início da viagem, mantendo esses valores como base do pagamento. |
+| RF04 | Registrar o trajeto real da viagem | O sistema deverá permitir o recálculo livre da rota durante a execução e registrar o trajeto percorrido (cálculos de rota e checkpoints de GPS), consolidando quilometragem e pedágios no encerramento como base do pagamento. |
 | RF05 | Vincular bagagem carona | O sistema deverá permitir vincular bagagens adicionais a uma entrega principal, remunerando apenas a quilometragem complementar. |
 | RF06 | Registrar o comprovante de entrega | O sistema deverá registrar foto do documento assinado, identificação do recebedor, data, hora e coordenadas geográficas. |
 | RF07 | Registrar ocorrências de entrega | O sistema deverá permitir registrar ocorrências padronizadas quando a entrega não se concretizar, com reabertura do BDO. |
@@ -323,7 +329,7 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 | Resistência dos motoristas à adoção do aplicativo | Média | Alto | Envolver motoristas desde o levantamento e realizar testes de usabilidade |
 | Prazo de dezessete semanas com equipe de um único integrante | Alta | Alto | Desenvolvimento iterativo com priorização do MVP e acompanhamento semanal |
 | Desatualização dos valores de pedágio cadastrados manualmente | Média | Baixo | Registrar data de vigência de cada valor e revisá-los a cada fechamento |
-| Divergência entre a quilometragem calculada e a percebida pelo motorista | Média | Médio | Snapshot congelado da rota e possibilidade de rota própria justificada |
+| Divergência entre a quilometragem calculada e a percebida pelo motorista | Média | Médio | Trajeto real registrado ao longo da execução, rota própria justificada e justificativa exigida quando o resultado final diverge muito da rota inicialmente sugerida |
 
 ### 3.11 Recursos e tecnologias
 
@@ -343,7 +349,7 @@ Em razão da restrição de investimento inicial, toda a pilha tecnológica do p
 - **Ferramentas:** Git com repositório em plano gratuito, Penpot (MPL 2.0) para prototipação, draw.io (Apache 2.0) para os diagramas e Bruno ou Hoppscotch (MIT) para testes de API.
 - **Licenciamento:** Nenhum componente exige pagamento de licença. Os componentes sob licenças recíprocas (PostGIS, Nominatim, JasperReports) são utilizados como serviços ou bibliotecas separadas, sem incorporação de código ao produto, e os dados do OpenStreetMap são creditados nas telas de mapa conforme exige a ODbL.
 
-### 3.12 Cronograma e orçamento — macro
+### 3.12 Cronograma e orçamento macro
 
 **Duração estimada:** Dezessete semanas, de 10 de agosto a 7 de dezembro de 2026.
 
@@ -394,17 +400,17 @@ Passam a existir custos apenas na eventual expansão comercial do serviço, fora
 
 A aprovação deste documento representa a autorização formal para o início do projeto, considerando os objetivos, escopo, entregas, premissas, restrições, riscos e demais condições apresentadas neste documento.
 
-- **Patrocinador:** Inácio Barros Brito — Assinatura: ______________________________________
-- **Gerente do Projeto:** Marillia Braz Neves Brito — Assinatura: ______________________________________
+- **Patrocinador:** Inácio Barros Brito, Assinatura: ______________________________________
+- **Gerente do Projeto:** Marillia Braz Neves Brito, Assinatura: ______________________________________
 - **Data:** ____ / ____ / ______
 
 ---
 
 ## 4 EAP
 
-![EAP — Estrutura Analítica do Projeto Milebag](imagens/eap.png)
+![EAP: Estrutura Analítica do Projeto Milebag](imagens/eap.png)
 
-**1. Milebag — Gestão de Última Milha de Bagagens**
+**1. Milebag: Gestão de Última Milha de Bagagens**
 
 - **1.1 Gerenciamento do Projeto**
   - 1.1.1 Termo de abertura (TAP)
@@ -448,7 +454,7 @@ Lista os requisitos funcionais e não funcionais do sistema, seguidos das histó
 | RF01 | Capturar imagem do BDO | Registrar o BDO por fotografia, com extração automática dos campos do padrão WorldTracer por OCR (Tesseract) e tela de conferência obrigatória, na qual o reconhecimento sugere os valores e o operador confirma. A imagem original fica anexada ao registro como prova documental. |
 | RF02 | Autoatribuir a entrega | Permitir que o motorista atribua a si mesmo a entrega no momento da captura fotográfica do BDO. |
 | RF03 | Calcular a rota da entrega | Calcular distância, tempo estimado e trechos com pedágio por serviço de rotas de código aberto (Valhalla ou OSRM) sobre dados do OpenStreetMap, permitindo escolher entre rotas alternativas ou traçar rota própria. |
-| RF04 | Congelar a quilometragem da viagem | Registrar, no início da viagem, um snapshot da rota escolhida (quilometragem de ida e volta, praças de pedágio e tempo estimado), mantendo esses valores congelados como base do pagamento. |
+| RF04 | Registrar o trajeto real da viagem | O sistema deve permitir que o motorista recalcule a rota quantas vezes forem necessárias durante a execução da viagem, sem bloqueio prévio. Cada cálculo de rota utilizado fica registrado com data e hora e, junto aos marcos de progresso e às coordenadas do comprovante final ou ocorrência, forma uma sequência de checkpoints que reconstrói o trajeto realmente percorrido. O valor de quilometragem, pedágio e tempo usado como base do pagamento é sempre calculado a partir dessa sequência registrada, nunca de um valor único travado no início da viagem. |
 | RF05 | Vincular bagagem carona | Permitir vincular bagagens adicionais a uma entrega principal, remunerando apenas a quilometragem complementar. |
 | RF06 | Registrar o comprovante de entrega (POD) | Registrar foto do documento assinado, identificação do recebedor, data, hora e coordenadas geográficas; o ciclo da entrega só se encerra mediante esse registro. |
 | RF07 | Registrar ocorrências de entrega | Permitir registrar ocorrências padronizadas quando a entrega não se concretizar, reabrindo o BDO correspondente. |
@@ -475,7 +481,7 @@ Lista os requisitos funcionais e não funcionais do sistema, seguidos das histó
 | RNF07 | Ser implantável de forma reproduzível | Aplicação implantada em contêineres (Docker/Podman), com ambiente padronizado e reprodutível em qualquer máquina. |
 | RNF08 | Operar sem custo de licenciamento | Pilha tecnológica composta exclusivamente por software livre e de código aberto, sem serviços pagos ou licenças comerciais. |
 | RNF09 | Exibir atribuição dos dados do OpenStreetMap | Telas com mapas construídos a partir do OpenStreetMap devem exibir atribuição visível, conforme exigido pela licença ODbL. |
-| RNF10 | Provisionar novos tenants sem implantação dedicada | O provisionamento de uma nova empresa assinante não exige infraestrutura própria — apenas criação do registro do tenant e convite ao primeiro administrador. |
+| RNF10 | Provisionar novos tenants sem implantação dedicada | O provisionamento de uma nova empresa assinante não exige infraestrutura própria, apenas criação do registro do tenant e convite ao primeiro administrador. |
 
 ### 5.3 Histórias de usuário (HU)
 
@@ -487,13 +493,17 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 |---|---|---|---|
 | HU01 | Capturar o BDO por fotografia | Motorista | RF01 |
 | HU02 | Autoatribuir a entrega | Motorista | RF02 |
-| HU03 | Calcular e escolher a rota da entrega | Motorista | RF03 |
-| HU04 | Iniciar a viagem com a rota congelada | Motorista | RF04 |
+| HU03 | Calcular e recalcular a rota da entrega | Motorista | RF03 |
+| HU04 | Iniciar a viagem e registrar o trajeto real | Motorista | RF04 |
 | HU05 | Vincular bagagem carona à entrega | Motorista | RF05 |
 | HU06 | Registrar o comprovante de entrega | Motorista | RF06 |
 | HU07 | Registrar ocorrência de não entrega | Motorista | RF07 |
 | HU08 | Operar offline e sincronizar automaticamente | Motorista | RF14, RNF02 |
 | HU17 | Conferir e corrigir meu relatório quinzenal | Motorista | RF16, RN13 |
+| HU18 | Trocar mensagens com o passageiro | Motorista | RF17, RD02, RD14, RI12 |
+| HU19 | Visualizar o painel de entregas do dia | Motorista | RF18, RD15, RI13 |
+| HU20 | Registrar marcos de progresso da entrega em campo | Motorista | RF19, RD05, RI14 |
+| HU21 | Ligar diretamente para o passageiro | Motorista | RF20, RD02, RI15 |
 | HU09 | Configurar tabelas de tarifa | Administrador do tenant | RF08 |
 | HU10 | Cadastrar praças de pedágio | Administrador do tenant | RF11 |
 | HU11 | Parametrizar configurações do tenant | Administrador do tenant | RF13 |
@@ -505,7 +515,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 
 #### 5.3.1 Motorista
 
-**HU01 — Capturar o BDO por fotografia**
+**HU01: Capturar o BDO por fotografia**
 
 **Como** motorista, **eu quero** fotografar o BDO recebido da companhia aérea, **para que** os dados da entrega sejam registrados no sistema sem que eu precise digitá-los.
 
@@ -517,7 +527,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - A imagem original do BDO deve ficar anexada ao registro como prova documental (RD02).
 - O registro só é salvo após minha confirmação explícita na tela de conferência.
 
-**HU02 — Autoatribuir a entrega**
+**HU02: Autoatribuir a entrega**
 
 **Como** motorista, **eu quero** atribuir a mim mesmo a entrega no momento em que capturo o BDO, **para que** eu assuma a responsabilidade pela entrega sem depender de distribuição manual pelo back-office.
 
@@ -527,29 +537,32 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - A opção de autoatribuição deve estar disponível imediatamente após a confirmação do BDO na tela de conferência (HU01).
 - Uma vez autoatribuída, a entrega passa a constar na minha lista de entregas em andamento.
 
-**HU03 — Calcular e escolher a rota da entrega**
+**HU03: Calcular e recalcular a rota da entrega**
 
-**Como** motorista, **eu quero** ver as rotas sugeridas até o endereço de entrega, com distância, tempo e pedágios, **para que** eu possa escolher a rota mais adequada ou traçar uma rota própria.
+**Como** motorista, **eu quero** ver as rotas sugeridas até o endereço de entrega, com distância, tempo e pedágios, e poder recalcular a rota sempre que precisar durante o trajeto, **para que** eu possa escolher a rota mais adequada, traçar uma rota própria, ou me adaptar a problemas reais na estrada sem travar meu trabalho.
 
-*Requisito(s) relacionado(s):* RF03
+*Requisito(s) relacionado(s):* RF03, RD04, RN14
 
 *Critérios de aceite:*
 - O sistema deve calcular ao menos uma rota sugerida com distância, tempo estimado e trechos com pedágio.
 - Devo poder escolher entre rotas alternativas sugeridas ou traçar uma rota própria (RI03).
-- Caso eu trace rota própria, devo poder registrar uma justificativa (mitigação de risco de divergência de quilometragem).
+- Devo poder repetir esse cálculo quantas vezes for necessário durante a execução da viagem, não só antes de partir; cada cálculo usado fica registrado no histórico do trajeto (RD04), sem descartar os anteriores.
+- A navegação acontece dentro do próprio app; o sistema não abre um app de mapas externo para me guiar.
+- Se o trajeto final divergir significativamente da rota inicialmente sugerida, devo informar uma justificativa (RN14) antes de encerrar a entrega, sem que isso me impeça de concluí-la.
 
-**HU04 — Iniciar a viagem com a rota congelada**
+**HU04: Iniciar a viagem e registrar o trajeto real**
 
-**Como** motorista, **eu quero** iniciar a viagem com a rota escolhida, **para que** a quilometragem e os pedágios usados no meu pagamento fiquem garantidos, independentemente de qualquer consulta futura ao mapa.
+**Como** motorista, **eu quero** iniciar a viagem e poder ajustar a rota sempre que precisar durante o trajeto, **para que** eu consiga lidar com problemas reais na estrada (trânsito, obras, desvios) sem ficar travado numa rota única, e a empresa ainda consiga conferir a quilometragem que eu realmente rodei.
 
-*Requisito(s) relacionado(s):* RF04
+*Requisito(s) relacionado(s):* RF03, RF04, RD04, RN02, RN14
 
 *Critérios de aceite:*
-- Ao iniciar a viagem, o sistema deve registrar um snapshot com quilometragem de ida e volta, praças de pedágio e tempo estimado (RD04).
-- Esse snapshot não pode ser alterado por uma nova consulta ao serviço de mapas após o início da viagem (RN02).
-- O valor a ser pago pela entrega deve ser sempre reconstituível a partir desse snapshot.
+- Ao iniciar a viagem, o sistema deve registrar o ponto de partida (coordenadas GPS e horário) (RD04).
+- Devo poder recalcular a rota (HU03) quantas vezes forem necessárias durante a execução, sem bloqueio; cada cálculo usado fica registrado no histórico do trajeto (RD04), sem apagar os anteriores.
+- Se o trajeto final divergir significativamente da rota inicialmente sugerida, devo informar uma justificativa antes de encerrar a entrega, mas nunca sou impedido de concluir por causa disso (RN14).
+- O valor de quilometragem, pedágio e tempo usado no meu pagamento deve ser sempre reconstituível a partir da sequência de cálculos e checkpoints registrados durante a viagem (RN02).
 
-**HU05 — Vincular bagagem carona à entrega**
+**HU05: Vincular bagagem carona à entrega**
 
 **Como** motorista, **eu quero** vincular uma bagagem adicional (carona) a uma entrega principal já em andamento, **para que** eu possa entregar mais de uma mala na mesma viagem sem abrir uma nova entrega completa.
 
@@ -559,7 +572,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - Devo poder capturar o BDO da bagagem carona e associá-lo a uma entrega principal já iniciada (RD03).
 - A remuneração da bagagem carona deve considerar apenas a quilometragem complementar, não uma viagem completa (RN03).
 
-**HU06 — Registrar o comprovante de entrega**
+**HU06: Registrar o comprovante de entrega**
 
 **Como** motorista, **eu quero** registrar o comprovante de entrega ao concluir a devolução da bagagem, **para que** a entrega seja considerada oficialmente concluída e a empresa tenha prova para a companhia aérea.
 
@@ -570,7 +583,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - A entrega só muda para o estado "encerrada com sucesso" após esse registro completo (RN04, RD05).
 - Sem conexão, devo poder registrar o comprovante normalmente e tê-lo sincronizado depois (ver HU08).
 
-**HU07 — Registrar ocorrência de não entrega**
+**HU07: Registrar ocorrência de não entrega**
 
 **Como** motorista, **eu quero** registrar uma ocorrência padronizada quando não conseguir concluir a entrega, **para que** o BDO seja reaberto e a situação fique documentada para nova tentativa.
 
@@ -581,7 +594,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - Ao registrar a ocorrência, o BDO correspondente deve ser reaberto automaticamente (RN05, RD05).
 - A entrega associada não pode permanecer marcada como concluída sem comprovante.
 
-**HU08 — Operar offline e sincronizar automaticamente**
+**HU08: Operar offline e sincronizar automaticamente**
 
 **Como** motorista, **eu quero** continuar capturando BDOs, rotas, comprovantes e ocorrências mesmo sem conexão com a internet, **para que** interrupções de rede durante a rota não interrompam meu trabalho.
 
@@ -592,7 +605,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - A interface deve indicar visivelmente quando estou operando offline e quais registros estão pendentes de sincronização (RI05).
 - Assim que a conectividade for restabelecida, os dados pendentes devem ser sincronizados automaticamente, sem ação manual de minha parte.
 
-**HU17 — Conferir e corrigir meu relatório quinzenal**
+**HU17: Conferir e corrigir meu relatório quinzenal**
 
 **Como** motorista, **eu quero** visualizar, imprimir e corrigir (com justificativa) os dados usados no cálculo do meu pagamento em cada entrega do período, **para que** eu possa conferir o valor antes do fechamento e resolver divergências sem depender de contato manual com a empresa.
 
@@ -602,12 +615,62 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - Devo poder visualizar e imprimir um relatório com todas as minhas entregas do período de fechamento em andamento, incluindo os valores usados no cálculo do pagamento de cada uma (RI11).
 - Para uma entrega específica, devo poder corrigir diretamente a quilometragem, a tarifa aplicada ou o valor de pedágio usado no cálculo (RD13).
 - Não devo conseguir salvar nenhuma correção sem preencher uma justificativa (RI11, RN13).
-- O valor originalmente congelado na viagem deve continuar visível e preservado, mesmo depois de eu registrar um ajuste — a correção não apaga o dado original (RD13, RN02).
+- O valor finalmente consolidado do trajeto deve continuar visível e preservado, mesmo depois de eu registrar um ajuste: a correção não apaga o dado original (RD13, RN02).
 - O fechamento gerado pelo administrador do tenant deve usar o valor mais recente (meu ajuste, se eu tiver feito algum) no cálculo do pagamento (RN13).
+
+**HU18: Trocar mensagens com o passageiro**
+
+**Como** motorista, **eu quero** enviar e receber mensagens do passageiro por WhatsApp e/ou e-mail, vinculadas à entrega que estou fazendo, incluindo avisos automáticos de status, **para que** eu não precise usar meu WhatsApp ou telefone pessoal para resolver imprevistos da entrega, e o passageiro fique informado sem que eu precise ligar.
+
+*Requisito(s) relacionado(s):* RF17, RD02, RD14, RI12
+
+*Critérios de aceite:*
+- Devo poder ver, para cada entrega, uma única conversa com o passageiro daquela entrega, sem misturar mensagens de outras entregas, mesmo quando a troca acontece em dois canais (WhatsApp e e-mail) (RD14).
+- Devo poder enviar uma mensagem de texto ao passageiro a partir da tela da entrega, com o mínimo de toques possível; o sistema escolhe o canal (WhatsApp se houver telefone, e-mail se houver e-mail, os dois se ambos existirem) sem eu precisar escolher manualmente (RI12, RD14).
+- Devo receber a resposta do passageiro, mandada por ele pelo próprio WhatsApp ou pelo próprio e-mail, na mesma conversa, mesmo ele não tendo conta no sistema (RD14).
+- O sistema deve registrar automaticamente, na mesma conversa, notificações de mudança de status da entrega (ex.: "saiu para entrega"), sem que eu precise digitá-las (RF17).
+- Se a entrega não tiver telefone nem e-mail do passageiro capturados no BDO, devo ver esse aviso claramente, sem uma conversa "vazia" que pareça um erro (RD02).
+- O passageiro deve conseguir acessar e responder a essa conversa pelo próprio aplicativo de WhatsApp ou cliente de e-mail que já usa, sem login nem instalação de aplicativo novo (RI12, RD14).
+
+**HU19: Visualizar o painel de entregas do dia**
+
+**Como** motorista, **eu quero** ver todas as minhas entregas do dia ainda pendentes numa única lista, com um contador de quantas restam, **para que** eu saiba quanto trabalho falta e possa navegar entre elas sem perder o contexto.
+
+*Requisito(s) relacionado(s):* RF18, RD15, RI13
+
+*Critérios de aceite:*
+- A lista deve exibir todas as entregas autoatribuídas a mim (HU02) que ainda não foram encerradas com comprovante (HU06) ou ocorrência (HU07), incluindo bagagens carona vinculadas (HU05).
+- Um contador visível deve mostrar quantas entregas restam pendentes, decrementando a cada baixa registrada.
+- A partir da lista, devo poder abrir o detalhe de qualquer entrega (passageiro, endereço, dados do BDO, bagagens vinculadas).
+- Ao concluir a baixa de uma entrega, devo retornar automaticamente a essa lista, já atualizada.
+- A ordem das entregas na lista é a que eu mesmo determinar (ex.: ordem de captura); o sistema não define nem otimiza automaticamente a sequência de execução entre elas (RN12 permanece intacta: isso não é roteirização automática de múltiplas paradas).
+
+**HU20: Registrar marcos de progresso da entrega em campo**
+
+**Como** motorista, **eu quero** registrar que estou a caminho do endereço e que cheguei ao local, **para que** o passageiro seja avisado automaticamente do andamento da entrega, sem que eu precise fazer isso por outro canal.
+
+*Requisito(s) relacionado(s):* RF19, RD05, RI14
+
+*Critérios de aceite:*
+- Durante a execução de uma entrega, devo poder registrar os marcos "a caminho do endereço" e "chegada no endereço", cada um com uma ação de um toque (RI02, RI14).
+- Registrar esses marcos não pode ser pré-condição para registrar o comprovante de entrega (HU06) ou uma ocorrência (HU07); devo poder pular direto para o desfecho a qualquer momento.
+- Cada marco registrado deve disparar automaticamente uma notificação ao passageiro na mesma conversa da entrega (HU18, RF17), quando houver contato disponível (RD02).
+- O marco mais recente de cada entrega deve ficar visível no painel de entregas do dia (HU19).
+
+**HU21: Ligar diretamente para o passageiro**
+
+**Como** motorista, **eu quero** ligar diretamente para o passageiro a partir da tela da entrega, **para que** eu resolva rapidamente uma dúvida ou imprevisto sem precisar sair do app para buscar o número em outro lugar.
+
+*Requisito(s) relacionado(s):* RF20, RD02, RI15
+
+*Critérios de aceite:*
+- Na tela da entrega, devo ver uma opção de ligação direta para o passageiro, usando o telefone capturado no BDO (RD02).
+- Ao acionar essa opção, o sistema deve iniciar a chamada telefônica pelo próprio dispositivo (ex.: link `tel:`), sem exigir que eu digite ou copie o número manualmente.
+- Essa opção deve estar disponível no mesmo local onde vejo a conversa por mensagens da entrega (HU18).
 
 #### 5.3.2 Administrador do tenant
 
-**HU09 — Configurar tabelas de tarifa**
+**HU09: Configurar tabelas de tarifa**
 
 **Como** administrador do tenant, **eu quero** configurar as tarifas pagas por entrega, **para que** o valor pago a cada motorista reflita os acordos comerciais da minha empresa.
 
@@ -618,7 +681,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - Devo poder definir tarifas específicas por motorista e por região, além de uma tarifa padrão do tenant (RN07).
 - As tarifas configuradas devem ser usadas no cálculo do fechamento periódico (HU12), sem afetar tenants diferentes do meu (RNF01).
 
-**HU10 — Cadastrar praças de pedágio**
+**HU10: Cadastrar praças de pedágio**
 
 **Como** administrador do tenant, **eu quero** cadastrar as praças de pedágio e seus valores, **para que** o reembolso de pedágio pago aos motoristas seja calculado corretamente.
 
@@ -627,9 +690,9 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 *Critérios de aceite:*
 - Devo poder cadastrar uma praça de pedágio com valor e data de vigência (RD08).
 - O cálculo de reembolso deve sempre considerar o trajeto de ida e de volta (RN06).
-- Ao atualizar o valor de uma praça, o valor anterior deve ser preservado com sua data de vigência, para não alterar viagens já congeladas (RN02).
+- Ao atualizar o valor de uma praça, o valor anterior deve ser preservado com sua data de vigência, para não alterar viagens já encerradas e com trajeto consolidado (RN02).
 
-**HU11 — Parametrizar configurações do tenant**
+**HU11: Parametrizar configurações do tenant**
 
 **Como** administrador do tenant, **eu quero** configurar os motivos de ocorrência, os campos obrigatórios do formulário de baixa, as bases aeroportuárias, as companhias aéreas atendidas e a periodicidade do fechamento, **para que** o sistema se adapte à forma como minha empresa opera, sem depender do fornecedor do sistema.
 
@@ -640,18 +703,18 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - O catálogo de ocorrências configurado aqui deve ser o mesmo exibido ao motorista ao registrar uma ocorrência (RD07, HU07).
 - Os campos obrigatórios configurados devem refletir-se na interface de baixa exibida ao motorista (RI10).
 
-**HU12 — Gerar o fechamento quinzenal**
+**HU12: Gerar o fechamento quinzenal**
 
 **Como** administrador do tenant, **eu quero** gerar o fechamento periódico de pagamento de entregas e de reembolso de pedágios, **para que** eu saiba exatamente quanto devo pagar a cada motorista, sem apuração manual.
 
 *Requisito(s) relacionado(s):* RF09
 
 *Critérios de aceite:*
-- O fechamento deve considerar os snapshots de rota congelados (HU04) e as tarifas vigentes no período (HU09, RD10).
+- O fechamento deve considerar os trajetos consolidados das viagens (HU04) e as tarifas vigentes no período (HU09, RD10).
 - O relatório de pagamento de entregas e o de reembolso de pedágios devem ser gerados separadamente (RN08).
 - O fechamento deve ser gerado sem exigir ajuste manual de valores.
 
-**HU13 — Emitir relatórios com identidade visual do tenant**
+**HU13: Emitir relatórios com identidade visual do tenant**
 
 **Como** administrador do tenant, **eu quero** que os relatórios do fechamento sejam emitidos com o logotipo e a identidade visual da minha empresa, **para que** eu possa enviá-los diretamente à companhia aérea contratante sem retrabalho de formatação.
 
@@ -663,7 +726,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 
 #### 5.3.3 Administrador da plataforma
 
-**HU14 — Cadastrar empresa assinante (tenant)**
+**HU14: Cadastrar empresa assinante (tenant)**
 
 **Como** administrador da plataforma, **eu quero** cadastrar uma nova empresa de entrega como tenant, **para que** ela possa começar a operar no sistema sem que eu precise implantar uma instância dedicada para ela.
 
@@ -674,7 +737,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - Nenhuma etapa de instalação ou configuração de infraestrutura deve ser necessária para o novo tenant (RN09, RNF10).
 - Os dados do novo tenant devem ficar isolados de todos os demais tenants desde o primeiro registro (RNF01).
 
-**HU15 — Convidar o primeiro administrador do tenant**
+**HU15: Convidar o primeiro administrador do tenant**
 
 **Como** administrador da plataforma, **eu quero** que, ao concluir o cadastro de um tenant, o primeiro administrador dele receba um convite para acessar o sistema, **para que** a empresa assinante comece a operar em poucas horas, sem intervenção manual adicional.
 
@@ -684,7 +747,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 - O convite deve ser disparado automaticamente ao final do cadastro do tenant (HU14, RI09).
 - O convite deve permitir que o destinatário defina suas credenciais de acesso e assuma o papel de administrador daquele tenant (RD12).
 
-**HU16 — Gerenciar planos de assinatura**
+**HU16: Gerenciar planos de assinatura**
 
 **Como** administrador da plataforma, **eu quero** cadastrar e associar planos de assinatura aos tenants, diferenciados por número de motoristas ativos e volume mensal de BDOs, **para que** a comercialização do serviço reflita o porte e o uso de cada empresa assinante.
 
@@ -699,17 +762,19 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 
 Diagramas de classes das principais entidades do sistema relacionadas ao domínio do sistema.
 
-**Figura 1 — Diagrama de classes do domínio Milebag**
+**Figura 1: Diagrama de classes do domínio Milebag**
 
 ![Diagrama de classes do domínio Milebag](imagens/diagrama-classes.png)
+
+**Regenerado em 2026-09-09** para refletir a evolução dos requisitos até essa data (ver `sessao/2026-09-09.md`), principalmente a substituição do modelo de rota congelada por um trajeto reconstruído durante a execução, e a adição da mensageria motorista-passageiro. Fonte editável mantida em `imagens/diagrama-classes.mmd` (sintaxe Mermaid), para não depender de engenharia reversa de uma imagem na próxima atualização.
 
 O diagrama segue a notação UML e cobre os três agrupamentos do domínio do sistema:
 
 - **Acesso e multi-tenancy:** `Tenant`, `PlanoAssinatura` e `ConviteAdministrador`, e a hierarquia de usuários (`Usuario`, abstrata, especializada em `Motorista`, `AdministradorTenant` e `AdministradorPlataforma` por herança), refletindo o isolamento por tenant (RNF01) e o convite ao primeiro administrador (RF10).
-- **Operação da entrega:** `Bdo`, `Entrega`, `BagagemCarona`, `Viagem` (snapshot congelado da rota, RF04), `AjusteViagem` (correção aditiva do motorista, RF16), `ComprovanteEntrega` (POD, RF06), `Ocorrencia` e `MotivoOcorrencia` (RF07).
+- **Operação da entrega:** `Bdo`, `Entrega`, `BagagemCarona`, `Trajeto` (histórico reconstruído da viagem, composto por `CalculoRota` e `CheckpointGps`, RF03/RF04, substitui a antiga `Viagem`/snapshot congelado), `AjusteViagem` (correção aditiva do motorista, RF16), `ComprovanteEntrega` (POD, RF06), `Ocorrencia`, `MotivoOcorrencia` (RF07) e `Mensagem` (conversa motorista-passageiro por WhatsApp/e-mail, RF17/RD14).
 - **Financeiro:** `TabelaTarifa` (RF08), `PracaPedagio`/`PracaPedagioValor` (RF11) e `Fechamento`/`ItemFechamento` (RF09).
 
-As multiplicidades registram as regras de negócio centrais do domínio: uma `Entrega` possui no máximo uma `Viagem` (composição, snapshot imutável — RN02) e no máximo um `ComprovanteEntrega`; um `Bdo` origina no máximo uma `Entrega` ou uma `BagagemCarona`; cada `PracaPedagio` mantém o histórico de valores vigentes em `PracaPedagioValor` (composição); e cada `Fechamento` consolida vários `ItemFechamento`, um por entrega do motorista no período.
+As multiplicidades registram as regras de negócio centrais do domínio: uma `Entrega` possui no máximo um `Trajeto` (composição) e no máximo um `ComprovanteEntrega`; um `Trajeto` acumula um ou mais `CalculoRota` (o motorista pode recalcular a rota livremente durante a execução, RN02) e zero ou mais `CheckpointGps` (marcos de progresso e comprovante/ocorrência), consolidados em quilometragem final apenas no encerramento, sem que nenhum registro individual seja sobrescrito; um `Bdo` origina no máximo uma `Entrega` ou uma `BagagemCarona`; cada `PracaPedagio` mantém o histórico de valores vigentes em `PracaPedagioValor` (composição); cada `Fechamento` consolida vários `ItemFechamento`, um por entrega do motorista no período; e uma `Entrega` acumula zero ou mais `Mensagem`, nunca reescritas (RD14).
 
 ## 7 Ambiente de produção
 
