@@ -786,11 +786,142 @@ As multiplicidades registram as regras de negócio centrais do domínio: uma `En
 
 ## 7 Ambiente de produção
 
-Define os requisitos mínimos para o cliente e servidor para que o sistema possa funcionar normalmente.
+Esta seção define os requisitos mínimos de hardware, software, infraestrutura e serviços necessários para a execução do sistema no ambiente do teste piloto, conforme estabelecido nas seções 3.9 (Premissas, restrições e dependências) e 3.11 (Recursos e tecnologias) deste documento.
+
+### 7.1 Hardware
+
+**Servidor**
+
+O sistema será hospedado em máquina própria da empresa parceira, disponibilizada para o piloto sem contratação de nuvem, conforme premissa registrada na seção 3.9. O dimensionamento de processador, memória RAM e armazenamento dessa máquina ainda não foi definido e depende de avaliação técnica da capacidade do equipamento cedido frente à carga esperada no piloto (número de tenants, volume de BDOs processados e uso simultâneo dos serviços de banco de dados, OCR e rotas listados na seção 7.2). Essa avaliação fica registrada como pendência a ser resolvida antes da implantação, em linha com o risco de indisponibilidade da máquina cedida já identificado na seção 3.10.
+
+**Dispositivos cliente**
+
+- Motorista: smartphone com câmera e receptor de GPS, conforme premissa da seção 3.9, necessário para a captura fotográfica do BDO (RF01), o registro de checkpoints do trajeto (RF04) e o comprovante de entrega com geolocalização (RF06).
+- Administração e back-office: computador com navegador web atualizado, suficiente para acessar a aplicação em React descrita na seção 2.5.
+
+Não há, até o momento, versões mínimas de sistema operacional ou de navegador definidas para nenhum dos dois perfis de dispositivo.
+
+### 7.2 Software
+
+Componentes de software que precisam estar disponíveis no servidor de produção, todos já relacionados nas seções 2.5 e 3.11:
+
+| Componente | Função no ambiente de produção |
+|---|---|
+| Java 21 LTS (Eclipse Temurin) | Runtime da aplicação back-end (Spring Boot 3) |
+| PostgreSQL com extensão PostGIS | Banco de dados relacional e geográfico, com Row Level Security ativado para isolamento entre tenants (RNF01) |
+| Tesseract OCR 5 com Tess4J | Extração automática dos campos do BDO (RF01, RNF06) |
+| Valhalla ou OSRM | Motor de cálculo de rota, distância e pedágios (RF03, RF04) |
+| Nominatim ou Photon | Geocodificação de endereços |
+| Apache PDFBox ou JasperReports Library | Geração dos relatórios do fechamento quinzenal (RF09, RF15) |
+
+No lado cliente, a aplicação do motorista depende de navegador com suporte a instalação de aplicação web progressiva (PWA), service worker (Workbox) e armazenamento local via IndexedDB (Dexie.js), necessários para a operação offline (RNF02).
+
+### 7.3 Infraestrutura
+
+- Contêineres Docker Engine ou Podman, orquestrados por Compose, garantindo ambiente padronizado e implantação reprodutível (RNF07).
+- Proxy reverso Caddy ou Nginx, responsável por expor a aplicação e encaminhar as requisições aos contêineres internos.
+- Certificado TLS emitido pelo Let's Encrypt, sem custo, para tráfego criptografado.
+- Volume em disco do próprio servidor para armazenamento das imagens de BDO e dos comprovantes de entrega, segmentado por prefixo de tenant, com acesso encapsulado em repositório que permite migração futura para armazenamento de objetos compatível com S3.
+- Rotina de backup diário da máquina, conforme mitigação definida na seção 3.10 para o risco de indisponibilidade do servidor.
+- Conectividade de rede móvel disponível na maior parte das rotas dos motoristas, com as interrupções absorvidas pelo modo de operação offline (RNF02), conforme premissa da seção 3.9.
+
+### 7.4 Serviços externos necessários
+
+- Extrato regional dos dados cartográficos do OpenStreetMap, cobrindo Goiás e as regiões atendidas, para o cálculo de rotas e distâncias.
+- Caixa de entrada de e-mail própria de cada tenant, monitorada pelo sistema para o recebimento automático do BDO (RF21).
+- Emissão de certificado TLS pelo Let's Encrypt.
+
+Esses componentes são executados localmente ou consumidos como dados abertos, sem contratação de serviço pago, em conformidade com a restrição de orçamento zero definida na seção 3.9 e no orçamento macro da seção 3.12.
 
 ## 8 Especificação de interface
 
-Lista alguns requisitos relacionados à interface com o usuário com a listagem de alguns protótipos de baixa fidelidade.
+Esta seção apresenta os protótipos de interface das principais telas do sistema, evoluindo de wireframes (baixa fidelidade) para mockups (alta fidelidade) com prototipação interativa, a partir das regras de interface RI01 a RI15 (`requisitos/05-regras-interface.md`) e do protótipo funcional em React já em desenvolvimento (`mile_bag_prototipo/src/pages/motorista`, seção 2.5).
+
+### 8.1 Ferramenta e metodologia
+
+Os protótipos desta seção foram desenvolvidos no Figma, ferramenta definida pelo professor orientador para esta etapa do trabalho. Cabe registrar que a seção 3.11 deste documento define o Penpot como ferramenta de prototipação, por ser software de código aberto compatível com a restrição de orçamento zero da seção 3.9; o uso do Figma nesta seção é uma exceção pontual a essa decisão, e a inconsistência entre as duas seções fica registrada aqui para avaliação da orientação, sem alteração retroativa da decisão já aprovada na seção 3.11.
+
+O processo seguiu duas etapas, ambas no Figma. Primeiro, a estrutura da interface foi definida em wireframes, sem cor ou tipografia, apenas organizando elementos, hierarquia da informação e fluxo de navegação (seção 8.3). Em seguida, cada tela evoluiu para um mockup de alta fidelidade (seção 8.4), aplicando a paleta de cores e a tipografia já em uso no protótipo funcional em React (Tailwind CSS: tons de azul para ações primárias, cinza para textos e bordas, verde para confirmação, vermelho para ocorrências e âmbar para avisos), finalizado com prototipação interativa que liga as cinco telas por conexões de clique, simulando a navegação real do aplicativo do motorista.
+
+Antes de finalizar os mockups, as cinco telas (e as páginas correspondentes do protótipo funcional em React) foram revisadas contra o documento de diretrizes de usabilidade e acessibilidade do projeto (`evidencias/ihc-diretrizes.md`, baseado nas heurísticas de Nielsen, na ISO 9241 e na WCAG 2.1 nível AA). A revisão identificou três problemas de alta severidade, corrigidos tanto no código do protótipo quanto nos mockups: identificadores internos de requisitos e histórias (ex.: "HU06", "RF21", "FR-004") apareciam em textos visíveis ao motorista, o que expõe vocabulário de implementação ao usuário final; textos de apoio usavam um tom de cinza claro demais (`slate-400`, contraste aproximado de 2,9:1, abaixo do mínimo de 4,5:1 exigido); e vários botões de ação tinham altura de toque abaixo dos 44×44 px mínimos recomendados para uso em campo com uma mão. Os mockups desta seção já refletem essas correções.
+
+Além dessas correções, todas as cinco telas receberam uma barra de acessibilidade fixa, logo abaixo da barra de status, com três controles: diminuir o tamanho da fonte ("A−"), aumentar o tamanho da fonte ("A+") e alternar o modo de alto contraste ("Alto contraste"). Os três controles têm 44 px de altura, seguem o mesmo alvo de toque mínimo aplicado ao restante da interface, e aparecem na mesma posição em todas as telas, reforçando a consistência de navegação (seção 5 do `ihc-diretrizes.md`) e atendendo ao requisito de zoom e ajuste de contraste da WCAG 2.1 nível AA.
+
+### 8.2 Telas selecionadas
+
+Foram priorizadas as cinco telas que concentram o núcleo do fluxo do motorista, da atribuição da entrega ao fechamento financeiro:
+
+| Tela | Persona | HU / RF relacionados | RI relacionadas |
+|---|---|---|---|
+| Painel de entregas do dia | Motorista | HU19, HU02, RF02, RF21 | RI13 |
+| Conferência do BDO por OCR | Motorista | HU01, RF01 | RI01 |
+| Tela da entrega em execução (rota, marcos, conversa e ligação) | Motorista | HU03, HU04, HU18, HU20, HU21, RF03, RF04, RF17, RF19, RF20 | RI03, RI12, RI14, RI15 |
+| Comprovante de entrega (POD) | Motorista | HU06, RF06 | RI02 |
+| Relatório quinzenal | Motorista | HU17, RF16 | RI11 |
+
+### 8.3 Wireframes (baixa fidelidade)
+
+Os wireframes representam apenas a estrutura das telas (organização dos elementos, hierarquia da informação e fluxo de navegação), sem tratamento visual.
+
+**Figura 2: Wireframe - Painel de entregas do dia**
+
+![Wireframe - Painel de entregas do dia](imagens/wireframe-01-painel-entregas.png)
+
+**Figura 3: Wireframe - Conferência do BDO por OCR**
+
+![Wireframe - Conferência do BDO por OCR](imagens/wireframe-02-conferencia-bdo.png)
+
+**Figura 4: Wireframe - Tela da entrega em execução**
+
+![Wireframe - Tela da entrega em execução](imagens/wireframe-03-tela-entrega.png)
+
+**Figura 5: Wireframe - Comprovante de entrega**
+
+![Wireframe - Comprovante de entrega](imagens/wireframe-04-comprovante-entrega.png)
+
+**Figura 6: Wireframe - Relatório quinzenal**
+
+![Wireframe - Relatório quinzenal](imagens/wireframe-05-relatorio-quinzenal.png)
+
+### 8.4 Mockups (alta fidelidade) e prototipação interativa
+
+Os mockups aplicam a identidade visual já em uso no protótipo funcional (seção 2.5) e já incorporam as correções de usabilidade e acessibilidade e a barra de acessibilidade descritas na seção 8.1. Cada tela foi construída dentro de uma moldura de smartphone, reproduzindo a interface real do aplicativo do motorista.
+
+**Figura 7: Mockup - Painel de entregas do dia**
+
+![Mockup - Painel de entregas do dia](imagens/mockup-01-painel-entregas.png)
+
+**Figura 8: Mockup - Conferência do BDO por OCR**
+
+![Mockup - Conferência do BDO por OCR](imagens/mockup-02-conferencia-bdo.png)
+
+**Figura 9: Mockup - Tela da entrega em execução**
+
+![Mockup - Tela da entrega em execução](imagens/mockup-03-tela-entrega.png)
+
+**Figura 10: Mockup - Comprovante de entrega**
+
+![Mockup - Comprovante de entrega](imagens/mockup-04-comprovante-entrega.png)
+
+**Figura 11: Mockup - Relatório quinzenal**
+
+![Mockup - Relatório quinzenal](imagens/mockup-05-relatorio-quinzenal.png)
+
+A prototipação interativa liga as cinco telas simulando o fluxo real do motorista: da atribuição de um BDO no painel, passando pela captura e conferência do documento, pela execução da entrega com registro de marcos, até o comprovante de entrega e a conferência do relatório quinzenal. As ligações implementadas (clique, navegar) são:
+
+| Origem | Elemento | Destino |
+|---|---|---|
+| Painel de entregas | Botão "+ Capturar BDO" | Conferência do BDO por OCR |
+| Painel de entregas | Cartão "BDO GYN-40213" | Tela da entrega em execução |
+| Conferência do BDO por OCR | Link "← Minhas entregas" | Painel de entregas |
+| Conferência do BDO por OCR | Botão "Confirmar BDO" | Painel de entregas |
+| Tela da entrega em execução | Link "← Painel de entregas" | Painel de entregas |
+| Tela da entrega em execução | Botão "Registrar comprovante de entrega" | Comprovante de entrega |
+| Comprovante de entrega | Link "← BDO GYN-40213" | Tela da entrega em execução |
+| Comprovante de entrega | Botão "Confirmar comprovante e encerrar entrega" | Painel de entregas |
+| Relatório quinzenal | Link "← Painel de entregas" | Painel de entregas |
+
+O arquivo completo, com as páginas "Wireframes" e "Mockups" e as nove conexões de prototipação acima já configuradas (modo Prototype), está disponível em: https://www.figma.com/design/fVZjHajwTr3xSiBf0PRRYC
 
 ## 9 Descrição do desenvolvimento do sistema proposto
 
