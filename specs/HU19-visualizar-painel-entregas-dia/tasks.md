@@ -9,7 +9,7 @@ description: "Task list for HU19 — Visualizar o painel de entregas do dia"
 
 **Prerequisites**: plan.md, spec.md, data-model.md, contracts/painel-api.md, research.md, quickstart.md. Depende de HU02 (autoatribuição, incluindo o recebimento automático por e-mail de RF21), HU04, HU05, HU06 e HU07 já implementadas.
 
-**Tests**: Não solicitados no spec desta HU — nenhuma tarefa de teste incluída.
+**Tests**: Não solicitados no spec desta HU — nenhuma tarefa de teste incluída. Adicionados de todo modo na implementação do back-end (`PainelEntregasServiceTest`, `BdosDisponiveisServiceTest`, unitários com Mockito), seguindo a prática já estabelecida no projeto após o gap de cobertura encontrado em RNF01.
 
 **Organization**: Esta HU tem uma única User Story (US1, P1) — todas as tarefas de implementação carregam o rótulo `[US1]`.
 
@@ -35,8 +35,8 @@ description: "Task list for HU19 — Visualizar o painel de entregas do dia"
 
 **⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
 
-- [ ] T002 Adicionar método `EntregaRepository.buscarPendentesPorMotorista(motoristaId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/repository/EntregaRepository.java`, filtrando `status IN (ATRIBUIDA, EM_ANDAMENTO, REABERTA)` (FR-001)
-- [ ] T002a [P] Adicionar método `BdoRepository.buscarDisponiveisPorTenant(tenantId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/repository/BdoRepository.java`, filtrando `statusConferencia = confirmado` e sem `Entrega` associada, de qualquer `origem` (FR-007) — depende da tabela `bdo` e da entidade `Bdo` já existentes desde HU01
+- [x] T002 Adicionar método `EntregaRepository.buscarPendentesPorMotorista(motoristaId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/repository/EntregaRepository.java`, filtrando `status IN (ATRIBUIDA, EM_ANDAMENTO, REABERTA)` (FR-001) — implementado como `findByMotoristaResponsavelAndStatusInOrderByAtualizadoEmAsc(motoristaId, status)` (nomenclatura derivada do Spring Data, já usada no resto do repositório), ordenado por `atualizadoEm` (não `criadoEm` — ver comentário no código sobre reatribuição de entrega reaberta)
+- [x] T002a [P] Adicionar método `BdoRepository.buscarDisponiveisPorTenant(tenantId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/bdo/repository/BdoRepository.java`, filtrando `statusConferencia = confirmado` e sem `Entrega` associada, de qualquer `origem` (FR-007) — implementado como `findConfirmadosSemEntrega()`, sem parâmetro `tenantId`: o isolamento por tenant já é automático via RLS (mesma convenção do resto do repositório, ver comentário de classe)
 
 **Checkpoint**: Fundação pronta — a User Story 1 pode ser implementada
 
@@ -50,12 +50,12 @@ description: "Task list for HU19 — Visualizar o painel de entregas do dia"
 
 ### Implementation for User Story 1
 
-- [ ] T003 [US1] Implementar `PainelEntregasService.consultarPainel(motoristaId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/service/PainelEntregasService.java`, agregando `Entrega` (T002), `BDO` (campos resumidos), `BagagemCarona` (lista vinculada) e a existência de `Trajeto` (HU04) por entrega — depende de T002
-- [ ] T004 [US1] Implementar `PainelEntregasService.consultarDetalhe(entregaId, motoristaId)`, retornando o detalhe completo de uma entrega e validando que ela pertence ao motorista autenticado (`403` caso contrário) — depende de T002
-- [ ] T005 [US1] Implementar endpoint `GET /api/v1/motorista/painel-entregas` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/controller/PainelEntregasController.java`, resolvendo `motoristaId` a partir do claim do token (depende de T003)
-- [ ] T006 [US1] Implementar endpoint `GET /api/v1/entregas/{entregaId}/detalhe` em `PainelEntregasController.java` (depende de T004)
-- [ ] T006a [US1] Implementar `BdosDisponiveisService.consultarDisponiveis(tenantId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/service/BdosDisponiveisService.java`, usando `BdoRepository.buscarDisponiveisPorTenant` (FR-007, depende de T002a)
-- [ ] T006b [US1] Implementar endpoint `GET /api/v1/motorista/bdos-disponiveis` em `PainelEntregasController.java`, resolvendo `tenantId` a partir do claim do token (depende de T006a)
+- [x] T003 [US1] Implementar `PainelEntregasService.consultarPainel(motoristaId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/service/PainelEntregasService.java`, agregando `Entrega` (T002), `BDO` (campos resumidos), `BagagemCarona` (lista vinculada) e a existência de `Trajeto` (HU04) por entrega — depende de T002. `temTrajetoIniciado` derivado direto de `status == EM_ANDAMENTO` (data-model.md já define assim), sem consultar `ViagemService`. `marcoMaisRecente` sempre `null` por enquanto (ver T014)
+- [x] T004 [US1] Implementar `PainelEntregasService.consultarDetalhe(entregaId, motoristaId)`, retornando o detalhe completo de uma entrega e validando que ela pertence ao motorista autenticado (`403` caso contrário) — depende de T002. Exceção nova `AcessoNegadoException` (`core/exception`), mapeada a 403 em `GlobalExceptionHandler`
+- [x] T005 [US1] Implementar endpoint `GET /api/v1/motorista/painel-entregas` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/controller/PainelEntregasController.java`, resolvendo `motoristaId` a partir do claim do token (depende de T003)
+- [x] T006 [US1] Implementar endpoint `GET /api/v1/entregas/{entregaId}/detalhe` em `PainelEntregasController.java` (depende de T004)
+- [x] T006a [US1] Implementar `BdosDisponiveisService.consultarDisponiveis(tenantId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/service/BdosDisponiveisService.java`, usando `BdoRepository.buscarDisponiveisPorTenant` (FR-007, depende de T002a) — sem parâmetro `tenantId` (RLS resolve, ver T002a)
+- [x] T006b [US1] Implementar endpoint `GET /api/v1/motorista/bdos-disponiveis` em `PainelEntregasController.java`, resolvendo `tenantId` a partir do claim do token (depende de T006a) — endpoint não recebe nem repassa `tenantId` explicitamente (RLS)
 - [ ] T007 [P] [US1] Implementar `PainelEntregas.tsx` (as duas listas + contador) em `mile_bag_app/src/features/motorista/painel-entregas/components/PainelEntregas.tsx`, como tela inicial pós-login do app do motorista
 - [ ] T007a [P] [US1] Implementar `ListaBdosDisponiveis.tsx` em `mile_bag_app/src/features/motorista/painel-entregas/components/ListaBdosDisponiveis.tsx`, com a ação de autoatribuição de um toque por item (FR-008)
 - [ ] T008 [P] [US1] Implementar `DetalheEntrega.tsx` em `mile_bag_app/src/features/motorista/painel-entregas/components/DetalheEntrega.tsx`, exibindo passageiro, endereço, dados do BDO e bagagens carona vinculadas (FR-003)
@@ -70,7 +70,7 @@ description: "Task list for HU19 — Visualizar o painel de entregas do dia"
 
 ## Phase Final: Polish & Cross-Cutting Concerns
 
-- [ ] T012 [P] Adicionar logging estruturado da consulta ao painel (volume de itens retornados) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/service/PainelEntregasService.java`
+- [x] T012 [P] Adicionar logging estruturado da consulta ao painel (volume de itens retornados) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/service/PainelEntregasService.java`
 - [ ] T013 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU19-visualizar-painel-entregas-dia/quickstart.md`)
 - [ ] T014 Dependência cruzada com HU20 (não bloqueante para T001–T013): quando HU20 for implementada, `PainelEntregasService.consultarPainel` (T003) MUST incluir o campo `marcoMaisRecente` na resposta, resolvido a partir do `CheckpointGps` de tipo `a_caminho`/`chegada` mais recente do trajeto de cada entrega — ver `../HU20-registrar-marcos-progresso-entrega/data-model.md` e `contracts/painel-api.md` (campo já documentado no contrato desta HU)
 
