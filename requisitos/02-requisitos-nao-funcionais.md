@@ -46,7 +46,7 @@
 
 **Descrição:** Toda a pilha tecnológica utilizada no piloto deve ser composta exclusivamente por software livre e de código aberto, sem contratação de serviços pagos ou licenças comerciais.
 
-**Exceção registrada em 2026-09-08 (RF17):** a integração de mensageria com o passageiro usa WhatsApp (Cloud API, serviço proprietário da Meta) e e-mail como canais. WhatsApp não é software livre nem de código aberto — é uma exceção pontual a este RNF, decidida explicitamente pela administração/product owner, restrita à camada de integração externa de HU18 (não afeta o restante da pilha, que continua sob RNF08). Ver `research.md` de HU18 para as alternativas consideradas antes dessa decisão.
+**Exceção registrada em 2026-09-08, revisada em 2026-09-23 (RF17):** a integração de mensageria com o passageiro usa a API de bots do Telegram e e-mail como canais. A API de bots do Telegram é gratuita (sem tarifa por mensagem/conversa, sem verificação comercial), mas não é software livre nem de código aberto — é uma exceção pontual a este RNF, restrita à camada de integração externa de HU18 (não afeta o restante da pilha, que continua sob RNF08). Diferente da alternativa originalmente escolhida (WhatsApp Cloud API, Meta — cobrança por conversa fora de mensagens iniciadas pelo usuário), a API do Telegram tem custo zero em qualquer volume, o que a torna consistente com o título deste RNF ("operar sem custo de licenciamento") mesmo continuando a divergir do "software livre" da descrição. Ver `research.md` de HU18 para as alternativas consideradas.
 
 **Origem:** Seções 2.5, 3.9 (restrições) e 3.12 (orçamento).
 

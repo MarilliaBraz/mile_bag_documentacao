@@ -7,11 +7,13 @@ description: "Task list for HU18 — Trocar mensagens com o passageiro"
 
 **Input**: Design documents from `mile_bag_documentacao/specs/HU18-trocar-mensagens-passageiro/`
 
-**Prerequisites**: plan.md, spec.md, data-model.md, contracts/mensagens-api.md, research.md, quickstart.md. Depende de HU01 (telefone/e-mail do BDO) já implementada. Integra-se com HU04, HU06, HU07 e HU20 (chamadas de saída) — HU20 já define e usa a interface `MensagemService` com uma implementação no-op; esta HU a substitui pela implementação real.
+**Prerequisites**: plan.md, spec.md, data-model.md, contracts/mensagens-api.md, research.md, quickstart.md. Depende de HU01 (e-mail do BDO) já implementada. Integra-se com HU04, HU06, HU07 e HU20 (chamadas de saída) — HU20 já define e usa a interface `MensagemService` com uma implementação no-op; esta HU a substitui pela implementação real.
 
 **Tests**: Não solicitados no spec desta HU — nenhuma tarefa de teste incluída.
 
 **Organization**: Esta HU tem uma única User Story (US1, P1) — todas as tarefas de implementação carregam o rótulo `[US1]`.
+
+**Revisão de 2026-09-23**: canal trocado de WhatsApp Cloud API para a Bot API do Telegram (ver `research.md`). Tarefas renomeadas/ajustadas: T004 (credenciais), T006 (entidade nova `VinculoTelegram`), T010 (cliente HTTP), T014 (removida — não existe equivalente à janela de 24h/templates no Telegram), T015 (webhook). Numeração das demais tarefas preservada para não quebrar referências cruzadas já existentes em outras HUs (T026/T027 continuam corretas).
 
 ## Format: `[ID] [P?] [Story?] Description`
 
@@ -28,7 +30,7 @@ description: "Task list for HU18 — Trocar mensagens com o passageiro"
 - [ ] T001 Criar estrutura de pacotes `controller/`, `service/`, `channel/`, `repository/`, `model/` em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/`
 - [ ] T002 [P] Criar estrutura de pastas `components/`, `hooks/`, `services/`, `types/` em `mile_bag_app/src/features/motorista/mensageria/` (reaproveitar se já existir, criada por HU21)
 - [ ] T003 [P] Adicionar serviço de e-mail self-hosted (Postfix + Dovecot) a `mile_bag_infra/docker-compose.yml`, em `mile_bag_infra/services/mail/`
-- [ ] T004 [P] Configurar credenciais de ambiente (token da WhatsApp Cloud API, número de teste; credenciais SMTP/IMAP) em `application-dev.yml`/`application-prod.yml`, nunca hardcoded (gate de parametrização)
+- [ ] T004 [P] Configurar credenciais de ambiente (token do bot do Telegram, obtido via `@BotFather`; segredo do webhook — `X-Telegram-Bot-Api-Secret-Token`; credenciais SMTP/IMAP) em `application-dev.yml`/`application-prod.yml`, nunca hardcoded (gate de parametrização) — setup mais simples que o original (WhatsApp Business exigia verificação comercial junto à Meta; criar um bot no Telegram não exige aprovação)
 
 ---
 
@@ -38,9 +40,9 @@ description: "Task list for HU18 — Trocar mensagens com o passageiro"
 
 **⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
 
-- [ ] T005 Criar migração Flyway para a tabela `mensagem` (`id`, `entrega_id` — FK, `autor`, `canal`, `tipo`, `conteudo`, `status_envio`, `criado_em`, `tipo_evento` — nullable) em `mile_bag_api/src/main/resources/db/migration/`
-- [ ] T006 [P] Criar entidade `Mensagem` em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/model/Mensagem.java`, sem setters após a criação (append-only, conforme `data-model.md`)
-- [ ] T007 Adicionar política de Row Level Security para isolamento por tenant na tabela `mensagem` (via junção com `entrega`), na mesma migração de T005
+- [ ] T005 Criar migração Flyway para as tabelas `mensagem` (`id`, `entrega_id` — FK, `autor`, `canal`, `tipo`, `conteudo`, `status_envio`, `criado_em`, `tipo_evento` — nullable) e `vinculo_telegram` (`id`, `entrega_id` — FK, UNIQUE; `chat_id`; `criado_em`) em `mile_bag_api/src/main/resources/db/migration/`
+- [ ] T006 [P] Criar entidades `Mensagem` e `VinculoTelegram` em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/model/`, sem setters após a criação (append-only, conforme `data-model.md`) — `VinculoTelegram` é nova nesta revisão, não existia na versão baseada em WhatsApp
+- [ ] T007 Adicionar política de Row Level Security para isolamento por tenant nas tabelas `mensagem` e `vinculo_telegram` (via junção com `entrega`), na mesma migração de T005
 - [ ] T008 [P] Definir a interface real `MensagemService` (substituindo/implementando a interface já declarada por HU20 em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/MensagemService.java`) — mover ou referenciar a partir de `business/mensagem/service/`, conforme a decisão de estrutura de pacotes de `plan.md`
 
 **Checkpoint**: Fundação pronta — a User Story 1 pode ser implementada
@@ -51,23 +53,23 @@ description: "Task list for HU18 — Trocar mensagens com o passageiro"
 
 **Goal**: O motorista envia e recebe mensagens do passageiro numa única conversa por entrega, com escolha automática de canal, e o passageiro é notificado automaticamente nas cinco transições de estado definidas.
 
-**Independent Test**: Com uma entrega com telefone/e-mail capturados, enviar uma mensagem manual, simular uma resposta do passageiro em cada canal, e confirmar que ambas aparecem na mesma conversa; confirmar que uma entrega sem contato mostra o aviso correto.
+**Independent Test**: Com uma entrega com e-mail capturado, enviar uma mensagem manual, simular o passageiro tocando no link de convite e respondendo por Telegram, e simular uma resposta por e-mail — confirmar que ambas aparecem na mesma conversa; confirmar que uma entrega sem e-mail mostra o aviso correto.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [P] [US1] Implementar `MensagemRepository`, sem métodos de atualização expostos (append-only), em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/repository/MensagemRepository.java`
-- [ ] T010 [P] [US1] Implementar `WhatsAppClient`, cliente HTTP para a WhatsApp Cloud API (envio de texto livre e de template), em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/channel/WhatsAppClient.java` (depende de T004)
-- [ ] T011 [P] [US1] Implementar `EmailChannel`, envio via SMTP com `Reply-To` único por entrega e listener IMAP para recebimento, em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/channel/EmailChannel.java` (depende de T003, T004)
-- [ ] T012 [US1] Implementar `MensagemService.enviarManual(entregaId, motoristaId, conteudo)`: resolve o(s) canal(is) disponível(is) a partir do telefone/e-mail do BDO da entrega (FR-003), chama `WhatsAppClient`/`EmailChannel`, persiste a `Mensagem` com `statusEnvio` resultante (FR-009); rejeita com `404` quando não houver nenhum contato (FR-007) — em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/service/MensagemService.java` (depende de T009, T010, T011)
+- [ ] T009 [P] [US1] Implementar `MensagemRepository` e `VinculoTelegramRepository`, sem métodos de atualização expostos (append-only), em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/repository/`
+- [ ] T010 [P] [US1] Implementar `TelegramClient`, cliente HTTP para a Bot API do Telegram (método `sendMessage`, texto livre — sem necessidade de templates), em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/channel/TelegramClient.java` (depende de T004)
+- [ ] T011 [P] [US1] Implementar `EmailChannel`, envio via SMTP com `Reply-To` único por entrega e link de convite ao Telegram quando ainda não houver vínculo (FR-003a), e listener IMAP para recebimento, em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/channel/EmailChannel.java` (depende de T003, T004)
+- [ ] T012 [US1] Implementar `MensagemService.enviarManual(entregaId, motoristaId, conteudo)`: resolve o(s) canal(is) disponível(is) a partir do e-mail do BDO e do `VinculoTelegram` da entrega (FR-003), chama `TelegramClient`/`EmailChannel`, persiste a `Mensagem` com `statusEnvio` resultante (FR-009); rejeita com `404` quando não houver e-mail capturado (FR-007) — em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/service/MensagemService.java` (depende de T009, T010, T011)
 - [ ] T013 [US1] Implementar `MensagemService.notificarAutomatica(entregaId, tipoEvento)` — a implementação real da interface já declarada por HU20 (T002 de `../HU20-registrar-marcos-progresso-entrega/tasks.md`), gerando `Mensagem` com `autor = SISTEMA`, `tipo = AUTOMATICA` (FR-005), sem falhar quando não houver contato disponível (no-op silencioso, mesmo comportamento já assumido por HU20) — depende de T012
-- [ ] T014 [US1] Implementar seleção automática entre texto livre e template pré-aprovado no `WhatsAppClient`, conforme a janela de 24h desde a última mensagem do passageiro (FR-008, ver `research.md` item 4) — depende de T010
-- [ ] T015 [US1] Implementar endpoint `POST /api/v1/webhooks/whatsapp`, validando a assinatura do webhook da Meta, resolvendo a entrega pelo telefone de origem (entrega em aberto mais recente com esse contato — `research.md` item 3), e sinalizando ambiguidade quando houver mais de uma, em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/controller/WhatsAppWebhookController.java` (depende de T009, T011)
+- [ ] ~~T014~~ removida nesta revisão — não existe equivalente, no Telegram, à janela de 24h/templates pré-aprovados do WhatsApp (`research.md`, item 4)
+- [ ] T015 [US1] Implementar endpoint `POST /api/v1/webhooks/telegram`, validando o cabeçalho `X-Telegram-Bot-Api-Secret-Token`, tratando `/start <entregaId>` como criação/confirmação de `VinculoTelegram` (associação exata, FR-003a) e mensagens livres como resolução pelo `chatId` de origem (vínculo em aberto mais recente — `research.md` item 3), sinalizando ambiguidade quando houver mais de um, em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/controller/TelegramWebhookController.java` (depende de T009, T010)
 - [ ] T016 [US1] Implementar o listener IMAP que consulta a caixa de entrada de e-mail, resolve o `entregaId` a partir do endereço de destino (`entrega-{id}@...`), e persiste a `Mensagem` recebida, em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/service/EmailInboundListener.java` (depende de T009, T011)
-- [ ] T017 [US1] Implementar endpoint `GET /api/v1/entregas/{entregaId}/mensagens` (conversa completa + `contatoDisponivel`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/controller/MensagemController.java` (depende de T009)
+- [ ] T017 [US1] Implementar endpoint `GET /api/v1/entregas/{entregaId}/mensagens` (conversa completa + `contatoDisponivel: { telegram, email }`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/mensagem/controller/MensagemController.java` (depende de T009)
 - [ ] T018 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/mensagens` (envio manual) em `MensagemController.java` (depende de T012)
 - [ ] T019 [P] [US1] Implementar `Conversa.tsx` (linha do tempo de mensagens manuais e automáticas) em `mile_bag_app/src/features/motorista/mensageria/components/Conversa.tsx`
 - [ ] T020 [P] [US1] Implementar `CampoMensagem.tsx` (campo de texto + botão de envio, mínimo de toques — RI02/RI12) em `mile_bag_app/src/features/motorista/mensageria/components/CampoMensagem.tsx`
-- [ ] T021 [P] [US1] Implementar `AvisoSemContato.tsx` (aviso claro quando não há telefone nem e-mail — FR-006) em `mile_bag_app/src/features/motorista/mensageria/components/AvisoSemContato.tsx`
+- [ ] T021 [P] [US1] Implementar `AvisoSemContato.tsx` (aviso claro quando não há e-mail — FR-006) em `mile_bag_app/src/features/motorista/mensageria/components/AvisoSemContato.tsx`
 - [ ] T022 [US1] Implementar chamadas de API (consultar conversa, enviar mensagem) em `mile_bag_app/src/features/motorista/mensageria/services/mensagemService.ts` (depende de T017, T018)
 - [ ] T023 [US1] Integrar `Conversa.tsx`, `CampoMensagem.tsx` e `AvisoSemContato.tsx` (condicionado a `contatoDisponivel`) na tela de detalhe da entrega (`DetalheEntrega.tsx`, HU19, `mile_bag_app/src/features/motorista/painel-entregas/components/DetalheEntrega.tsx`) — depende de T019–T022
 
@@ -96,13 +98,13 @@ description: "Task list for HU18 — Trocar mensagens com o passageiro"
 ### Within User Story 1
 
 - Repositório e canais (T009–T011) antes do serviço de orquestração (T012, T013)
-- Serviço (T012, T013) antes dos endpoints (T015, T017, T018) e do webhook (T015, T016)
+- Serviço (T012, T013) antes dos endpoints (T017, T018) e do webhook (T015, T016)
 - Componentes de UI (T019–T021) podem ser feitos em paralelo ao back-end, mas a integração (T022, T023) depende dos contratos de API já implementados
 
 ### Parallel Opportunities
 
 - T002, T003, T004 (Setup) podem rodar em paralelo com T001
-- T010 e T011 (canais WhatsApp e e-mail) podem rodar em paralelo entre si
+- T010 e T011 (canais Telegram e e-mail) podem rodar em paralelo entre si
 - T019, T020, T021 (componentes de UI) podem rodar em paralelo entre si e com o back-end
 
 ---
@@ -111,7 +113,7 @@ description: "Task list for HU18 — Trocar mensagens com o passageiro"
 
 ```bash
 # Canais de comunicação em paralelo:
-Task: "Implementar WhatsAppClient em mile_bag_api/.../business/mensagem/channel/WhatsAppClient.java"
+Task: "Implementar TelegramClient em mile_bag_api/.../business/mensagem/channel/TelegramClient.java"
 Task: "Implementar EmailChannel em mile_bag_api/.../business/mensagem/channel/EmailChannel.java"
 
 # Componentes de front-end em paralelo:
@@ -128,7 +130,7 @@ Task: "Implementar CampoMensagem.tsx em mile_bag_app/.../mensageria/components/"
 1. Completar Phase 1: Setup
 2. Completar Phase 2: Foundational (bloqueia a história)
 3. Completar Phase 3: User Story 1
-4. **Parar e validar**: rodar `quickstart.md` desta HU de forma isolada (requer HU01 já validada; ambiente de teste da WhatsApp Cloud API e do servidor de e-mail configurados)
+4. **Parar e validar**: rodar `quickstart.md` desta HU de forma isolada (requer HU01 já validada; bot de teste do Telegram e servidor de e-mail configurados)
 5. Completar Phase Final, incluindo T026/T027 — só nesse momento a notificação automática de HU20 (e os hooks de HU04/HU06/HU07) passam a funcionar de ponta a ponta
 6. Entregar/demonstrar
 
