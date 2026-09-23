@@ -2,15 +2,23 @@
 
 **Feature**: [../spec.md](../spec.md)
 
-## `GET /api/v1/tenants/{tenantId}/motivos-ocorrencia`
+## `GET /api/v1/configuracoes/motivos-ocorrencia`
 
 Lista o catálogo de motivos de ocorrência ativos do tenant, para preenchimento da tela de registro.
+
+**Nota (atualizado na regeneração da HU11):** este endpoint pertence ao
+CRUD completo do catálogo, implementado em `business/configuracao` pela
+HU11 — não tem controller próprio nesta HU (que só o consome). O tenant
+vem da claim do JWT, não mais de path variable; por isso não é
+`/api/v1/tenants/{tenantId}/...`. O campo do rótulo também foi renomeado
+de `nome` para `descricao` (migration V17), para ficar consistente com o
+resto do cadastro de configurações do tenant.
 
 **Response 200 OK**:
 ```
 [
-  { "id": "<id>", "nome": "Ausência do recebedor" },
-  { "id": "<id>", "nome": "Endereço não localizado" }
+  { "id": "<id>", "descricao": "Ausência do recebedor" },
+  { "id": "<id>", "descricao": "Endereço não localizado" }
 ]
 ```
 
