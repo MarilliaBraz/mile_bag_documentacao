@@ -9,7 +9,7 @@
 
 ## Passos
 
-1. Chamar `GET /api/v1/tenants/{tenantId}/motivos-ocorrencia` e confirmar que ao menos um motivo é retornado.
+1. Chamar `GET /api/v1/configuracoes/motivos-ocorrencia` (endpoint da HU11, que passou a ser dona do catálogo — ver nota em `contracts/ocorrencia-api.md`) e confirmar que ao menos um motivo é retornado.
 2. Chamar `POST /api/v1/entregas/{entregaId}/ocorrencias` com um `motivoOcorrenciaId` válido — confirmar `201 Created` e `entregaStatus: "REABERTA"`.
 3. Chamar `GET /api/v1/entregas/{entregaId}/ocorrencias` e confirmar que a ocorrência registrada aparece no histórico.
 4. Registrar o comprovante de entrega para a mesma entrega (HU06) e, em seguida, tentar registrar uma nova ocorrência — confirmar `409 Conflict` (FR-003).
