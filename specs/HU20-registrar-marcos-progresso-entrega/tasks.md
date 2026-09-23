@@ -25,7 +25,7 @@ description: "Task list for HU20 — Registrar marcos de progresso da entrega em
 
 **Purpose**: Sem estrutura nova — esta HU estende arquivos já existentes de HU04
 
-- [ ] T001 Confirmar que HU04 está implementada e que `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` aceita `tipo IN (a_caminho, chegada)` (já previsto no contrato de HU04) — nenhuma alteração de schema necessária
+- [x] T001 Confirmar que HU04 está implementada e que `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` aceita `tipo IN (a_caminho, chegada)` (já previsto no contrato de HU04) — nenhuma alteração de schema necessária — confirmado: `TipoCheckpoint` já incluía `A_CAMINHO`/`CHEGADA` desde a migração de HU04, exatamente como o comentário do enum já antecipava ("vem de HU19/HU20 ... nenhuma delas implementada ainda")
 
 ---
 
@@ -35,8 +35,8 @@ description: "Task list for HU20 — Registrar marcos de progresso da entrega em
 
 **⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
 
-- [ ] T002 Definir a interface `MensagemService` (método `notificarAutomatica(entregaId, tipoEvento)`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/MensagemService.java` — interface apenas; implementação concreta é responsabilidade de HU18 (ver `research.md`, item 2)
-- [ ] T003 Implementar uma implementação vazia/no-op de `MensagemService` (ex.: `NoOpMensagemService`), injetada até que HU18 forneça a implementação real, em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/NoOpMensagemService.java`
+- [x] T002 Definir a interface `MensagemService` (método `notificarAutomatica(entregaId, tipoEvento)`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/MensagemService.java` — interface apenas; implementação concreta é responsabilidade de HU18 (ver `research.md`, item 2) — `tipoEvento` tipado como `TipoCheckpoint` (mesmo enum do checkpoint registrado), sem introduzir um enum próprio
+- [x] T003 Implementar uma implementação vazia/no-op de `MensagemService` (ex.: `NoOpMensagemService`), injetada até que HU18 forneça a implementação real, em `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/NoOpMensagemService.java`
 
 **Checkpoint**: Fundação pronta — a User Story 1 pode ser implementada sem esperar HU18
 
@@ -50,11 +50,11 @@ description: "Task list for HU20 — Registrar marcos de progresso da entrega em
 
 ### Implementation for User Story 1
 
-- [ ] T004 [US1] Alterar `ViagemService.registrarCheckpoint` (HU04, `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/ViagemService.java`) para chamar `MensagemService.notificarAutomatica(entregaId, tipoEvento)` quando `tipo` for `a_caminho` ou `chegada`, após persistir o `CheckpointGps` — depende de T002, T003
-- [ ] T005 [US1] Garantir que a chamada de T004 não bloqueia nem falha a resposta do endpoint quando `MensagemService` não tiver contato disponível ou estiver com a implementação no-op (T003) — depende de T004
-- [ ] T006 [P] [US1] Implementar `MarcosProgresso.tsx` (botões "Estou a caminho" / "Cheguei", uma ação de um toque cada) em `mile_bag_app/src/features/motorista/rota/components/MarcosProgresso.tsx`, integrado à mesma tela de viagem de HU04
-- [ ] T007 [US1] Integrar `MarcosProgresso.tsx` ao serviço de API de viagem já existente (`viagemService.ts`, HU04), chamando `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` com o `tipo` correspondente (depende de T006)
-- [ ] T008 [US1] Estender `PainelEntregasService.consultarPainel` (HU19, `mile_bag_api/.../business/entrega/service/PainelEntregasService.java`) para incluir `marcoMaisRecente`, resolvido a partir do `CheckpointGps` de tipo `a_caminho`/`chegada` mais recente do trajeto de cada entrega (FR-006; dependência cruzada com HU19, ver `../HU19-visualizar-painel-entregas-dia/tasks.md` T014) — depende de T004
+- [x] T004 [US1] Alterar `ViagemService.registrarCheckpoint` (HU04, `mile_bag_api/src/main/java/com/marillia/milebag/business/viagem/service/ViagemService.java`) para chamar `MensagemService.notificarAutomatica(entregaId, tipoEvento)` quando `tipo` for `a_caminho` ou `chegada`, após persistir o `CheckpointGps` — depende de T002, T003
+- [x] T005 [US1] Garantir que a chamada de T004 não bloqueia nem falha a resposta do endpoint quando `MensagemService` não tiver contato disponível ou estiver com a implementação no-op (T003) — depende de T004 — `try/catch` em torno da chamada, com log de aviso em falha; protegido no lado do chamador (`ViagemService`), não em cada implementação de `MensagemService`, para valer também quando a implementação real de HU18 existir
+- [ ] T006 [P] [US1] Implementar `MarcosProgresso.tsx` (botões "Estou a caminho" / "Cheguei", uma ação de um toque cada) em `mile_bag_app/src/features/motorista/rota/components/MarcosProgresso.tsx`, integrado à mesma tela de viagem de HU04 — **pendente** (front-end)
+- [ ] T007 [US1] Integrar `MarcosProgresso.tsx` ao serviço de API de viagem já existente (`viagemService.ts`, HU04), chamando `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` com o `tipo` correspondente (depende de T006) — **pendente** (front-end)
+- [x] T008 [US1] Estender `PainelEntregasService.consultarPainel` (HU19, `mile_bag_api/.../business/entrega/service/PainelEntregasService.java`) para incluir `marcoMaisRecente`, resolvido a partir do `CheckpointGps` de tipo `a_caminho`/`chegada` mais recente do trajeto de cada entrega (FR-006; dependência cruzada com HU19, ver `../HU19-visualizar-painel-entregas-dia/tasks.md` T014) — depende de T004 — resolução em si vive em `ViagemService.marcoMaisRecente(entregaId)` (mesmo domínio do `CheckpointGps`), consumida por `PainelEntregasService`/`PainelEntregasMapper` via injeção de `ViagemService`, nunca acessando `CheckpointGpsRepository` diretamente (CONVENTIONS.md 2.1)
 
 **Checkpoint**: A User Story 1 está funcional e testável de forma independente, exceto a notificação em si (depende de HU18)
 
@@ -62,9 +62,9 @@ description: "Task list for HU20 — Registrar marcos de progresso da entrega em
 
 ## Phase Final: Polish & Cross-Cutting Concerns
 
-- [ ] T009 [P] Adicionar logging estruturado de cada marco registrado (incluindo quando a notificação foi um no-op por falta de contato ou por HU18 ainda não implementada) em `ViagemService.java`
-- [ ] T010 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU20-registrar-marcos-progresso-entrega/quickstart.md`)
-- [ ] T011 Quando HU18 for implementada: substituir `NoOpMensagemService` (T003) pela implementação real de `MensagemService`, sem exigir nenhuma mudança em `ViagemService` (T004) — é exatamente o propósito de T002/T003 ter definido a interface antecipadamente
+- [x] T009 [P] Adicionar logging estruturado de cada marco registrado (incluindo quando a notificação foi um no-op por falta de contato ou por HU18 ainda não implementada) em `ViagemService.java` — `registrarCheckpoint` já logava cada checkpoint; `NoOpMensagemService` loga em `debug` cada chamada não efetivada por falta de implementação de HU18
+- [ ] T010 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU20-registrar-marcos-progresso-entrega/quickstart.md`) — **parcial**: os cenários foram exercitados por testes unitários (Mockito) em `ViagemServiceTest`/`PainelEntregasServiceTest` (88/88 testes verdes); a validação HTTP ponta a ponta ainda não foi executada
+- [ ] T011 Quando HU18 for implementada: substituir `NoOpMensagemService` (T003) pela implementação real de `MensagemService`, sem exigir nenhuma mudança em `ViagemService` (T004) — é exatamente o propósito de T002/T003 ter definido a interface antecipadamente — **pendente**, aguardando implementação de HU18
 
 ---
 
