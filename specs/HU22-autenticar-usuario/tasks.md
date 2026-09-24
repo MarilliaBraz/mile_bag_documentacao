@@ -9,4 +9,5 @@
 - [x] T007 Front-end: `shared/auth/Login.tsx` (substitui a tela provisória de colar token), `BotaoSair`, redirecionamento por papel
 - [x] T008 Validação: **API real** — login dos 3 perfis, 401, bloqueio (429), token do admin da plataforma aceito em `/plataforma/**` e recusado (403) em `/tarifas`. **Navegador** — `/login` renderiza com botão desabilitado sem dados, sem token `/motorista` volta ao login, cada papel é levado à sua área e barrado nas dos outros, Sair descarta o token. **Não feito no navegador**: digitar a senha no formulário (o ambiente de automação não digita senhas); o mesmo caminho foi exercitado pela API.
 - [x] T009 Sessões de conta desativada/senha trocada são recusadas (ver HU23 T006); `emitir-tokens.cjs` removido (seus tokens eram de usuários inexistentes e agora seriam recusados)
-- [ ] T010 (pendente) Recuperação de senha pelo próprio usuário, renovação de sessão e mapeamento login→tenant
+- [x] T010a Recuperação de senha pelo próprio usuário → HU25
+- [ ] T010b (pendente) Renovação de sessão e mapeamento login→tenant
