@@ -11,6 +11,8 @@ description: "Task list for HU03 — Calcular e recalcular a rota da entrega"
 
 **Prerequisites**: plan.md, spec.md, data-model.md, contracts/rota-api.md, research.md, quickstart.md. Depende de HU02 já implementada (entrega autoatribuída). A integração com HU04 (T013a) depende de HU04 implementada, mas pode ser adiada sem bloquear o restante desta HU (ver Implementation Strategy).
 
+**Status (2026-09-24)**: back-end concluído em sessões anteriores (as caixas de seleção só foram atualizadas agora, junto com o front-end); front-end concluído em 2026-09-24. Resta apenas T021 (validação ponta a ponta com Valhalla/Nominatim reais).
+
 **Tests**: Não solicitados no spec desta HU — nenhuma tarefa de teste incluída.
 
 **Organization**: Esta HU tem uma única User Story (US1, P1) — todas as tarefas de implementação carregam o rótulo `[US1]`.
@@ -27,10 +29,10 @@ description: "Task list for HU03 — Calcular e recalcular a rota da entrega"
 
 **Purpose**: Estrutura inicial de pacotes/feature e clientes de serviços externos de rota/geocodificação
 
-- [ ] T001 Criar estrutura de pacotes `controller/`, `service/`, `repository/`, `model/` em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/`
-- [ ] T002 [P] Criar estrutura de pastas `components/`, `hooks/`, `services/`, `types/` em `mile_bag_app/src/features/motorista/rota/`
-- [ ] T003 [P] Configurar cliente HTTP para o serviço de rotas open source (Valhalla, conforme decisão default em `../001-milebag-user-stories/research.md`, seção 5) em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RoutingClient.java` (esqueleto de configuração, sem lógica de negócio)
-- [ ] T004 [P] Criar componente de mapa compartilhado (Leaflet sobre OpenStreetMap, com atribuição visível — RI08) em `mile_bag_app/src/shared/mapa/MapaBase.tsx`, reutilizável por esta HU e por HU04 — sem nenhum link ou botão de abertura de app de mapas externo (FR-008, decidido 2026-09-09)
+- [x] T001 Criar estrutura de pacotes `controller/`, `service/`, `repository/`, `model/` em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/`
+- [x] T002 [P] Criar estrutura de pastas `components/`, `hooks/`, `services/`, `types/` em `mile_bag_app/src/features/motorista/rota/`
+- [x] T003 [P] Configurar cliente HTTP para o serviço de rotas open source (Valhalla, conforme decisão default em `../001-milebag-user-stories/research.md`, seção 5) em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RoutingClient.java` (esqueleto de configuração, sem lógica de negócio) — **desvio**: ficou em `core/geo/RoutingClient.java`, não em `business/rota/service/` — é cliente de infraestrutura puro, sem regra de negócio, e é reaproveitado por mais de um domínio (ver javadoc da classe)
+- [x] T004 [P] Criar componente de mapa compartilhado (Leaflet sobre OpenStreetMap, com atribuição visível — RI08) em `mile_bag_app/src/shared/mapa/MapaBase.tsx`, reutilizável por esta HU e por HU04 — sem nenhum link ou botão de abertura de app de mapas externo (FR-008, decidido 2026-09-09)
 
 ---
 
@@ -40,9 +42,9 @@ description: "Task list for HU03 — Calcular e recalcular a rota da entrega"
 
 **⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
 
-- [ ] T005 Criar migração Flyway para a tabela `proposta_rota` (`entrega_id` — FK única, substituída a cada novo cálculo enquanto a viagem não foi iniciada; `origem`, `destino`, `alternativas` — JSON, `tipo_selecao`, `justificativa`) em `mile_bag_api/src/main/resources/db/migration/`
-- [ ] T006 [P] Criar entidade `PropostaRota` em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/model/PropostaRota.java`, campos conforme `data-model.md`
-- [ ] T007 Adicionar política de Row Level Security para isolamento por tenant na tabela `proposta_rota` (via `tenant_id` ou junção com `entrega`), na mesma migração de T005
+- [x] T005 Criar migração Flyway para a tabela `proposta_rota` (`entrega_id` — FK única, substituída a cada novo cálculo enquanto a viagem não foi iniciada; `origem`, `destino`, `alternativas` — JSON, `tipo_selecao`, `justificativa`) em `mile_bag_api/src/main/resources/db/migration/`
+- [x] T006 [P] Criar entidade `PropostaRota` em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/model/PropostaRota.java`, campos conforme `data-model.md`
+- [x] T007 Adicionar política de Row Level Security para isolamento por tenant na tabela `proposta_rota` (via `tenant_id` ou junção com `entrega`), na mesma migração de T005
 
 **Checkpoint**: Fundação pronta — a User Story 1 pode ser implementada
 
@@ -56,19 +58,19 @@ description: "Task list for HU03 — Calcular e recalcular a rota da entrega"
 
 ### Implementation for User Story 1
 
-- [ ] T008 [P] [US1] Implementar `PropostaRotaRepository`, com upsert por `entregaId` (cada novo cálculo substitui o anterior enquanto a viagem não foi iniciada — Edge Case do spec), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/repository/PropostaRotaRepository.java`
-- [ ] T009 [US1] Implementar `RoutingClient`, integrando o serviço de rotas (Valhalla/OSRM) para cálculo de distância, tempo estimado e trechos com pedágio, em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RoutingClient.java` (depende de T003)
-- [ ] T010 [US1] Implementar `GeocodingClient`, integrando o serviço de geocodificação (Nominatim/Photon) para resolver o endereço de entrega do BDO, em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/GeocodingClient.java`
-- [ ] T011 [US1] Implementar `RotaService`, orquestrando geocodificação, cálculo de alternativas e persistência (substituindo cálculo anterior da mesma entrega enquanto a viagem não foi iniciada), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RotaService.java` (depende de T008, T009, T010)
-- [ ] T012 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/rotas/calcular`, aceitando coordenadas manuais opcionais de destino (FR-006), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/controller/RotaController.java` (depende de T011)
-- [ ] T013 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/rotas/selecionar`, validando `justificativa` obrigatória quando `tipoSelecao = propria` (FR-005), em `RotaController.java` (depende de T011)
-- [ ] T013a [US1] Em `RotaService.selecionar`, verificar se a entrega já tem um trajeto em execução (HU04); se sim, chamar `ViagemService.registrarCalculoRota` (HU04) em vez de fazer upsert em `proposta_rota`, e retornar `409` se o trajeto já estiver encerrado (FR-007) — em `RotaService.java` (depende de T011, e de HU04/T013 implementada; pode ser adiada até HU04 estar pronta sem bloquear T008–T019)
-- [ ] T014 [US1] Adicionar validação: endereço não geocodificável sem coordenada manual retorna `422`, em `RotaService.java`
-- [ ] T015 [P] [US1] Implementar exibição das rotas alternativas no mapa (distância, tempo, pedágios) em `mile_bag_app/src/features/motorista/rota/components/MapaRotas.tsx` (usa `shared/mapa/MapaBase.tsx`)
-- [ ] T016 [P] [US1] Implementar UI de traçado de rota própria com campo de justificativa obrigatório em `mile_bag_app/src/features/motorista/rota/components/RotaPropria.tsx`
-- [ ] T017 [US1] Implementar UI de ajuste manual do ponto de destino quando a geocodificação falhar (Edge Case) em `mile_bag_app/src/features/motorista/rota/components/AjusteDestinoManual.tsx`
-- [ ] T018 [US1] Implementar chamadas de API (calcular, selecionar) em `mile_bag_app/src/features/motorista/rota/services/rotaService.ts` (depende de T012, T013 — contrato de API)
-- [ ] T019 [US1] Conectar o fluxo cálculo → seleção em uma única tela (SC-002), em `mile_bag_app/src/features/motorista/rota/hooks/useRota.ts` (depende de T015, T016, T017, T018)
+- [x] T008 [P] [US1] Implementar `PropostaRotaRepository`, com upsert por `entregaId` (cada novo cálculo substitui o anterior enquanto a viagem não foi iniciada — Edge Case do spec), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/repository/PropostaRotaRepository.java`
+- [x] T009 [US1] Implementar `RoutingClient`, integrando o serviço de rotas (Valhalla/OSRM) para cálculo de distância, tempo estimado e trechos com pedágio, em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RoutingClient.java` (depende de T003)
+- [x] T010 [US1] Implementar `GeocodingClient`, integrando o serviço de geocodificação (Nominatim/Photon) para resolver o endereço de entrega do BDO, em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/GeocodingClient.java` — **desvio**: ficou em `core/geo/GeocodingClient.java`, mesmo motivo de T003 (reaproveitado também por `business/entrega/bagagemcarona`)
+- [x] T011 [US1] Implementar `RotaService`, orquestrando geocodificação, cálculo de alternativas e persistência (substituindo cálculo anterior da mesma entrega enquanto a viagem não foi iniciada), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RotaService.java` (depende de T008, T009, T010)
+- [x] T012 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/rotas/calcular`, aceitando coordenadas manuais opcionais de destino (FR-006), em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/controller/RotaController.java` (depende de T011)
+- [x] T013 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/rotas/selecionar`, validando `justificativa` obrigatória quando `tipoSelecao = propria` (FR-005), em `RotaController.java` (depende de T011)
+- [x] T013a [US1] Em `RotaService.selecionar`, verificar se a entrega já tem um trajeto em execução (HU04); se sim, chamar `ViagemService.registrarCalculoRota` (HU04) em vez de fazer upsert em `proposta_rota`, e retornar `409` se o trajeto já estiver encerrado (FR-007) — em `RotaService.java` (depende de T011, e de HU04/T013 implementada; pode ser adiada até HU04 estar pronta sem bloquear T008–T019)
+- [x] T014 [US1] Adicionar validação: endereço não geocodificável sem coordenada manual retorna `422`, em `RotaService.java`
+- [x] T015 [P] [US1] Implementar exibição das rotas alternativas no mapa (distância, tempo, pedágios) em `mile_bag_app/src/features/motorista/rota/components/MapaRotas.tsx` (usa `shared/mapa/MapaBase.tsx`) — **limitação conhecida**: o mapa posiciona origem e destino, mas não desenha o traçado de cada alternativa — o back-end extrai do Valhalla apenas o resumo de cada opção (`RotaAlternativa`: distância, tempo, indicador de pedágio), sem a polilinha; a comparação entre alternativas é feita pelos números. Incluir o traçado exigiria estender `RoutingClient`/`RotaAlternativa` no back-end
+- [x] T016 [P] [US1] Implementar UI de traçado de rota própria com campo de justificativa obrigatório em `mile_bag_app/src/features/motorista/rota/components/RotaPropria.tsx`
+- [x] T017 [US1] Implementar UI de ajuste manual do ponto de destino quando a geocodificação falhar (Edge Case) em `mile_bag_app/src/features/motorista/rota/components/AjusteDestinoManual.tsx`
+- [x] T018 [US1] Implementar chamadas de API (calcular, selecionar) em `mile_bag_app/src/features/motorista/rota/services/rotaService.ts` (depende de T012, T013 — contrato de API)
+- [x] T019 [US1] Conectar o fluxo cálculo → seleção em uma única tela (SC-002), em `mile_bag_app/src/features/motorista/rota/hooks/useRota.ts` (depende de T015, T016, T017, T018)
 
 **Checkpoint**: A User Story 1 está funcional e testável de forma independente
 
@@ -76,8 +78,8 @@ description: "Task list for HU03 — Calcular e recalcular a rota da entrega"
 
 ## Phase Final: Polish & Cross-Cutting Concerns
 
-- [ ] T020 [P] Adicionar logging estruturado das operações de cálculo e seleção de rota em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RotaService.java`
-- [ ] T021 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU03-calcular-e-escolher-rota/quickstart.md`)
+- [x] T020 [P] Adicionar logging estruturado das operações de cálculo e seleção de rota em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RotaService.java`
+- [ ] T021 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU03-calcular-e-escolher-rota/quickstart.md`) — **parcial**: o fluxo do front-end (cálculo → escolha sugerida/própria → ajuste manual de destino após 422) foi verificado no navegador com a API simulada, sem erros no console; falta a validação ponta a ponta com Valhalla/Nominatim reais
 
 ---
 
