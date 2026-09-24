@@ -6,8 +6,10 @@
 
 Cadastra uma nova praça de pedágio, já com seu primeiro valor.
 
-- **Request**: `nome`, `valor`, `vigenteDesde`.
+- **Request**: `nome`, `valor`, `vigenteDesde` e, opcionalmente, `latitude`/`longitude` (juntas — HU24).
 - **Response 201**: praça criada, com `id`.
+
+> HU24: a localização (`PUT /{id}/localizacao`) é o que permite detectar a praça nas rotas; ver `../../HU24-pedagio-por-praca-na-rota/`.
 
 ## `GET /api/v1/pracas-pedagio`
 
