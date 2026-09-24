@@ -33,5 +33,5 @@ Como usuário (motorista, administrador de uma empresa ou administrador da plata
 
 - O `motorista` de desenvolvimento existe porque nenhuma HU cria motoristas ainda; sem ele o app do motorista não teria como entrar.
 - O bloqueio por tentativas é **em memória** (uma instância); com várias instâncias precisa de armazenamento compartilhado.
-- O login procura o usuário em cada tenant (mesma estratégia do webhook do Telegram, HU18): custo proporcional ao número de tenants. Como o login é único no sistema todo (índice único, V29), não há mais ambiguidade entre empresas; falta uma tabela de mapeamento login→tenant para tirar a varredura antes de escala.
+- O login vai direto à empresa pela tabela `usuario_login` (V32, mantida por trigger; HU26); não há mais varredura de tenants. O login é único no sistema todo (índice único, V29).
 - A recuperação e a troca da própria senha existem (HU25). Não há expiração/renovação de sessão além da expiração do JWT (`MILEBAG_JWT_EXPIRATION_MINUTES`, padrão 60 min), nem logout no servidor; a sessão de uma conta só cai por desativação ou troca de senha (HU23), não por o usuário sair.

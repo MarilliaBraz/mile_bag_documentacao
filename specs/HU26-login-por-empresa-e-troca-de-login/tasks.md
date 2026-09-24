@@ -1,0 +1,8 @@
+# Tasks: HU26 — Login direto à empresa certa e troca de login
+
+- [x] T001 `V32__criar_mapa_login_para_empresa.sql` (tabela, preenchimento com `row_security = off`, função e trigger), `UsuarioLogin` (só leitura) e `UsuarioLoginRepository`
+- [x] T002 `AutenticacaoService` reescrito sobre o mapa (`autenticar`, `localizarContaDeTenant`, `loginJaExiste`); `AutenticacaoServiceTest` (10)
+- [x] T003 `Usuario.email` passa a ser alterável; `MotoristaService.alterarLogin` (unicidade, corrida pelo índice, cancela pedidos de senha pendentes) e `login` no `PATCH`; 3 testes novos
+- [x] T004 Front-end: "Editar" (nome e login) em `TelaMotoristas`
+- [x] T005 Validação **contra API e PostgreSQL reais**: preenchimento (5 usuários = 5 linhas do mapa); logins existentes entram; **segunda empresa** criada pela plataforma e ativada por convite: o dono dela entra com o `tenantId` dela, enxerga 0 motoristas enquanto a empresa `dev` enxerga os seus (RLS), e cadastrar na `dev` o login do dono da `beta` dá 409; o trigger criou a linha do mapa em cadastro por API e por convite e a moveu na troca de login (antigo 0 / novo 1); troca de login: para login existente, de outra empresa ou do admin da plataforma → 409, vazio → 400, o antigo passa a dar 401 e o novo 200, um pedido de senha pendente foi cancelado (1 → 0), o antigo ficou livre para novo cadastro, só trocar a caixa → 200, administrador → 404. Ao final, usuários x mapa: 8 x 8. **Na tela:** "Editar" com o aviso, botão desabilitado sem mudança, troca aplicada e erro de conflito exibido.
+- [ ] T006 (pendente) Não medi o ganho de desempenho: o número de empresas nesta validação é 2
