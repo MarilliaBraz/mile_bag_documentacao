@@ -25,7 +25,7 @@ description: "Task list for HU21 — Ligar diretamente para o passageiro"
 
 **Purpose**: Estrutura inicial da feature de front-end (sem mudança no back-end — ver `plan.md`)
 
-- [ ] T001 Criar (ou reaproveitar, se já criada por HU18) a pasta `components/` em `mile_bag_app/src/features/motorista/mensageria/` — feature compartilhada com a conversa de HU18 (RI15) — **pendente**: `mile_bag_app` (front-end real) ainda não tem nenhuma tela de HU19 (painel/detalhe de entrega), então não há onde integrar este componente ainda; ver nota de status ao final do arquivo
+- [x] T001 Criar (ou reaproveitar, se já criada por HU18) a pasta `components/` em `mile_bag_app/src/features/motorista/mensageria/` — feature compartilhada com a conversa de HU18 (RI15) — criada por esta HU (HU18 ainda não tem front-end)
 
 ---
 
@@ -45,8 +45,8 @@ description: "Task list for HU21 — Ligar diretamente para o passageiro"
 
 ### Implementation for User Story 1
 
-- [ ] T002 [US1] Implementar `BotaoLigar.tsx` em `mile_bag_app/src/features/motorista/mensageria/components/BotaoLigar.tsx`, renderizando `<a href="tel:{telefone}">` condicionado à presença do campo `telefone` (FR-001, FR-002, FR-003) — depende de T001 — **pendente** em `mile_bag_app`; equivalente já implementado e validado em `mile_bag_prototipo/src/pages/motorista/Conversa.tsx` (link inline, não um componente próprio — prototipo não separa em `components/`)
-- [ ] T003 [US1] Integrar `BotaoLigar.tsx` à tela de detalhe da entrega (`DetalheEntrega.tsx`, HU19, `mile_bag_app/src/features/motorista/painel-entregas/components/DetalheEntrega.tsx`), passando o campo `telefone` já retornado por `GET /api/v1/entregas/{entregaId}/detalhe` (FR-004) — depende de T002 — **pendente** em `mile_bag_app`; no protótipo a opção fica na tela de Conversa (RI15), mesmo posicionamento pedido
+- [x] T002 [US1] Implementar `BotaoLigar.tsx` em `mile_bag_app/src/features/motorista/mensageria/components/BotaoLigar.tsx`, renderizando `<a href="tel:{telefone}">` condicionado à presença do campo `telefone` (FR-001, FR-002, FR-003) — depende de T001 — **desvio em relação ao protótipo**: sem telefone o componente não renderiza nada (FR-002/Acceptance Scenario 3); o protótipo mostrava um rótulo desabilitado no lugar, o que o spec não pede
+- [x] T003 [US1] Integrar `BotaoLigar.tsx` à tela de detalhe da entrega (`DetalheEntrega.tsx`, HU19, `mile_bag_app/src/features/motorista/painel-entregas/components/DetalheEntrega.tsx`), passando o campo `telefone` já retornado por `GET /api/v1/entregas/{entregaId}/detalhe` (FR-004) — depende de T002 — fica numa seção "Contato com o passageiro", o mesmo espaço reservado à conversa de HU18 (RI15), que ainda não existe neste front-end
 
 **Checkpoint**: A User Story 1 está funcional e testável de forma independente
 
@@ -54,7 +54,7 @@ description: "Task list for HU21 — Ligar diretamente para o passageiro"
 
 ## Phase Final: Polish & Cross-Cutting Concerns
 
-- [ ] T004 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU21-ligar-diretamente-passageiro/quickstart.md`)
+- [x] T004 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU21-ligar-diretamente-passageiro/quickstart.md`) — verificado no navegador com a resposta da API simulada (sem back-end rodando): com telefone capturado, o link sai como `tel:62999990000` (não-dígitos removidos); sem telefone, a opção não é exibida. A discagem em si depende do dispositivo e não é verificável no navegador de desenvolvimento (Edge Case do spec)
 
 ---
 
@@ -90,11 +90,11 @@ description: "Task list for HU21 — Ligar diretamente para o passageiro"
 
 Esta é a menor das três HUs geradas nesta sessão (HU19–HU21) — sem back-end novo, sem entidade nova, e independente de HU18. Pode ser implementada em qualquer ordem em relação a HU19/HU20, desde que HU19 (detalhe da entrega) já exista.
 
-### Status (2026-09-23)
+### Status (2026-09-24) — HU concluída
 
 - **Back-end**: nada a fazer — o campo `telefone` já é retornado por `ItemPainelDetalheResponse` (HU19, `mile_bag_api/.../business/entrega/model/ItemPainelDetalheResponse.java`), previsto desde a implementação de HU19 justamente para esta HU. Esta HU não tem nenhuma tarefa de back-end na lista acima.
-- **Protótipo** (`mile_bag_prototipo`): T002/T003 têm equivalente funcional já implementado e testado em navegador na tela de Conversa (`src/pages/motorista/Conversa.tsx`), como parte do trabalho de repaginação de HU18 (WhatsApp → Telegram) — FR-001 a FR-004 e RI15 satisfeitos.
-- **Front-end real** (`mile_bag_app`): T001–T004 seguem pendentes — bloqueadas não por esta HU, mas pela ausência de qualquer tela de HU19 (painel/detalhe de entrega) em `mile_bag_app`, que ainda só tem a feature de HU01 (`captura-bdo`). Implementar HU21 em `mile_bag_app` exige primeiro construir a tela de detalhe de HU19 — escopo bem maior que esta HU isolada.
+- **Protótipo** (`mile_bag_prototipo`): equivalente funcional implementado na tela de Conversa (`src/pages/motorista/Conversa.tsx`), como parte do trabalho de repaginação de HU18 (WhatsApp → Telegram).
+- **Front-end real** (`mile_bag_app`): T001–T004 concluídas em 2026-09-24, logo após a tela de detalhe de HU19 passar a existir (era o que bloqueava esta HU).
 
 ---
 
