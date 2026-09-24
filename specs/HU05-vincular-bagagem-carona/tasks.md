@@ -9,7 +9,7 @@ description: "Task list for HU05 — Vincular bagagem carona à entrega"
 
 **Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [data-model.md](./data-model.md), [contracts/bagagem-carona-api.md](./contracts/bagagem-carona-api.md), [quickstart.md](./quickstart.md)
 
-**Status (2026-09-24)**: back-end concluído em sessões anteriores (as caixas de seleção só foram atualizadas agora, junto com o front-end) e coberto por `BagagemCaronaServiceTest`; front-end concluído em 2026-09-24. Pendentes: T015 (fila offline, depende de HU08), T017 (teste de isolamento específico da tabela) e T018 (validação ponta a ponta).
+**Status (2026-09-24)**: back-end concluído em sessões anteriores (as caixas de seleção só foram atualizadas agora, junto com o front-end) e coberto por `BagagemCaronaServiceTest`; front-end concluído em 2026-09-24. T015 (fila offline) concluída junto com HU08 em 2026-09-24. Pendentes: T017 (teste de isolamento específico da tabela) e T018 (validação ponta a ponta).
 
 **Tests**: Não solicitados no spec — nenhuma tarefa de teste incluída (`BagagemCaronaServiceTest` foi adicionado mesmo assim, seguindo a prática estabelecida no projeto).
 
@@ -67,7 +67,7 @@ description: "Task list for HU05 — Vincular bagagem carona à entrega"
 - [x] T012 [US1] Garantir que a reabertura de uma entrega por ocorrência (HU07) não remove nem altera as `BagagemCarona` já vinculadas (FR-005) — ajustar `EntregaService.reabrir(...)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/EntregaService.java` se necessário (depende de T006)
 - [x] T013 [P] [US1] Criar tela/ação "Vincular bagagem carona" na feature do motorista em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/VincularBagagemCarona.tsx`, acionável a partir de uma entrega em andamento
 - [x] T014 [US1] Integrar a chamada ao `POST /api/v1/entregas/{entregaId}/bagagens-carona` no client de API em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/bagagemCaronaService.ts` (depende de T013)
-- [ ] T015 [US1] Garantir que a ação de vincular bagagem carona funcione na fila offline (mesma infraestrutura de HU08) — registrar o evento localmente quando sem conexão, em `mile_bag_app/src/features/motorista/offline-sync/` (depende de T014; integra com HU08) — **pendente**: a infraestrutura offline de HU08 ainda não foi iniciada no front-end
+- [x] T015 [US1] Garantir que a ação de vincular bagagem carona funcione na fila offline (mesma infraestrutura de HU08) — registrar o evento localmente quando sem conexão, em `mile_bag_app/src/features/motorista/offline-sync/` (depende de T014; integra com HU08) — concluída em 2026-09-24 com a infraestrutura de HU08 (`executarOuEnfileirar`): o vínculo vai para a fila local quando não há conexão. O desvínculo continua exigindo rede — não existe evento equivalente no contrato de sincronização
 - [x] T016 [US1] Adicionar tratamento de erro na UI para os casos 404/409 (entrega encerrada, BDO já vinculado) em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/VincularBagagemCarona.tsx` (depende de T014)
 
 **Checkpoint**: Neste ponto, a User Story 1 desta HU deve estar completa e testável de forma independente via `quickstart.md`

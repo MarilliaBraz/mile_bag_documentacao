@@ -9,7 +9,7 @@ description: "Task list for HU06 — Registrar o comprovante de entrega"
 
 **Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [data-model.md](./data-model.md), [contracts/comprovante-entrega-api.md](./contracts/comprovante-entrega-api.md), [quickstart.md](./quickstart.md)
 
-**Status (2026-09-24)**: back-end concluído em sessões anteriores (as caixas de seleção só foram atualizadas agora, junto com o front-end) e coberto por `ComprovanteEntregaServiceTest`; front-end concluído em 2026-09-24. Pendentes: T012 (offline, depende de HU08), T014 (teste de isolamento específico), T015 (revisão de LGPD) e T016 (validação ponta a ponta).
+**Status (2026-09-24)**: back-end concluído em sessões anteriores (as caixas de seleção só foram atualizadas agora, junto com o front-end) e coberto por `ComprovanteEntregaServiceTest`; front-end concluído em 2026-09-24. T012 (offline) concluída junto com HU08 em 2026-09-24. Pendentes: T014 (teste de isolamento específico), T015 (revisão de LGPD) e T016 (validação ponta a ponta).
 
 **Tests**: Não solicitados no spec — nenhuma tarefa de teste incluída.
 
@@ -60,7 +60,7 @@ description: "Task list for HU06 — Registrar o comprovante de entrega"
 - [x] T009 [P] [US1] Criar tela de captura do comprovante (foto do documento, campo de recebedor, captura de data/hora e geolocalização automáticas) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx`
 - [x] T010 [US1] Tratar falha de captura de geolocalização na UI: reter os demais campos preenchidos e permitir nova tentativa de captura de coordenadas sem perder o restante do formulário (edge case do spec.md) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx` (depende de T009)
 - [x] T011 [US1] Integrar a chamada ao `POST /api/v1/entregas/{entregaId}/comprovante` no client de API em `mile_bag_app/src/features/motorista/comprovante-entrega/comprovanteService.ts`, gerando e enviando `idLocal` (depende de T009)
-- [ ] T012 [US1] Garantir que o registro do comprovante funcione offline: quando sem conexão, salvar o registro (incluindo a foto) na fila local (IndexedDB/Dexie, mesma infraestrutura de HU08) com `registradoOffline = true`, sincronizando depois em `mile_bag_app/src/features/motorista/offline-sync/` (depende de T011; integra com HU08) — **pendente**: a infraestrutura offline de HU08 ainda não foi iniciada no front-end
+- [x] T012 [US1] Garantir que o registro do comprovante funcione offline: quando sem conexão, salvar o registro (incluindo a foto) na fila local (IndexedDB/Dexie, mesma infraestrutura de HU08) com `registradoOffline = true`, sincronizando depois em `mile_bag_app/src/features/motorista/offline-sync/` (depende de T011; integra com HU08) — concluída em 2026-09-24 com a infraestrutura de HU08: a foto vai para a fila em base64 (`PayloadComprovanteRegistrado`) junto com recebedor, data/hora e coordenadas
 - [x] T013 [US1] Adicionar tratamento de erro na UI para os casos 422/409/404 (campo ausente, comprovante já existente, entrega inexistente) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx` (depende de T011)
 
 **Checkpoint**: Neste ponto, a User Story 1 desta HU deve estar completa e testável de forma independente via `quickstart.md`
