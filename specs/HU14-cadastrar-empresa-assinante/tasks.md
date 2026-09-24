@@ -26,7 +26,7 @@ description: "Task list for HU14 — Cadastrar empresa assinante (tenant)"
 **Purpose**: Preparar o subpacote `business/tenant`, compartilhado entre HU14, HU15 e HU16.
 
 - [ ] T001 Criar a estrutura de pastas `mile_bag_api/src/main/java/com/marillia/milebag/business/tenant/{controller,service,repository,model,dto}` (se ainda não existir)
-- [ ] T002 [P] Criar a feature `mile_bag_app/src/features/back-office/tenant-onboarding/` (se ainda não existir)
+- [x] T002 [P] Criar a feature `mile_bag_app/src/features/back-office/tenant-onboarding/` (se ainda não existir) — feature criada
 
 ---
 
@@ -61,9 +61,9 @@ description: "Task list for HU14 — Cadastrar empresa assinante (tenant)"
 - [ ] T012 [US1] Adicionar validação de `planoId` obrigatório e existente em `TenantService.cadastrar(...)`, lançando exceção tratada como HTTP 400 quando ausente/inválido (depende de T009; FR-002)
 - [ ] T013 [US1] Implementar `TenantController` em `mile_bag_api/src/main/java/com/marillia/milebag/business/tenant/controller/TenantController.java` com `POST /api/v1/plataforma/tenants` (retorna 201) e `GET /api/v1/plataforma/tenants/{id}` (retorna 200 ou 404), restrito ao perfil de administrador da plataforma (depende de T008, T009)
 - [ ] T014 [US1] Adicionar resposta 403 no `TenantController` quando o usuário autenticado não for administrador da plataforma (depende de T013)
-- [ ] T015 [P] [US1] Criar tela de cadastro de empresa assinante em `mile_bag_app/src/features/back-office/tenant-onboarding/CadastroTenantForm.tsx`, consumindo `POST /api/v1/plataforma/tenants` e exibindo seletor de plano existente
+- [x] T015 [P] [US1] Criar tela de cadastro de empresa assinante em `mile_bag_app/src/features/back-office/tenant-onboarding/CadastroTenantForm.tsx`, consumindo `POST /api/v1/plataforma/tenants` e exibindo seletor de plano existente — **validado no navegador contra a API e o PostgreSQL reais (2026-09-24)**: cadastro com seletor de plano; 409/400 da API aparecem na tela. Envia também `emailAdministrador` (HU15)
 - [ ] T016 [US1] Adicionar tratamento de erro na UI para 400 (plano ausente/inválido) e 409 (identificador duplicado) em `CadastroTenantForm.tsx` (depende de T015, T011, T012)
-- [ ] T017 [US1] Criar tela/consulta de confirmação pós-cadastro (Acceptance Scenario 3 — nenhuma pendência de infraestrutura) em `mile_bag_app/src/features/back-office/tenant-onboarding/TenantCadastradoConfirmacao.tsx`, consumindo `GET /api/v1/plataforma/tenants/{id}` (depende de T013, T015)
+- [x] T017 [US1] Criar tela/consulta de confirmação pós-cadastro (Acceptance Scenario 3 — nenhuma pendência de infraestrutura) em `mile_bag_app/src/features/back-office/tenant-onboarding/TenantCadastradoConfirmacao.tsx`, consumindo `GET /api/v1/plataforma/tenants/{id}` (depende de T013, T015) — `TenantCadastradoConfirmacao.tsx` (`/plataforma/empresas/:tenantId`) mostra a empresa, reenvio de convite e troca de plano. **limite**: a API não lista empresas, então o acesso depois do cadastro é pelo código (UUID)
 
 **Checkpoint**: Cadastro de tenant funcional e isolado de ponta a ponta — testável de forma independente, sem depender de HU15 ou HU16 estarem implementadas (apenas de `PlanoAssinatura` já existir como entidade referenciável, ver Dependencies abaixo).
 
