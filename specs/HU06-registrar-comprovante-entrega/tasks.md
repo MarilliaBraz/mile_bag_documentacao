@@ -9,6 +9,8 @@ description: "Task list for HU06 — Registrar o comprovante de entrega"
 
 **Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [data-model.md](./data-model.md), [contracts/comprovante-entrega-api.md](./contracts/comprovante-entrega-api.md), [quickstart.md](./quickstart.md)
 
+**Status (2026-09-24)**: back-end concluído em sessões anteriores (as caixas de seleção só foram atualizadas agora, junto com o front-end) e coberto por `ComprovanteEntregaServiceTest`; front-end concluído em 2026-09-24. Pendentes: T012 (offline, depende de HU08), T014 (teste de isolamento específico), T015 (revisão de LGPD) e T016 (validação ponta a ponta).
+
 **Tests**: Não solicitados no spec — nenhuma tarefa de teste incluída.
 
 **Organização**: Esta HU tem uma única User Story (US1, P1). Fases: Setup → Foundational → US1 → Polish.
@@ -27,7 +29,7 @@ description: "Task list for HU06 — Registrar o comprovante de entrega"
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirmar/criar o pacote `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/` com as subpastas `controller/`, `service/`, `repository/` e `model/` (domínio próprio, separado de `entrega`, conforme `plan.md` e `mile_bag_audite/CONVENTIONS.md` §1.1)
+- [x] T001 Confirmar/criar o pacote `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/` com as subpastas `controller/`, `service/`, `repository/` e `model/` (domínio próprio, separado de `entrega`, conforme `plan.md` e `mile_bag_audite/CONVENTIONS.md` §1.1)
 
 ---
 
@@ -35,9 +37,9 @@ description: "Task list for HU06 — Registrar o comprovante de entrega"
 
 **⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
 
-- [ ] T002 Criar migração Flyway para a tabela `comprovante_entrega` (colunas: `id`, `entrega_id` [único], `foto_documento_url`, `identificacao_recebedor`, `data_hora`, `latitude`, `longitude`, `registrado_offline`, coluna de tenant, política de Row Level Security) em `mile_bag_api/src/main/resources/db/migration/`
-- [ ] T003 Confirmar que a entidade `Entrega` (de HU02) expõe o campo `status` (`EntregaStatus.ENCERRADA_COM_SUCESSO` — ver `../HU02-autoatribuir-entrega/data-model.md`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/model/Entrega.java` — se não existir, adicionar
-- [ ] T004 Configurar o repositório de armazenamento de imagens por tenant (interface já usada por HU01 para a foto do BDO) para aceitar também a foto do comprovante, em `mile_bag_api/src/main/java/com/marillia/milebag/core/storage/`
+- [x] T002 Criar migração Flyway para a tabela `comprovante_entrega` (colunas: `id`, `entrega_id` [único], `foto_documento_url`, `identificacao_recebedor`, `data_hora`, `latitude`, `longitude`, `registrado_offline`, coluna de tenant, política de Row Level Security) em `mile_bag_api/src/main/resources/db/migration/`
+- [x] T003 Confirmar que a entidade `Entrega` (de HU02) expõe o campo `status` (`EntregaStatus.ENCERRADA_COM_SUCESSO` — ver `../HU02-autoatribuir-entrega/data-model.md`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/model/Entrega.java` — se não existir, adicionar
+- [x] T004 Configurar o repositório de armazenamento de imagens por tenant (interface já usada por HU01 para a foto do BDO) para aceitar também a foto do comprovante, em `mile_bag_api/src/main/java/com/marillia/milebag/core/storage/`
 
 **Checkpoint**: Schema, transição de estado da Entrega e armazenamento de imagem prontos — implementação da User Story 1 pode começar
 
@@ -51,15 +53,15 @@ description: "Task list for HU06 — Registrar o comprovante de entrega"
 
 ### Implementation for User Story 1
 
-- [ ] T005 [P] [US1] Criar entidade JPA `ComprovanteEntrega` em `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/model/ComprovanteEntrega.java`, com os campos de `data-model.md`
-- [ ] T006 [P] [US1] Criar `ComprovanteEntregaRepository` em `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/repository/ComprovanteEntregaRepository.java`
-- [ ] T007 [US1] Implementar `ComprovanteEntregaService.registrar(entregaId, foto, identificacaoRecebedor, dataHora, latitude, longitude, idLocal)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/service/ComprovanteEntregaService.java`: valida presença de todos os campos obrigatórios (422 se ausente, FR-002), rejeita se já existir comprovante para a entrega (409, FR-004), salva a imagem via repositório de armazenamento (T004), persiste o registro e transiciona a `Entrega` para `ENCERRADA_COM_SUCESSO` (FR-003) — usa `idLocal` como chave de idempotência quando presente (depende de T003, T004, T005, T006)
-- [ ] T008 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/comprovante` (multipart/form-data) em `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/controller/ComprovanteEntregaController.java`, conforme `contracts/comprovante-entrega-api.md` (depende de T007)
-- [ ] T009 [P] [US1] Criar tela de captura do comprovante (foto do documento, campo de recebedor, captura de data/hora e geolocalização automáticas) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx`
-- [ ] T010 [US1] Tratar falha de captura de geolocalização na UI: reter os demais campos preenchidos e permitir nova tentativa de captura de coordenadas sem perder o restante do formulário (edge case do spec.md) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx` (depende de T009)
-- [ ] T011 [US1] Integrar a chamada ao `POST /api/v1/entregas/{entregaId}/comprovante` no client de API em `mile_bag_app/src/features/motorista/comprovante-entrega/comprovanteService.ts`, gerando e enviando `idLocal` (depende de T009)
-- [ ] T012 [US1] Garantir que o registro do comprovante funcione offline: quando sem conexão, salvar o registro (incluindo a foto) na fila local (IndexedDB/Dexie, mesma infraestrutura de HU08) com `registradoOffline = true`, sincronizando depois em `mile_bag_app/src/features/motorista/offline-sync/` (depende de T011; integra com HU08)
-- [ ] T013 [US1] Adicionar tratamento de erro na UI para os casos 422/409/404 (campo ausente, comprovante já existente, entrega inexistente) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx` (depende de T011)
+- [x] T005 [P] [US1] Criar entidade JPA `ComprovanteEntrega` em `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/model/ComprovanteEntrega.java`, com os campos de `data-model.md`
+- [x] T006 [P] [US1] Criar `ComprovanteEntregaRepository` em `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/repository/ComprovanteEntregaRepository.java`
+- [x] T007 [US1] Implementar `ComprovanteEntregaService.registrar(entregaId, foto, identificacaoRecebedor, dataHora, latitude, longitude, idLocal)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/service/ComprovanteEntregaService.java`: valida presença de todos os campos obrigatórios (422 se ausente, FR-002), rejeita se já existir comprovante para a entrega (409, FR-004), salva a imagem via repositório de armazenamento (T004), persiste o registro e transiciona a `Entrega` para `ENCERRADA_COM_SUCESSO` (FR-003) — usa `idLocal` como chave de idempotência quando presente (depende de T003, T004, T005, T006)
+- [x] T008 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/comprovante` (multipart/form-data) em `mile_bag_api/src/main/java/com/marillia/milebag/business/comprovante/controller/ComprovanteEntregaController.java`, conforme `contracts/comprovante-entrega-api.md` (depende de T007)
+- [x] T009 [P] [US1] Criar tela de captura do comprovante (foto do documento, campo de recebedor, captura de data/hora e geolocalização automáticas) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx`
+- [x] T010 [US1] Tratar falha de captura de geolocalização na UI: reter os demais campos preenchidos e permitir nova tentativa de captura de coordenadas sem perder o restante do formulário (edge case do spec.md) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx` (depende de T009)
+- [x] T011 [US1] Integrar a chamada ao `POST /api/v1/entregas/{entregaId}/comprovante` no client de API em `mile_bag_app/src/features/motorista/comprovante-entrega/comprovanteService.ts`, gerando e enviando `idLocal` (depende de T009)
+- [ ] T012 [US1] Garantir que o registro do comprovante funcione offline: quando sem conexão, salvar o registro (incluindo a foto) na fila local (IndexedDB/Dexie, mesma infraestrutura de HU08) com `registradoOffline = true`, sincronizando depois em `mile_bag_app/src/features/motorista/offline-sync/` (depende de T011; integra com HU08) — **pendente**: a infraestrutura offline de HU08 ainda não foi iniciada no front-end
+- [x] T013 [US1] Adicionar tratamento de erro na UI para os casos 422/409/404 (campo ausente, comprovante já existente, entrega inexistente) em `mile_bag_app/src/features/motorista/comprovante-entrega/RegistrarComprovante.tsx` (depende de T011)
 
 **Checkpoint**: Neste ponto, a User Story 1 desta HU deve estar completa e testável de forma independente via `quickstart.md`
 
@@ -67,9 +69,9 @@ description: "Task list for HU06 — Registrar o comprovante de entrega"
 
 ## Phase 4: Polish & Cross-Cutting Concerns
 
-- [ ] T014 [P] Adicionar teste automatizado de isolamento entre tenants para `ComprovanteEntrega` (RNF01)
-- [ ] T015 [P] Confirmar tratamento de dados pessoais do recebedor (nome) e geolocalização conforme LGPD (retenção/acesso restrito por perfil), alinhado ao Constitution Check do `plan.md`
-- [ ] T016 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta, incluindo o cenário offline
+- [ ] T014 [P] Adicionar teste automatizado de isolamento entre tenants para `ComprovanteEntrega` (RNF01) — **pendente**: `TenantIsolationTest` cobre o *mecanismo* de RLS com uma tabela representativa, não cada tabela individualmente
+- [ ] T015 [P] Confirmar tratamento de dados pessoais do recebedor (nome) e geolocalização conforme LGPD (retenção/acesso restrito por perfil), alinhado ao Constitution Check do `plan.md` — **pendente**: revisão de LGPD ainda não feita
+- [ ] T016 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta, incluindo o cenário offline — **parcial**: o fluxo do front-end (campos obrigatórios, multipart completo, ciclo 422 → justificativa → sucesso, retorno ao painel) foi verificado no navegador com a API simulada; falta a validação contra o back-end real e o cenário offline
 
 ---
 
