@@ -25,7 +25,7 @@ description: "Task list for HU16 — Gerenciar planos de assinatura"
 
 **Purpose**: Preparar a feature de administração de planos no front-end (o back-end reaproveita `business/tenant`, já existente por causa de HU14/HU15).
 
-- [ ] T001 Criar a feature `mile_bag_app/src/features/back-office/planos/` (se ainda não existir) — **pendente**: front-end ainda não iniciado para esta HU
+- [x] T001 Criar a feature `mile_bag_app/src/features/back-office/planos/` (se ainda não existir) — feature criada
 
 ---
 
@@ -63,9 +63,9 @@ description: "Task list for HU16 — Gerenciar planos de assinatura"
 - [x] T014 [US1] Implementar `PlanoAssinaturaController.trocarPlano(tenantId, planoId)` com `PUT /api/v1/plataforma/tenants/{tenantId}/plano`, retornando `{ planoVigente, usoExcedeuLimiteNaTroca }` e 404 quando `planoId` não existir (depende de T012, T013) — **desvio**: implementado em `TenantController` (não em `PlanoAssinaturaController`), por já compartilhar o path base `/plataforma/tenants/{id}/...` com `reenviarConvite` (HU15); ver nota em T012 do arquivo de tarefas de HU15 se existir referência cruzada
 - [x] T015 [US1] Implementar `PlanoAssinaturaController.consultarPlanoDoTenant()` com `GET /api/v1/plano`, resolvendo `tenantId` a partir do claim do token, retornando `{ planoVigente, usoAtual, dentroDoLimite }` (depende de T007, T012; consumido também por FR-017 do spec-mãe)
 - [x] T016 [US1] Garantir, em `TenantPlanoService.trocarPlano(...)` e na criação inicial via `TenantService.cadastrar(...)` (HU14), que a associação de um tenant a um plano usa exclusivamente `HistoricoPlanoTenant` como fonte de verdade do plano vigente — nenhuma outra tabela deve guardar `planoId` de forma redundante (depende de T013; integra com T009 de HU14, que deve ser ajustada para criar o primeiro registro de `HistoricoPlanoTenant` em vez de um campo direto em `Tenant`, se ainda não estiver assim) — `Tenant.planoId` removido por completo (era `updatable=false`, nunca teria refletido uma troca); `V24` faz o backfill de `historico_plano_tenant` a partir dele antes de descartar a coluna; `TenantService.cadastrar` agora chama `TenantPlanoService.associarInicial`
-- [ ] T017 [P] [US1] Criar tela de listagem e cadastro de planos em `mile_bag_app/src/features/back-office/planos/PlanosLista.tsx` e `PlanoForm.tsx`, consumindo `GET/POST /api/v1/plataforma/planos` — **pendente** (front-end)
-- [ ] T018 [US1] Adicionar ação de remoção de plano na listagem, com tratamento de erro 409 (orientando a migrar tenants primeiro) em `PlanosLista.tsx` (depende de T017, T011) — **pendente** (front-end)
-- [ ] T019 [US1] Criar tela de troca de plano de um tenant em `mile_bag_app/src/features/back-office/planos/TrocarPlanoTenant.tsx`, consumindo `PUT /api/v1/plataforma/tenants/{tenantId}/plano` e exibindo alerta quando `usoExcedeuLimiteNaTroca = true` (depende de T014; FR-006) — **pendente** (front-end)
+- [x] T017 [P] [US1] Criar tela de listagem e cadastro de planos em `mile_bag_app/src/features/back-office/planos/PlanosLista.tsx` e `PlanoForm.tsx`, consumindo `GET/POST /api/v1/plataforma/planos` — **validado no navegador contra a API e o PostgreSQL reais (2026-09-24)**: listagem com contagem de empresas por plano e cadastro (botão desabilitado com limites inválidos)
+- [x] T018 [US1] Adicionar ação de remoção de plano na listagem, com tratamento de erro 409 (orientando a migrar tenants primeiro) em `PlanosLista.tsx` (depende de T017, T011) — remoção com confirmação inline; o botão só aparece quando `tenantsAssociados = 0` (a API ainda responde 409 se a condição mudar entre a listagem e o clique, e a mensagem aparece)
+- [x] T019 [US1] Criar tela de troca de plano de um tenant em `mile_bag_app/src/features/back-office/planos/TrocarPlanoTenant.tsx`, consumindo `PUT /api/v1/plataforma/tenants/{tenantId}/plano` e exibindo alerta quando `usoExcedeuLimiteNaTroca = true` (depende de T014; FR-006) — **validado no navegador contra a API e o PostgreSQL reais (2026-09-24)**: troca de plano com atualização do plano vigente; o alerta de `usoExcedeuLimiteNaTroca` está implementado mas o cenário de excesso não foi provocado
 
 **Checkpoint**: CRUD de planos, associação e troca de plano funcionais de ponta a ponta — testável de forma independente. HU14 depende desta HU para o campo `planoId` do cadastro de tenant.
 
