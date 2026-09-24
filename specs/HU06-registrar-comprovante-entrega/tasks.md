@@ -71,7 +71,7 @@ description: "Task list for HU06 — Registrar o comprovante de entrega"
 
 - [ ] T014 [P] Adicionar teste automatizado de isolamento entre tenants para `ComprovanteEntrega` (RNF01) — **pendente**: `TenantIsolationTest` cobre o *mecanismo* de RLS com uma tabela representativa, não cada tabela individualmente
 - [ ] T015 [P] Confirmar tratamento de dados pessoais do recebedor (nome) e geolocalização conforme LGPD (retenção/acesso restrito por perfil), alinhado ao Constitution Check do `plan.md` — **pendente**: revisão de LGPD ainda não feita
-- [ ] T016 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta, incluindo o cenário offline — **parcial**: o fluxo do front-end (campos obrigatórios, multipart completo, ciclo 422 → justificativa → sucesso, retorno ao painel) foi verificado no navegador com a API simulada; falta a validação contra o back-end real e o cenário offline
+- [ ] T016 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta, incluindo o cenário offline — **parcial**: o fluxo do front-end (campos obrigatórios, multipart completo, ciclo 422 → justificativa → sucesso, retorno ao painel) foi verificado no navegador com a API simulada; falta a validação contra o back-end real e o cenário offline — **validado contra a API e o PostgreSQL reais em 2026-09-24** para o que a HU cobre no fluxo do motorista (ver `sessao/2026-09-24.md`, incluindo o que NÃO foi provado: Valhalla real, SMTP/IMAP/Telegram, OCR)
 
 ---
 
