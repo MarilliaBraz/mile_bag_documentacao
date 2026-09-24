@@ -31,7 +31,7 @@
 
 ## Notas / limites conhecidos
 
-- O login é único no sistema por um índice único em `lower(email)` (V29), que vale entre tenants e fecha a corrida entre dois cadastros simultâneos (o perdedor recebe 409). A checagem em código continua para o caso do login do administrador da plataforma, que vive em outra tabela.
+- O login é único no sistema por um índice único em `lower(email)` (V29) e mapeado para a empresa por `usuario_login` (V32, HU26), que vale entre tenants e fecha a corrida entre dois cadastros simultâneos (o perdedor recebe 409). A checagem em código continua para o caso do login do administrador da plataforma, que vive em outra tabela.
 - Revogação de sessão: `SessaoUsuarioService` consulta a conta com cache de 15 s. Na instância que fez a desativação vale na hora; com várias instâncias, as outras levam até 15 s.
 - O "motoristas ativos" do plano (HU16) agora é a contagem de contas de motorista ativas deste cadastro (a métrica antiga, motoristas com entrega em aberto, era um paliativo e foi removida).
-- Não há exclusão de motorista (só desativar), nem troca de login (é a identidade da conta), nem importação em lote.
+- Não há exclusão de motorista (só desativar). A troca de login (HU26) e o cadastro em lote (HU27) existem.
