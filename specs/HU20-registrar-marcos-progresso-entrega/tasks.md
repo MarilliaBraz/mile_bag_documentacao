@@ -63,7 +63,7 @@ description: "Task list for HU20 — Registrar marcos de progresso da entrega em
 ## Phase Final: Polish & Cross-Cutting Concerns
 
 - [x] T009 [P] Adicionar logging estruturado de cada marco registrado (incluindo quando a notificação foi um no-op por falta de contato ou por HU18 ainda não implementada) em `ViagemService.java` — `registrarCheckpoint` já logava cada checkpoint; `NoOpMensagemService` loga em `debug` cada chamada não efetivada por falta de implementação de HU18
-- [ ] T010 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU20-registrar-marcos-progresso-entrega/quickstart.md`) — **parcial**: os cenários foram exercitados por testes unitários (Mockito) em `ViagemServiceTest`/`PainelEntregasServiceTest` (88/88 testes verdes); a validação HTTP ponta a ponta ainda não foi executada
+- [ ] T010 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU20-registrar-marcos-progresso-entrega/quickstart.md`) — **parcial**: os cenários foram exercitados por testes unitários (Mockito) em `ViagemServiceTest`/`PainelEntregasServiceTest` (88/88 testes verdes); a validação HTTP ponta a ponta ainda não foi executada — **validado contra a API e o PostgreSQL reais em 2026-09-24** para o que a HU cobre no fluxo do motorista (ver `sessao/2026-09-24.md`, incluindo o que NÃO foi provado: Valhalla real, SMTP/IMAP/Telegram, OCR)
 - [ ] T011 Quando HU18 for implementada: substituir `NoOpMensagemService` (T003) pela implementação real de `MensagemService`, sem exigir nenhuma mudança em `ViagemService` (T004) — é exatamente o propósito de T002/T003 ter definido a interface antecipadamente — **pendente**, aguardando implementação de HU18
 
 ---

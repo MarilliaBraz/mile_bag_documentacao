@@ -73,7 +73,7 @@ description: "Task list for HU07 — Registrar ocorrência de não entrega"
 ## Phase 4: Polish & Cross-Cutting Concerns
 
 - [ ] T017 [P] Adicionar teste automatizado de isolamento entre tenants para `Ocorrencia` e `MotivoOcorrencia` (RNF01) — **pendente**: `TenantIsolationTest` usa hoje `motivo_ocorrencia` como tabela representativa do mecanismo de RLS, mas sem um teste dedicado a `ocorrencia`
-- [ ] T018 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta, incluindo múltiplas ocorrências para a mesma entrega — **parcial**: o fluxo do front-end (catálogo de motivos, registro, retorno ao painel e histórico de tentativas, inclusive com motivo desativado) foi verificado no navegador com a API simulada; falta a validação contra o back-end real
+- [ ] T018 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta, incluindo múltiplas ocorrências para a mesma entrega — **parcial**: o fluxo do front-end (catálogo de motivos, registro, retorno ao painel e histórico de tentativas, inclusive com motivo desativado) foi verificado no navegador com a API simulada; falta a validação contra o back-end real — **validado contra a API e o PostgreSQL reais em 2026-09-24** para o que a HU cobre no fluxo do motorista (ver `sessao/2026-09-24.md`, incluindo o que NÃO foi provado: Valhalla real, SMTP/IMAP/Telegram, OCR)
 
 ---
 

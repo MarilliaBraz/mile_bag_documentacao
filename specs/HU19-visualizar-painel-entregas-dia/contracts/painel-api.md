@@ -7,7 +7,7 @@
 Retorna a lista de entregas pendentes do motorista autenticado (`status` diferente de `ENCERRADA_COM_SUCESSO`), com o contador de pendentes. O `motoristaId` é sempre resolvido a partir do claim do token, nunca recebido como parâmetro do cliente — mesmo padrão já usado em `/api/v1/motorista/relatorio-quinzenal` (HU17).
 
 - **Request**: sem parâmetros — sempre retorna todas as entregas pendentes do motorista autenticado (sem paginação, ver `research.md`).
-- **Response 200**: `{ contadorPendentes: number, entregas: [{ entregaId, status, bdoNumero, passageiroNome, endereco, etiquetaBagagem, bagagensCarona: [{ id, etiquetaBagagem }], dataAutoatribuicao, temTrajetoIniciado, marcoMaisRecente: "a_caminho" | "chegada" | null }] }`, ordenado por `dataAutoatribuicao` ascendente. `marcoMaisRecente` reflete o checkpoint de progresso mais recente da entrega (HU20).
+- **Response 200**: `{ contadorPendentes: number, entregas: [{ entregaId, status, bdoNumero, passageiroNome, endereco, etiquetaBagagem, bagagensCarona: [{ id, etiquetaBagagem }], dataAutoatribuicao, temTrajetoIniciado, marcoMaisRecente: "A_CAMINHO" | "CHEGADA" | null }] }`, ordenado por `dataAutoatribuicao` ascendente. `marcoMaisRecente` reflete o checkpoint de progresso mais recente da entrega (HU20).
 - **Erros**: nenhum esperado além de `401` (não autenticado) — a resposta é sempre `200`, inclusive com lista vazia (Acceptance Scenario 5 do spec).
 
 ## `GET /api/v1/entregas/{entregaId}/detalhe`

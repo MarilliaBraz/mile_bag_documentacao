@@ -77,7 +77,7 @@ description: "Task list for HU05 — Vincular bagagem carona à entrega"
 ## Phase 4: Polish & Cross-Cutting Concerns
 
 - [ ] T017 [P] Adicionar teste automatizado de isolamento entre tenants para `BagagemCarona` (RNF01), seguindo o padrão já usado nas demais entidades do projeto — **pendente**: `TenantIsolationTest` cobre hoje o *mecanismo* de RLS (policy + papel de aplicação não-dono + `TenantContext`) usando `motivo_ocorrencia` como tabela representativa, não cada tabela individualmente; um teste específico de `bagagem_carona` exigiria também fixtures de `entrega`/`bdo` (chaves estrangeiras)
-- [ ] T018 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta — **parcial**: o fluxo do front-end (vincular, desvincular, entrega encerrada sem as ações) foi verificado no navegador com a API simulada, sem erros no console; falta a validação contra o back-end real
+- [ ] T018 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta — **parcial**: o fluxo do front-end (vincular, desvincular, entrega encerrada sem as ações) foi verificado no navegador com a API simulada, sem erros no console; falta a validação contra o back-end real — **validado contra a API e o PostgreSQL reais em 2026-09-24** para o que a HU cobre no fluxo do motorista (ver `sessao/2026-09-24.md`, incluindo o que NÃO foi provado: Valhalla real, SMTP/IMAP/Telegram, OCR)
 
 ---
 

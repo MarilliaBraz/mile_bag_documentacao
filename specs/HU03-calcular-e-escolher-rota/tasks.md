@@ -79,7 +79,7 @@ description: "Task list for HU03 — Calcular e recalcular a rota da entrega"
 ## Phase Final: Polish & Cross-Cutting Concerns
 
 - [x] T020 [P] Adicionar logging estruturado das operações de cálculo e seleção de rota em `mile_bag_api/src/main/java/com/marillia/milebag/business/rota/service/RotaService.java`
-- [ ] T021 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU03-calcular-e-escolher-rota/quickstart.md`) — **parcial**: o fluxo do front-end (cálculo → escolha sugerida/própria → ajuste manual de destino após 422) foi verificado no navegador com a API simulada, sem erros no console; falta a validação ponta a ponta com Valhalla/Nominatim reais
+- [ ] T021 Executar a validação de `quickstart.md` desta HU (`mile_bag_documentacao/specs/HU03-calcular-e-escolher-rota/quickstart.md`) — **parcial**: o fluxo do front-end (cálculo → escolha sugerida/própria → ajuste manual de destino após 422) foi verificado no navegador com a API simulada, sem erros no console; falta a validação ponta a ponta com Valhalla/Nominatim reais — **validado contra a API e o PostgreSQL reais em 2026-09-24** para o que a HU cobre no fluxo do motorista (ver `sessao/2026-09-24.md`, incluindo o que NÃO foi provado: Valhalla real, SMTP/IMAP/Telegram, OCR)
 
 ---
 
