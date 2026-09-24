@@ -10,7 +10,7 @@ Todos os endpoints abaixo são restritos ao motorista autenticado; o `motoristaI
 
 Relatório sob demanda (não persistido) das entregas do motorista autenticado no período informado, com os valores atualmente vigentes (ajustados ou originais).
 
-- **Response 200**: `{ periodoInicio, periodoFim, entregas: [{ entregaId, bdoNumero, kmIda, kmVolta, tarifaAplicada, valorPedagio, temAjuste: boolean }] }` — `temAjuste = true` quando ao menos um campo daquele trajeto tem `AjusteViagem` registrado.
+- **Response 200**: `{ periodoInicio, periodoFim, entregas: [{ entregaId, viagemId, bdoNumero, kmIda, kmVolta, tarifaAplicada, valorPedagio, temAjuste: boolean }] }` — `viagemId` é o id do Trajeto, usado nas rotas de ajuste abaixo (evita uma chamada extra por linha). `temAjuste = true` quando ao menos um campo daquele trajeto tem `AjusteViagem` registrado.
 - **Response 400**: `periodoInicio`/`periodoFim` ausentes ou `periodoInicio > periodoFim`.
 
 ## `GET /api/v1/motorista/viagens/{viagemId}/ajustes`
