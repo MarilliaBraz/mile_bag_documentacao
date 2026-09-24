@@ -9,7 +9,9 @@ description: "Task list for HU05 — Vincular bagagem carona à entrega"
 
 **Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [data-model.md](./data-model.md), [contracts/bagagem-carona-api.md](./contracts/bagagem-carona-api.md), [quickstart.md](./quickstart.md)
 
-**Tests**: Não solicitados no spec — nenhuma tarefa de teste incluída.
+**Status (2026-09-24)**: back-end concluído em sessões anteriores (as caixas de seleção só foram atualizadas agora, junto com o front-end) e coberto por `BagagemCaronaServiceTest`; front-end concluído em 2026-09-24. Pendentes: T015 (fila offline, depende de HU08), T017 (teste de isolamento específico da tabela) e T018 (validação ponta a ponta).
+
+**Tests**: Não solicitados no spec — nenhuma tarefa de teste incluída (`BagagemCaronaServiceTest` foi adicionado mesmo assim, seguindo a prática estabelecida no projeto).
 
 **Organização**: Esta HU tem uma única User Story (US1, P1). Fases: Setup → Foundational → US1 → Polish.
 
@@ -29,7 +31,7 @@ description: "Task list for HU05 — Vincular bagagem carona à entrega"
 
 **Purpose**: Nenhuma dependência ou ferramenta nova é exigida por esta HU além do já estabelecido no plano-mãe (`../001-milebag-user-stories/plan.md`).
 
-- [ ] T001 Confirmar que o pacote `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/` já existe (criado pela implementação de HU01–HU04); se não existir, criar o pacote base antes de prosseguir
+- [x] T001 Confirmar que o pacote `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/` já existe (criado pela implementação de HU01–HU04); se não existir, criar o pacote base antes de prosseguir
 
 ---
 
@@ -39,8 +41,8 @@ description: "Task list for HU05 — Vincular bagagem carona à entrega"
 
 **⚠️ CRITICAL**: Nenhuma tarefa da Phase 3 pode começar antes desta fase estar completa
 
-- [ ] T002 Criar migração Flyway para a tabela `bagagem_carona` (colunas: `id`, `bdo_id`, `entrega_principal_id`, `quilometragem_complementar`, `criado_em`, coluna de tenant, política de Row Level Security) em `mile_bag_api/src/main/resources/db/migration/`
-- [ ] T003 Confirmar que a entidade `Entrega` (de HU02) expõe o campo `status` (`EntregaStatus` — ver `../HU02-autoatribuir-entrega/data-model.md`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/model/Entrega.java` — se não existir, adicionar
+- [x] T002 Criar migração Flyway para a tabela `bagagem_carona` (colunas: `id`, `bdo_id`, `entrega_principal_id`, `quilometragem_complementar`, `criado_em`, coluna de tenant, política de Row Level Security) em `mile_bag_api/src/main/resources/db/migration/`
+- [x] T003 Confirmar que a entidade `Entrega` (de HU02) expõe o campo `status` (`EntregaStatus` — ver `../HU02-autoatribuir-entrega/data-model.md`) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/model/Entrega.java` — se não existir, adicionar
 
 **Checkpoint**: Schema e status de Entrega prontos — implementação da User Story 1 pode começar
 
@@ -54,19 +56,19 @@ description: "Task list for HU05 — Vincular bagagem carona à entrega"
 
 ### Implementation for User Story 1
 
-- [ ] T004 [P] [US1] Criar entidade JPA `BagagemCarona` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/bagagemcarona/BagagemCarona.java`, com os campos de `data-model.md` (`id`, `bdoId`, `entregaPrincipalId`, `quilometragemComplementar`, `criadoEm`)
-- [ ] T005 [P] [US1] Criar `BagagemCaronaRepository` (Spring Data JPA) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/bagagemcarona/BagagemCaronaRepository.java`
-- [ ] T006 [US1] Implementar `BagagemCaronaService.vincular(entregaId, bdoId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/bagagemcarona/BagagemCaronaService.java`: valida que a entrega principal está em andamento (rejeita com 409 se `ENCERRADA_COM_SUCESSO`, FR-002), valida que o `bdoId` não está vinculado a outra bagagem carona (rejeita com 409, FR-003), calcula e congela `quilometragemComplementar` (depende de T004, T005)
-- [ ] T007 [US1] Implementar `BagagemCaronaService.desvincular(entregaId, bagagemCaronaId)`: remove o vínculo apenas se a entrega principal ainda não estiver `ENCERRADA_COM_SUCESSO` (edge case do spec.md), retorna 409 caso contrário (depende de T006)
-- [ ] T008 [US1] Implementar `BagagemCaronaService.listarPorEntrega(entregaId)` para uso pela tela do motorista e pelo fechamento (HU12) (depende de T004, T005)
-- [ ] T009 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/bagagens-carona` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/bagagemcarona/BagagemCaronaController.java`, conforme `contracts/bagagem-carona-api.md` (depende de T006)
-- [ ] T010 [US1] Implementar endpoint `DELETE /api/v1/entregas/{entregaId}/bagagens-carona/{bagagemCaronaId}` no mesmo controller, conforme `contracts/bagagem-carona-api.md` (depende de T007)
-- [ ] T011 [US1] Implementar endpoint `GET /api/v1/entregas/{entregaId}/bagagens-carona` no mesmo controller, conforme `contracts/bagagem-carona-api.md` (depende de T008)
-- [ ] T012 [US1] Garantir que a reabertura de uma entrega por ocorrência (HU07) não remove nem altera as `BagagemCarona` já vinculadas (FR-005) — ajustar `EntregaService.reabrir(...)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/EntregaService.java` se necessário (depende de T006)
-- [ ] T013 [P] [US1] Criar tela/ação "Vincular bagagem carona" na feature do motorista em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/VincularBagagemCarona.tsx`, acionável a partir de uma entrega em andamento
-- [ ] T014 [US1] Integrar a chamada ao `POST /api/v1/entregas/{entregaId}/bagagens-carona` no client de API em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/bagagemCaronaService.ts` (depende de T013)
-- [ ] T015 [US1] Garantir que a ação de vincular bagagem carona funcione na fila offline (mesma infraestrutura de HU08) — registrar o evento localmente quando sem conexão, em `mile_bag_app/src/features/motorista/offline-sync/` (depende de T014; integra com HU08)
-- [ ] T016 [US1] Adicionar tratamento de erro na UI para os casos 404/409 (entrega encerrada, BDO já vinculado) em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/VincularBagagemCarona.tsx` (depende de T014)
+- [x] T004 [P] [US1] Criar entidade JPA `BagagemCarona` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/bagagemcarona/BagagemCarona.java`, com os campos de `data-model.md` (`id`, `bdoId`, `entregaPrincipalId`, `quilometragemComplementar`, `criadoEm`)
+- [x] T005 [P] [US1] Criar `BagagemCaronaRepository` (Spring Data JPA) em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/bagagemcarona/BagagemCaronaRepository.java`
+- [x] T006 [US1] Implementar `BagagemCaronaService.vincular(entregaId, bdoId)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/bagagemcarona/BagagemCaronaService.java`: valida que a entrega principal está em andamento (rejeita com 409 se `ENCERRADA_COM_SUCESSO`, FR-002), valida que o `bdoId` não está vinculado a outra bagagem carona (rejeita com 409, FR-003), calcula e congela `quilometragemComplementar` (depende de T004, T005)
+- [x] T007 [US1] Implementar `BagagemCaronaService.desvincular(entregaId, bagagemCaronaId)`: remove o vínculo apenas se a entrega principal ainda não estiver `ENCERRADA_COM_SUCESSO` (edge case do spec.md), retorna 409 caso contrário (depende de T006)
+- [x] T008 [US1] Implementar `BagagemCaronaService.listarPorEntrega(entregaId)` para uso pela tela do motorista e pelo fechamento (HU12) (depende de T004, T005)
+- [x] T009 [US1] Implementar endpoint `POST /api/v1/entregas/{entregaId}/bagagens-carona` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/bagagemcarona/BagagemCaronaController.java`, conforme `contracts/bagagem-carona-api.md` (depende de T006)
+- [x] T010 [US1] Implementar endpoint `DELETE /api/v1/entregas/{entregaId}/bagagens-carona/{bagagemCaronaId}` no mesmo controller, conforme `contracts/bagagem-carona-api.md` (depende de T007)
+- [x] T011 [US1] Implementar endpoint `GET /api/v1/entregas/{entregaId}/bagagens-carona` no mesmo controller, conforme `contracts/bagagem-carona-api.md` (depende de T008)
+- [x] T012 [US1] Garantir que a reabertura de uma entrega por ocorrência (HU07) não remove nem altera as `BagagemCarona` já vinculadas (FR-005) — ajustar `EntregaService.reabrir(...)` em `mile_bag_api/src/main/java/com/marillia/milebag/business/entrega/EntregaService.java` se necessário (depende de T006)
+- [x] T013 [P] [US1] Criar tela/ação "Vincular bagagem carona" na feature do motorista em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/VincularBagagemCarona.tsx`, acionável a partir de uma entrega em andamento
+- [x] T014 [US1] Integrar a chamada ao `POST /api/v1/entregas/{entregaId}/bagagens-carona` no client de API em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/bagagemCaronaService.ts` (depende de T013)
+- [ ] T015 [US1] Garantir que a ação de vincular bagagem carona funcione na fila offline (mesma infraestrutura de HU08) — registrar o evento localmente quando sem conexão, em `mile_bag_app/src/features/motorista/offline-sync/` (depende de T014; integra com HU08) — **pendente**: a infraestrutura offline de HU08 ainda não foi iniciada no front-end
+- [x] T016 [US1] Adicionar tratamento de erro na UI para os casos 404/409 (entrega encerrada, BDO já vinculado) em `mile_bag_app/src/features/motorista/captura-bdo/bagagem-carona/VincularBagagemCarona.tsx` (depende de T014)
 
 **Checkpoint**: Neste ponto, a User Story 1 desta HU deve estar completa e testável de forma independente via `quickstart.md`
 
@@ -74,8 +76,8 @@ description: "Task list for HU05 — Vincular bagagem carona à entrega"
 
 ## Phase 4: Polish & Cross-Cutting Concerns
 
-- [ ] T017 [P] Adicionar teste automatizado de isolamento entre tenants para `BagagemCarona` (RNF01), seguindo o padrão já usado nas demais entidades do projeto
-- [ ] T018 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta
+- [ ] T017 [P] Adicionar teste automatizado de isolamento entre tenants para `BagagemCarona` (RNF01), seguindo o padrão já usado nas demais entidades do projeto — **pendente**: `TenantIsolationTest` cobre hoje o *mecanismo* de RLS (policy + papel de aplicação não-dono + `TenantContext`) usando `motivo_ocorrencia` como tabela representativa, não cada tabela individualmente; um teste específico de `bagagem_carona` exigiria também fixtures de `entrega`/`bdo` (chaves estrangeiras)
+- [ ] T018 Run quickstart.md validation — executar o roteiro de [`quickstart.md`](./quickstart.md) de ponta a ponta — **parcial**: o fluxo do front-end (vincular, desvincular, entrega encerrada sem as ações) foi verificado no navegador com a API simulada, sem erros no console; falta a validação contra o back-end real
 
 ---
 
