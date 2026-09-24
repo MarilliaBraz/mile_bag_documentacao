@@ -41,6 +41,8 @@ Registra uma ocorrência para a entrega e reabre o BDO correspondente.
 }
 ```
 
+**Response 200 OK** — reenvio com o mesmo `idLocal` (sincronização offline repetida): devolve o registro que já existe, no mesmo formato, **sem criar outro** (o 201 vale só para o registro novo).
+
 **Erros**:
 - `404 Not Found` — `entregaId` inexistente, ou `motivoOcorrenciaId` não pertence ao catálogo do tenant da entrega.
 - `409 Conflict` — a entrega já está encerrada com comprovante de entrega (FR-003).

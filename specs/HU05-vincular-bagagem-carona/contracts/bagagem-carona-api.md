@@ -23,7 +23,7 @@ Vincula uma bagagem carona (a partir de um BDO já capturado) a uma entrega prin
 
 **Erros**:
 - `404 Not Found` — `entregaId` ou `bdoId` inexistente (ou pertencente a outro tenant — nunca revelado como "outro tenant", apenas como não encontrado).
-- `409 Conflict` — entrega principal já encerrada com comprovante (FR-002), ou `bdoId` já vinculado a outra bagagem carona (FR-003).
+- `409 Conflict` — entrega principal já encerrada com comprovante (FR-002), `bdoId` já vinculado a outra bagagem carona (FR-003), ou `bdoId` que já tem entrega própria (ou é o BDO da própria entrega principal) — senão seria entregue duas vezes.
 
 ## `DELETE /api/v1/entregas/{entregaId}/bagagens-carona/{bagagemCaronaId}`
 
