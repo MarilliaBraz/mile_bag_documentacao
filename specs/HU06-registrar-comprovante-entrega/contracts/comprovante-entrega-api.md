@@ -25,6 +25,8 @@ Registra o comprovante de entrega (POD) e encerra a entrega com sucesso.
 }
 ```
 
+**Response 200 OK** — reenvio com o mesmo `idLocal` (sincronização offline repetida): devolve o registro que já existe, no mesmo formato, **sem criar outro** (o 201 vale só para o registro novo).
+
 **Erros**:
 - `422 Unprocessable Entity` — algum campo obrigatório ausente (FR-002).
 - `409 Conflict` — a entrega já possui um comprovante registrado (FR-004).

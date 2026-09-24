@@ -10,7 +10,7 @@ Atribui ao motorista autenticado a responsabilidade pela entrega referente ao BD
 - **Response 201**: Entrega criada/atualizada com `motoristaResponsavel` preenchido e `status = ATRIBUIDA`.
 - **Erros**:
   - `404` — BDO não encontrado, não confirmado, ou não pertence ao tenant do usuário autenticado.
-  - `409` — entrega já possui um motorista responsável (Edge Case de dupla atribuição).
+  - `409` — entrega já possui um motorista responsável (Edge Case de dupla atribuição), ou o BDO já está vinculado como bagagem carona de outra entrega (HU05). `GET /bdos-disponiveis` também não lista BDOs vinculados como carona.
 
 ## `GET /api/v1/entregas?motorista=me&status=EM_ANDAMENTO`
 
