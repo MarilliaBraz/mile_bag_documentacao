@@ -44,7 +44,9 @@ Durante o estado "em execução", o motorista pode registrar dois marcos de prog
 
 **Descrição:** Uma ocorrência é um evento padronizado (de um catálogo configurável por tenant) registrado quando uma entrega não se concretiza. Toda ocorrência está associada a uma entrega e provoca a reabertura do BDO correspondente.
 
-**Origem:** Seções 2.4 e 3.6 (RF07).
+Cada motivo do catálogo tem um **tipo**: não entrega (padrão) ou **reagendamento** (RF22). Uma ocorrência de motivo do tipo reagendamento carrega obrigatoriamente uma janela combinada com o passageiro (início e fim, fim posterior ao início); ocorrências dos demais motivos não carregam janela. A entrega guarda a janela vigente da ocorrência mais recente — uma nova ocorrência sem reagendamento a descarta; a janela é mantida quando a entrega é autoatribuída de novo, para orientar quem a assumiu. A ocorrência continua imutável (o histórico de janelas fica nas ocorrências).
+
+**Origem:** Seções 2.4 e 3.6 (RF07). Tipo de motivo e janela de reagendamento acrescentados em 2026-10-22 (RF22).
 
 ## RD08 — Praça de pedágio
 
@@ -90,6 +92,12 @@ Durante o estado "em execução", o motorista pode registrar dois marcos de prog
 
 ## RD15 — Painel de entregas do dia
 
-**Descrição:** O painel de entregas do dia é uma visão agregada com duas listas, nenhuma delas constituindo uma entidade própria despachada pelo backoffice: (a) BDOs recebidos (RF01/RF21) ainda sem motorista responsável, disponíveis para autoatribuição (RF02); e (b) entregas já autoatribuídas ao motorista (RD05) e ainda não encerradas. Reúne também as bagagens carona vinculadas (RD03) às entregas principais listadas em (b). Exibe um contador de quantas entregas restam pendentes de baixa, referente à lista (b). A ordem de exibição em ambas as listas é a de chegada/captura do BDO — o sistema não calcula nem sugere automaticamente uma sequência ótima de atribuição ou de execução, o que constituiria roteirização automática de múltiplas paradas, excluída pela RN12.
+**Descrição:** O painel de entregas do dia é uma visão agregada com duas listas, nenhuma delas constituindo uma entidade própria despachada pelo backoffice: (a) BDOs recebidos (RF01/RF21) ainda sem motorista responsável, disponíveis para autoatribuição (RF02) — incluindo entregas reabertas por ocorrência (RN05), com a janela de reagendamento quando houver (RF22) —; e (b) entregas já autoatribuídas ao motorista (RD05) e ainda não encerradas. Reúne também as bagagens carona vinculadas (RD03) às entregas principais listadas em (b). Exibe um contador de quantas entregas restam pendentes de baixa, referente à lista (b). A ordem de exibição em ambas as listas é a de chegada/captura do BDO — o sistema não calcula nem sugere automaticamente uma sequência ótima de atribuição ou de execução, o que constituiria roteirização automática de múltiplas paradas, excluída pela RN12.
 
 **Origem:** Definida em sessão de trabalho de 2026-09-09, a partir da comparação com o fluxograma do ATIVMOB (`evidencias/analise-fluxograma-ativmob.md`) e da oportunidade já registrada em `evidencias/analise-oportunidades.md` §2.3. Lista (a) acrescentada na mesma sessão, quando RF21 (recebimento automático de BDO por e-mail) passou a existir — sem essa lista, um BDO recebido automaticamente não teria como ser descoberto pelo motorista para autoatribuição.
+
+## RD16 — Alerta de emergência
+
+**Descrição:** Um alerta de emergência é um registro do tenant, acionado por um motorista (RF23), composto por: motorista, entrega em andamento no momento (quando houver), coordenadas (opcionais — o alerta nunca deixa de ser registrado por falta de GPS), data e hora do acionamento e situação — `ABERTO`, `CANCELADO` (pelo próprio motorista, acionado por engano) ou `ATENDIDO` (pelo administrador do tenant, com observação opcional, data/hora e autoria). Um alerta nunca é apagado; só muda de situação uma vez, a partir de `ABERTO`. Um motorista tem no máximo um alerta `ABERTO` por vez: acionar de novo devolve o mesmo alerta, em vez de criar outro.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-22 (RF23).
