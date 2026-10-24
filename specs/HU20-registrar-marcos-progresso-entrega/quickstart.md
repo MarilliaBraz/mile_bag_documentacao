@@ -11,7 +11,7 @@
 1. Chamar `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` com `tipo: "a_caminho"` e confirmar `201`.
 2. Consultar o trajeto (`GET /api/v1/entregas/{entregaId}/viagem`, contrato de HU04) e confirmar que o novo `CheckpointGps` aparece na lista.
 3. Repetir o passo 1 com `tipo: "chegada"` e confirmar `201`, sem exigir que "a_caminho" tenha sido registrado antes (Edge Case).
-4. Chamar `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` com `tipo: "a_caminho"` uma segunda vez e confirmar que um novo registro é criado (sem deduplicação, Edge Case).
+4. Chamar `POST /api/v1/entregas/{entregaId}/viagem/checkpoints` com `tipo: "a_caminho"` uma segunda vez e confirmar que um novo registro é criado e que **nenhuma** nova notificação foi enviada ao passageiro (Edge Case, revisado em 2026-10-24).
 5. Sem registrar nenhum marco numa segunda entrega de teste, chamar diretamente o encerramento com comprovante (HU06) e confirmar que funciona normalmente (Acceptance Scenario 4).
 6. Consultar `GET /api/v1/motorista/painel-entregas` (contrato de HU19) e confirmar que `marcoMaisRecente` da primeira entrega reflete o último marco registrado (`chegada`, do passo 3/4).
 
