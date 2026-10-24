@@ -1,7 +1,7 @@
 # Análise de Oportunidades — Pesquisas de Campo (Set/2026)
 
 **Fontes analisadas:**
-- `diagnostico-operacional-pack-and-go.md` (1 resposta, sócio da Pack & Go)
+- Diagnóstico operacional com uma transportadora parceira (1 resposta, sócio da empresa). Retirado do repositório por confidencialidade; as conclusões abaixo seguem valendo.
 - `pesquisa-entregadores.md` (3 respostas, motoristas)
 - `reclame-aqui-pack-and-go.md` (5 reclamações públicas)
 
