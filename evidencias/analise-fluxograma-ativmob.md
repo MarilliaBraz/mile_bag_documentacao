@@ -2,7 +2,7 @@
 
 **Fontes analisadas:**
 - `evidencias/imagens/ativmob-fluxograma-1. Ciclo do roteiro.drawio.png` — "ATIVMOB — ciclo do roteiro do motorista" (visão geral do ciclo).
-- `evidencias/imagens/Tela preencher.jpeg` — print real da tela "Preencher" do ATIVMOB (o detalhe de página 2 citado no fluxograma), entrega real (dados do BDO e do passageiro omitidos).
+- Print real da tela "Preencher" do ATIVMOB (o detalhe de página 2 citado no fluxograma), de uma entrega real. Retirado do repositório por conter dados pessoais do passageiro; a análise abaixo descreve o que ele mostrava.
 
 **Confrontado com:** `HUs/motorista/` (HU01–HU08, HU17, HU18, HU19) e `requisitos/01-05` já existentes.
 
@@ -52,7 +52,7 @@ RF03/RI03 cobrem o **cálculo** da rota (distância, tempo, pedágio, alternativ
 ### 3.3 Confirmação de sincronização por comprovante, não só indicador geral — ✅ decidido em 2026-09-09
 O passo "Fora do sistema: reenvio das fotos por WhatsApp ao grupo Monitoramentos" é evidência de que, no ATIVMOB, o motorista não confia que o comprovante realmente chegou ao back-office — daí o reforço manual. RI05 já previa indicação de operação offline e pendência de sincronização, mas de forma geral. **Decisão:** reforçado RI05 e adicionado critério de aceite em HU08 — cada comprovante, ocorrência ou marco de progresso (RF19) agora deve ter um indicador de status individual ("sincronizado com sucesso" / "pendente" / "falhou"), não só um contador agregado — para que o motorista tenha certeza, item a item, de que não precisa de um canal paralelo.
 
-### 3.4 Tela "Preencher" real (`Tela preencher.jpeg`) — dois checkpoints intermediários que o fluxograma omitiu — ✅ decidido em 2026-09-09
+### 3.4 Tela "Preencher" real (print retirado do repositório) — dois checkpoints intermediários que o fluxograma omitiu — ✅ decidido em 2026-09-09
 O print mostra que a tela "Preencher" do ATIVMOB não pula direto de "chegou ao endereço" para o desfecho final. Ela lista, em sequência, **sete opções na mesma tela**:
 
 1. **Estou a caminho** (ícone de relógio) — ping de que o motorista partiu em direção ao endereço.
