@@ -27,6 +27,7 @@ Como usuário (motorista, administrador de uma empresa ou administrador da plata
 - **FR-001**: `POST /api/v1/auth/login` é público e devolve `{ token, papel }` (contrato em `contracts/autenticacao-api.md`).
 - **FR-002**: O administrador da plataforma (sem tenant) vive em `usuario_plataforma` (sem RLS); os demais em `usuario` (por tenant, RLS). O login procura primeiro na plataforma e depois em cada tenant.
 - **FR-003**: Senhas só existem como hash BCrypt.
+- **FR-003a**: Token ausente, inválido, expirado ou de sessão revogada recebe **401** `sessao-expirada`; usuário autenticado sem o papel exigido recebe **403** `acesso-negado` (ambos em `application/problem+json`). No app, token vencido leva ao login com o aviso "Sua sessão expirou", e um 401 `sessao-expirada` no meio do uso abre o diálogo "Entrar de novo"; depois de entrar, o usuário volta à tela onde estava.
 - **FR-004**: Contas padrão de **desenvolvimento** (`admin` — plataforma; `empresa` — administrador da empresa `dev`; `motorista`; todas com senha `12345678`) só são criadas com `milebag.dev.seed-usuarios=true` (ligado só em `application-dev.yml`) **e** se o segredo do JWT for o de desenvolvimento.
 
 ## Notas / limites conhecidos
