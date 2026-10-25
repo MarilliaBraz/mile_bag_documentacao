@@ -44,6 +44,7 @@ Como administrador do tenant, quero gerar o fechamento periódico de pagamento d
 - **FR-002**: O sistema MUST calcular, para o mesmo período, o valor de reembolso de pedágio devido a cada motorista, com base nos valores de pedágio consolidados no trajeto de cada entrega.
 - **FR-003**: O sistema MUST apresentar o valor de pagamento de entregas e o valor de reembolso de pedágios como totais separados, nunca somados em uma única linha.
 - **FR-004**: O sistema MUST considerar, no fechamento de um período, apenas entregas encerradas com comprovante dentro desse período.
+- **FR-004a**: Além das entregas concluídas, o fechamento MUST incluir a viagem de cada tentativa sem sucesso (encerrada por ocorrência, HU07) dentro do período, paga ao motorista que dirigiu, com a mesma regra de tarifa e pedágio, identificada como "tentativa sem sucesso" (decisão de 2026-10-24).
 - **FR-005**: O sistema MUST impedir a geração de mais de um fechamento para o mesmo tenant e o mesmo período.
 - **FR-006**: O sistema MUST sinalizar, sem bloquear a geração do restante do fechamento, qualquer entrega do período para a qual não exista tarifa ou valor de pedágio aplicável.
 - **FR-007**: O sistema MUST gerar o fechamento sem qualquer intervenção manual de ajuste de valores por parte do administrador.

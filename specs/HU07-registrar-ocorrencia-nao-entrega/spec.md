@@ -39,6 +39,7 @@ O motorista chega ao endereço do passageiro, mas não consegue concluir a entre
 
 - **FR-001**: O sistema MUST permitir que o motorista registre uma ocorrência para uma entrega em andamento, selecionando um motivo a partir do catálogo padronizado configurado pelo tenant.
 - **FR-002**: O sistema MUST reabrir automaticamente o BDO correspondente ao registrar uma ocorrência.
+- **FR-002a**: Ao registrar a ocorrência, o sistema MUST encerrar a viagem da tentativa em andamento (com o último cálculo de rota, sem exigir justificativa de divergência) e vinculá-la à ocorrência. A nova tentativa começa uma viagem nova; a viagem da tentativa sem sucesso fica no histórico, em nome de quem dirigiu, e é paga a ele no fechamento (decisão de 2026-10-24, ver HU12 FR-004a).
 - **FR-003**: O sistema MUST impedir o registro de uma ocorrência para uma entrega já encerrada com comprovante de entrega.
 - **FR-004**: O sistema MUST preservar o histórico de todas as ocorrências e tentativas anteriores de uma entrega, sem sobrescrevê-las quando uma nova tentativa é iniciada.
 - **FR-005**: O sistema MUST permitir o registro de ocorrência mesmo sem conexão com a internet, preservando os dados localmente até a sincronização (ver HU08).
