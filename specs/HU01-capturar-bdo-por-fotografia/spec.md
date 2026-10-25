@@ -32,6 +32,7 @@ Como motorista, eu quero fotografar o BDO recebido da companhia aérea quando el
 
 - O que acontece quando o OCR não consegue extrair um ou mais campos obrigatórios? O motorista deve poder preencher manualmente os campos faltantes na própria tela de conferência antes de confirmar.
 - O que acontece quando a foto está ilegível (desfocada, mal enquadrada)? O sistema deve permitir refazer a foto antes de prosseguir para a extração.
+- O que acontece quando o motorista desiste da conferência ou percebe que fotografou o documento errado? Ele descarta a captura (FR-005a) e fotografa de novo; nada fica salvo. Capturas pendentes abandonadas sem descarte não são apagadas automaticamente, porque as capturas offline (HU08) também ficam pendentes até a conferência.
 - O que acontece quando o motorista fotografa um BDO já capturado anteriormente (duplicidade)? O sistema deve sinalizar a possível duplicidade ao motorista antes de confirmar um novo registro — inclusive quando o BDO já existente foi recebido automaticamente por e-mail (RF21) e não por fotografia.
 - O que acontece sem conexão com a internet? A captura e a tela de conferência devem funcionar normalmente, com o registro pendente de sincronização (tratado em HU08).
 
@@ -44,6 +45,7 @@ Como motorista, eu quero fotografar o BDO recebido da companhia aérea quando el
 - **FR-003**: O sistema MUST apresentar uma tela de conferência com os valores extraídos antes de qualquer gravação definitiva do registro.
 - **FR-004**: O sistema MUST permitir a correção manual de qualquer campo extraído automaticamente, na tela de conferência.
 - **FR-005**: O sistema MUST impedir a gravação do registro sem confirmação explícita do motorista na tela de conferência.
+- **FR-005a**: Enquanto a conferência não for confirmada, o BDO fica com status de conferência pendente, não aparece para entrega nem conta no volume mensal do plano (HU16). O motorista MUST poder descartar essa captura na tela de conferência ("Descartar e fotografar de novo"), o que apaga o registro pendente e a imagem enviada. BDO já confirmado ou recebido por e-mail não pode ser descartado por esta via.
 - **FR-006**: O sistema MUST anexar a imagem original da fotografia ao registro do BDO, preservada como prova documental.
 - **FR-007**: O sistema MUST sinalizar ao motorista uma possível duplicidade quando o BDO fotografado já corresponder a um registro existente, inclusive um recebido automaticamente por e-mail (RF21).
 - **FR-008**: O sistema MUST registrar o BDO criado por esta via com `origem = FOTO_MANUAL`, distinguindo-o dos BDOs recebidos automaticamente por e-mail (RF21, `origem = EMAIL_AUTOMATICO`, ver `../HU02-autoatribuir-entrega/spec.md`).
