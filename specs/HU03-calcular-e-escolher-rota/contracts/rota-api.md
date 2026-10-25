@@ -9,7 +9,7 @@
 Calcula as alternativas de rota entre a posição atual do motorista (ou a base, se a viagem ainda não começou) e o endereço de entrega do BDO associado. Pode ser chamado quantas vezes forem necessárias, inclusive com a viagem já em execução (recálculo por desvio).
 
 - **Request**: opcionalmente, coordenadas de destino ajustadas manualmente (quando a geocodificação automática falhou).
-- **Response 200**: lista de alternativas de rota (distância, tempo estimado, trechos com pedágio).
+- **Response 200**: lista de alternativas de rota (distância, tempo estimado, trechos com pedágio) e `motorRotasDisponivel`. Lista vazia com `motorRotasDisponivel = true` significa que o motor de rotas respondeu mas não achou caminho; com `motorRotasDisponivel = false`, que o motor está fora do ar (falha de conexão ou erro 5xx). Nos dois casos a resposta continua 200, e o motorista pode traçar rota própria.
 - **Erros**:
   - `404` — entrega não encontrada, não pertence ao tenant, ou ainda não autoatribuída.
   - `422` — endereço não pôde ser geocodificado e nenhuma coordenada manual foi informada.
