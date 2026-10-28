@@ -107,3 +107,9 @@ Cada motivo do catálogo tem um **tipo**: não entrega (padrão) ou **reagendame
 **Descrição:** O link de acompanhamento é um registro do tenant ligado a uma tentativa de entrega (o trajeto iniciado, RD04), identificado por um código aleatório não sequencial e impossível de adivinhar, que é a única credencial da página pública. Cada tentativa tem no máximo um link, criado ao iniciar a viagem; uma nova tentativa (entrega reaberta e iniciada de novo, RN05) gera um link novo, e o anterior passa a mostrar o resultado da tentativa a que pertencia. A tentativa guarda a **posição atual** do motorista (coordenadas e data/hora da leitura), substituída a cada envio do aplicativo (RN16).
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF24).
+
+## RD18 — Inscrição de notificação do aparelho
+
+**Descrição:** Uma inscrição de notificação é um registro do tenant que liga uma conta de motorista a um aparelho (navegador) que aceitou receber notificações, composta pelo endereço de entrega fornecido pelo serviço de push do navegador e pelas chaves públicas de criptografia da inscrição. Uma conta pode ter várias inscrições (vários aparelhos); o mesmo aparelho tem no máximo uma inscrição por tenant, passada para a conta que se inscreveu por último. A inscrição é removida quando o motorista desativa as notificações no aparelho, ao sair da conta, ou quando o serviço de push informa que ela não existe mais.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF25).
