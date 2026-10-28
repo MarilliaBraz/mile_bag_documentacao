@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-28
 
-**Status**: Especificada
+**Status**: Implementada
 
 **Origem**: sessão de trabalho de 2026-10-28, a pedido da administração/product owner. Primeira de quatro HUs do cadastro de bagagens encontradas (HU33 companhias e funcionários; HU34 bagagem com etiqueta; HU35 bagagem sem etiqueta; HU36 consulta, ficha e exportação). HU em `../../HUs/administrador-plataforma/HU33-cadastrar-companhias-aereas.md`. Requisitos: RF26, RD19.
 
