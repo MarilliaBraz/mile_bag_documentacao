@@ -113,3 +113,9 @@ Cada motivo do catálogo tem um **tipo**: não entrega (padrão) ou **reagendame
 **Descrição:** Uma inscrição de notificação é um registro do tenant que liga uma conta de motorista a um aparelho (navegador) que aceitou receber notificações, composta pelo endereço de entrega fornecido pelo serviço de push do navegador e pelas chaves públicas de criptografia da inscrição. Uma conta pode ter várias inscrições (vários aparelhos); o mesmo aparelho tem no máximo uma inscrição por tenant, passada para a conta que se inscreveu por último. A inscrição é removida quando o motorista desativa as notificações no aparelho, ao sair da conta, ou quando o serviço de push informa que ela não existe mais.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF25).
+
+## RD19 — Companhia aérea
+
+**Descrição:** Uma companhia aérea é um tenant de outro tipo: além das empresas de entrega (`EMPRESA_ENTREGA`, RD01), um tenant pode ser `COMPANHIA_AEREA`, com o código IATA da companhia (duas letras, único entre as companhias). Os dados de uma companhia ficam isolados das demais e das empresas de entrega (RNF01), exceto onde uma regra expressamente abrir a consulta (busca nacional por etiqueta, RF29). Uma companhia aérea tem dois perfis próprios: **administrador da companhia**, que cadastra os funcionários, e **funcionário da companhia**, que registra as bagagens encontradas. Os perfis das empresas de entrega (administrador do tenant, motorista) não existem numa companhia aérea, e vice-versa.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF26).
