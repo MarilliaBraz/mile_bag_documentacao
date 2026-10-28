@@ -119,3 +119,9 @@ Cada motivo do catálogo tem um **tipo**: não entrega (padrão) ou **reagendame
 **Descrição:** Uma companhia aérea é um tenant de outro tipo: além das empresas de entrega (`EMPRESA_ENTREGA`, RD01), um tenant pode ser `COMPANHIA_AEREA`, com o código IATA da companhia (duas letras, único entre as companhias). Os dados de uma companhia ficam isolados das demais e das empresas de entrega (RNF01), exceto onde uma regra expressamente abrir a consulta (busca nacional por etiqueta, RF29). Uma companhia aérea tem dois perfis próprios: **administrador da companhia**, que cadastra os funcionários, e **funcionário da companhia**, que registra as bagagens encontradas. Os perfis das empresas de entrega (administrador do tenant, motorista) não existem numa companhia aérea, e vice-versa.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF26).
+
+## RD20 — Bagagem encontrada
+
+**Descrição:** Uma bagagem encontrada é um registro da companhia aérea (RD19), feito por um funcionário a partir de uma fotografia, composto por: tipo (com etiqueta, RF27; sem etiqueta, RF28), fotografia, dados da etiqueta (número, companhia, destino, voo, nome do passageiro — os lidos e os conferidos), localização (coordenadas e se vieram da foto ou do aparelho), aeroporto brasileiro do registro (o mais próximo da localização, ou o escolhido pelo funcionário), distância até ele, autor e data e hora. Situação: `RASCUNHO` (lido, aguardando conferência — pode ser descartado) ou `REGISTRADA` (conferida; não é apagada). O número da etiqueta é o de 10 dígitos do código de barras ou a placa de 2 posições da companhia e 6 dígitos impressa na etiqueta.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF27).
