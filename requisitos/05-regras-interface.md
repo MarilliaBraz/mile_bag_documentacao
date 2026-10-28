@@ -109,3 +109,9 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 **Descrição:** Toda tela da aplicação do motorista deve oferecer o acesso ao alerta de emergência (RF23) no cabeçalho, com no máximo dois toques até o envio (abrir → confirmar) e, na mesma tela, a ligação direta para o 190. Sem conexão, a tela informa que o alerta não pode ser enviado e destaca a ligação para o 190. Depois de enviado, a tela confirma a data e hora do envio e oferece "Cancelar alerta (acionei por engano)". No back-office do administrador do tenant, alertas em aberto aparecem em destaque em todas as telas até serem marcados como atendidos.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-22 (RF23).
+
+## RI19 — Página pública "Acompanhe sua bagagem"
+
+**Descrição:** A página aberta pelo link de acompanhamento (RF24) não exige login e deve funcionar bem no celular. Mostra o nome da empresa (identidade visual do tenant, RF15, quando houver), o número do BDO, a etapa da entrega (viagem iniciada, a caminho, motorista no endereço — RD05), um mapa com a posição atual do motorista e o destino, e a hora da última atualização da posição, atualizando-se sozinha em intervalos curtos. Sem posição recente, avisa há quanto tempo o motorista não atualiza a posição, sem esconder o mapa. Encerrada a tentativa, mostra só "Entregue" ou "Não foi possível entregar nesta tentativa" (com a janela de reagendamento, quando houver — RF22). Link inexistente mostra "Link de acompanhamento inválido". A página exibe a atribuição do OpenStreetMap (RNF09) e nunca mostra o nome completo, telefone ou e-mail do motorista.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF24, RN16).
