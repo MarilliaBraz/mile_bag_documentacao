@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-28
 
-**Status**: Especificada
+**Status**: Implementada
 
 **Origem**: sessão de trabalho de 2026-10-28, a pedido da administração/product owner. HU em `../../HUs/motorista/HU32-aviso-bdo-novo.md`. Requisitos: RF25, RD18, RI20.
 
