@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-28
 
-**Status**: Especificada
+**Status**: Implementada
 
 **Origem**: sessão de trabalho de 2026-10-28, a pedido da administração/product owner. HU em `../../HUs/motorista/HU31-acompanhar-bagagem.md`. Requisitos: RF24, RN16, RD17, RI19.
 
@@ -41,7 +41,8 @@
 ### Edge Cases
 
 - Dois motoristas não compartilham tentativa: a posição recebida só atualiza a tentativa em andamento **do próprio motorista**.
-- Coordenadas fora do globo → **400**; o app não envia leituras com precisão pior que 500 m.
+- Coordenadas fora do globo → **400**.
+- O app só aceita do navegador uma leitura de GPS com menos de 15 s; senão o passageiro veria o motorista parado.
 - O link não expõe outros dados do tenant: a resposta pública é montada só a partir da tentativa do código (RNF01).
 - A página nunca mostra telefone, e-mail ou nome do motorista.
 
@@ -49,7 +50,7 @@
 
 - **FR-001**: V38 — tabela `link_acompanhamento` (código aleatório como chave, `tenant_id`, `trajeto_id` único, `entrega_id`, `criado_em`), **sem RLS**, como `convite_administrador` (HU15): a rota pública não tem tenant no JWT; o código só serve para descobrir o tenant e a tentativa, e a leitura dos demais dados segue com RLS sob o `TenantContext` desse tenant.
 - **FR-002**: V38 — colunas `posicao_latitude`, `posicao_longitude` e `posicao_registrada_em` em `trajeto` (RD17), com `CHECK` de coordenadas; zeradas ao encerrar a tentativa.
-- **FR-003**: `ViagemService.iniciar` cria o link antes de disparar o aviso `VIAGEM_INICIADA`; `MensagemService` acrescenta o link ao texto desse evento; `NotificadorAcompanhamento` avisa os administradores por e-mail (mesmo padrão de `NotificadorEmergencia`, HU30).
+- **FR-003**: `ViagemService.iniciarViagem` cria o link (`AcompanhamentoViagem`) antes de disparar o aviso `VIAGEM_INICIADA`; `MensagemService` acrescenta o link ao texto desse evento; `AcompanhamentoViagem` avisa os administradores por e-mail (mesmo padrão de `NotificadorEmergencia`, HU30).
 - **FR-004**: `POST /api/v1/motorista/posicao` (motorista) e `GET /api/v1/acompanhamento/{codigo}` (público) — contrato em `contracts/acompanhamento-api.md`; perfis em `SecurityConfig`.
 - **FR-005**: app — hook compartilhado de envio da posição no layout do motorista (`TelaMotorista`), ativo só com viagem em andamento e app visível (`useIntervaloEmPrimeiroPlano`); feature pública `features/acompanhamento` com a rota `/acompanhar/:codigo`, textos nos três idiomas.
 
