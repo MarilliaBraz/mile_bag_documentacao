@@ -24,7 +24,8 @@ HUs/
 │   ├── HU21-ligar-diretamente-passageiro.md
 │   ├── HU28-sinalizar-dados-incompletos-bdo.md
 │   ├── HU29-reagendar-entrega.md
-│   └── HU30-acionar-alerta-emergencia.md
+│   ├── HU30-acionar-alerta-emergencia.md
+│   └── HU31-acompanhar-bagagem.md
 ├── administrador-tenant/
 │   ├── HU09-configurar-tabelas-tarifa.md
 │   ├── HU10-cadastrar-pracas-pedagio.md
@@ -75,3 +76,4 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU28 | Ver quando o BDO está com endereço ou telefone incompleto | Motorista | RN15, RI16 | `motorista/HU28-sinalizar-dados-incompletos-bdo.md` |
 | HU29 | Reagendar a entrega com o passageiro | Motorista | RF22, RD07, RI17 | `motorista/HU29-reagendar-entrega.md` |
 | HU30 | Acionar alerta de emergência | Motorista / Administrador do tenant | RF23, RD16, RI18 | `motorista/HU30-acionar-alerta-emergencia.md` |
+| HU31 | Acompanhar a bagagem em tempo real | Passageiro / Motorista / Administrador do tenant | RF24, RN16, RD17, RI19 | `motorista/HU31-acompanhar-bagagem.md` |
