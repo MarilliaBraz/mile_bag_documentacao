@@ -161,3 +161,9 @@
 **Descrição:** O funcionário da companhia aérea (RF26) deve poder fotografar a etiqueta de bagagem (o "bag tag" IATA) de uma bagagem encontrada. O sistema lê os dados da etiqueta — primeiro pelo código de barras e, se não conseguir, pelo texto impresso — e apresenta para conferência: número da etiqueta, companhia, aeroporto de destino, voo e nome do passageiro, quando constarem. A localização do registro é a gravada na própria foto (metadados de GPS), quando houver, ou a do aparelho no momento do envio; o sistema indica o aeroporto brasileiro mais próximo, que o funcionário pode trocar. O registro só passa a valer depois da conferência, com número da etiqueta e aeroporto obrigatórios; um registro não conferido pode ser descartado.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28, a pedido da administração/product owner (RF26): substitui a troca de fotos de etiquetas em grupos de WhatsApp. A leitura usa somente bibliotecas sem custo de licença (RNF08): ZXing para o código de barras e o Tesseract já usado no BDO (RF01) para o texto.
+
+## RF28 — Registrar bagagem encontrada sem etiqueta
+
+**Descrição:** O funcionário da companhia aérea (RF26) deve poder registrar uma bagagem encontrada sem etiqueta a partir de uma fotografia dela. O sistema sugere a cor predominante tirada da foto; o funcionário descreve a bagagem com opções predefinidas — tipo, tamanho, cor e sinais particulares —, com marca e observações opcionais. A localização e o aeroporto seguem o RF27. Ao registrar, o sistema gera o código de bagagem sem identificação (RD21), com QR code, numa etiqueta para imprimir e colar na bagagem. Um registro não conferido pode ser descartado.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28, a pedido da administração/product owner (RF26): a descrição é por formulário guiado, sem serviço pago de reconhecimento de imagem (RNF08); a cor é extraída da própria foto, sem custo.
