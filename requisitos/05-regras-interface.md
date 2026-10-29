@@ -127,3 +127,9 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 **Descrição:** No celular, o funcionário abre "Registrar bagagem com etiqueta", fotografa a etiqueta com a câmera e, enquanto a foto é lida, o aparelho informa a posição. A tela de conferência mostra a foto, os campos lidos para corrigir (com o aviso dos que não foram lidos), de onde veio a localização (foto, aparelho ou nenhuma) e o aeroporto sugerido com a distância, com a opção de escolher outro; sem localização, o aeroporto é escolhido na lista. "Registrar" exige número da etiqueta e aeroporto; "Descartar" apaga o rascunho. O início do funcionário lista os registros recentes da companhia e os rascunhos dele por conferir.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF27).
+
+## RI22 — Registro da bagagem sem etiqueta pelo celular
+
+**Descrição:** No início do funcionário, "Registrar bagagem sem etiqueta" abre a câmera; enviada a foto, a tela mostra a foto e um formulário de toques: tipo e sinais particulares em botões grandes com ícone, tamanho em três opções (P, M, G, com a medida de referência), cor em amostras coloridas com a sugerida pela foto já marcada e identificada como "sugerida pela foto", marca e observações em campos de texto, e o aeroporto como no RI21. "Registrar" exige tipo, tamanho, cor e aeroporto. Registrada, abre a etiqueta para imprimir: QR code, código SID em letras grandes, aeroporto, data, tipo, tamanho e cor, com o botão "Imprimir" (a impressão mostra só a etiqueta). Nos registros recentes, a bagagem sem etiqueta aparece pelo código SID com tipo e cor, e abre a etiqueta de novo.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF28).

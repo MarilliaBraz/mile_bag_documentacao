@@ -122,6 +122,12 @@ Cada motivo do catálogo tem um **tipo**: não entrega (padrão) ou **reagendame
 
 ## RD20 — Bagagem encontrada
 
-**Descrição:** Uma bagagem encontrada é um registro da companhia aérea (RD19), feito por um funcionário a partir de uma fotografia, composto por: tipo (com etiqueta, RF27; sem etiqueta, RF28), fotografia, dados da etiqueta (número, companhia, destino, voo, nome do passageiro — os lidos e os conferidos), localização (coordenadas e se vieram da foto ou do aparelho), aeroporto brasileiro do registro (o mais próximo da localização, ou o escolhido pelo funcionário), distância até ele, autor e data e hora. Situação: `RASCUNHO` (lido, aguardando conferência — pode ser descartado) ou `REGISTRADA` (conferida; não é apagada). O número da etiqueta é o de 10 dígitos do código de barras ou a placa de 2 posições da companhia e 6 dígitos impressa na etiqueta.
+**Descrição:** Uma bagagem encontrada é um registro da companhia aérea (RD19), feito por um funcionário a partir de uma fotografia, composto por: tipo (com etiqueta, RF27; sem etiqueta, RF28), fotografia, dados da etiqueta (número, companhia, destino, voo, nome do passageiro — os lidos e os conferidos), localização (coordenadas e se vieram da foto ou do aparelho), aeroporto brasileiro do registro (o mais próximo da localização, ou o escolhido pelo funcionário), distância até ele, autor e data e hora. Situação: `RASCUNHO` (lido, aguardando conferência — pode ser descartado) ou `REGISTRADA` (conferida; não é apagada). O número da etiqueta é o de 10 dígitos do código de barras ou a placa de 2 posições da companhia e 6 dígitos impressa na etiqueta. A bagagem sem etiqueta (RF28) tem, no lugar dos dados da etiqueta, a descrição: tipo (`MALA_RIGIDA`, `MALA_TECIDO`, `MOCHILA`, `BOLSA`, `CAIXA`, `INSTRUMENTO`, `CARRINHO_BEBE`, `OUTRO`), tamanho (`P` até 55 cm, `M` até 70 cm, `G` acima), cor (a sugerida pela foto e a conferida), sinais particulares (`FITA`, `ADESIVO`, `CADEADO`, `AVARIA`), marca e observações; registrada, tem o código SID (RD21).
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF27).
+
+## RD21 — Código de bagagem sem identificação (SID)
+
+**Descrição:** Toda bagagem sem etiqueta registrada recebe um código no formato `SID-<aeroporto>-<ano>-<número>` (ex.: `SID-GRU-2026-000123`): o código IATA do aeroporto do registro, o ano do registro (horário de Brasília) e um número de 6 dígitos de uma sequência nacional, única entre todas as companhias — o código nunca se repete no país e não é reaproveitado. O código não muda depois de gerado, mesmo que o registro seja consultado por outra companhia (RF29). O QR code da etiqueta impressa contém apenas o código.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF28).

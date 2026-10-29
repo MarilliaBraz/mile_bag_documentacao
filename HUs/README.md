@@ -84,3 +84,4 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU32 | Ser avisado com som quando chega uma bagagem nova | Motorista | RF25, RD18, RI20 | `motorista/HU32-aviso-bdo-novo.md` |
 | HU33 | Cadastrar companhias aéreas e seus funcionários | Administrador da plataforma / Administrador da companhia aérea | RF26, RD19 | `administrador-plataforma/HU33-cadastrar-companhias-aereas.md` |
 | HU34 | Registrar bagagem encontrada pela foto da etiqueta | Funcionário da companhia aérea | RF27, RD20, RI21 | `companhia-aerea/HU34-registrar-bagagem-com-etiqueta.md` |
+| HU35 | Registrar bagagem encontrada sem etiqueta | Funcionário da companhia aérea | RF28, RD20, RD21, RI22 | `companhia-aerea/HU35-registrar-bagagem-sem-etiqueta.md` |
