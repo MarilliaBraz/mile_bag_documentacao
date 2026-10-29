@@ -34,7 +34,9 @@ HUs/
 │   ├── HU12-gerar-fechamento-quinzenal.md
 │   └── HU13-emitir-relatorios-identidade-visual.md
 ├── companhia-aerea/
-│   └── HU34-registrar-bagagem-com-etiqueta.md
+│   ├── HU34-registrar-bagagem-com-etiqueta.md
+│   ├── HU35-registrar-bagagem-sem-etiqueta.md
+│   └── HU36-consultar-bagagens-encontradas.md
 └── administrador-plataforma/
     ├── HU14-cadastrar-empresa-assinante.md
     ├── HU15-convidar-primeiro-administrador-tenant.md
@@ -85,3 +87,4 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU33 | Cadastrar companhias aéreas e seus funcionários | Administrador da plataforma / Administrador da companhia aérea | RF26, RD19 | `administrador-plataforma/HU33-cadastrar-companhias-aereas.md` |
 | HU34 | Registrar bagagem encontrada pela foto da etiqueta | Funcionário da companhia aérea | RF27, RD20, RI21 | `companhia-aerea/HU34-registrar-bagagem-com-etiqueta.md` |
 | HU35 | Registrar bagagem encontrada sem etiqueta | Funcionário da companhia aérea | RF28, RD20, RD21, RI22 | `companhia-aerea/HU35-registrar-bagagem-sem-etiqueta.md` |
+| HU36 | Consultar bagagens encontradas, emitir a ficha e buscar a etiqueta no país | Administrador / Funcionário da companhia aérea | RF29, RD20, RD21, RD22, RI23 | `companhia-aerea/HU36-consultar-bagagens-encontradas.md` |

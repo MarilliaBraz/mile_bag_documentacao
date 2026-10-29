@@ -131,3 +131,9 @@ Cada motivo do catálogo tem um **tipo**: não entrega (padrão) ou **reagendame
 **Descrição:** Toda bagagem sem etiqueta registrada recebe um código no formato `SID-<aeroporto>-<ano>-<número>` (ex.: `SID-GRU-2026-000123`): o código IATA do aeroporto do registro, o ano do registro (horário de Brasília) e um número de 6 dígitos de uma sequência nacional, única entre todas as companhias — o código nunca se repete no país e não é reaproveitado. O código não muda depois de gerado, mesmo que o registro seja consultado por outra companhia (RF29). O QR code da etiqueta impressa contém apenas o código.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF28).
+
+## RD22 — Busca nacional por etiqueta
+
+**Descrição:** A busca nacional é a única exceção ao isolamento entre companhias aéreas (RD19, RNF01). Qualquer companhia informa um número de etiqueta exato (RD20) e recebe, de cada bagagem com etiqueta **registrada** com aquele número em qualquer companhia: a companhia que registrou (nome e código IATA), o aeroporto, a data e hora do registro e as coordenadas, quando houver. Não recebe a foto, o nome do passageiro, os demais dados da etiqueta, o autor nem a ficha de outra companhia. Rascunhos e bagagens sem etiqueta não aparecem. Só os campos acima ficam fora do isolamento por companhia no banco.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF29).
