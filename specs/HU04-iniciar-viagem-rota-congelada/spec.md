@@ -33,6 +33,7 @@ Como motorista, eu quero iniciar a viagem e poder ajustar a rota sempre que prec
 
 ### Edge Cases
 
+- O que acontece com a viagem quando o motorista registra uma ocorrência (HU07) e a entrega volta para nova tentativa? A viagem daquela tentativa é encerrada e vinculada à ocorrência; a nova tentativa, do mesmo ou de outro motorista, inicia uma viagem nova. Só pode haver uma viagem em andamento por entrega; as encerradas formam o histórico das tentativas.
 - O que acontece se o motorista tentar iniciar a viagem sem ter selecionado uma rota antes? O sistema deve impedir o início da viagem e indicar que uma rota precisa ser selecionada primeiro (HU03).
 - O que acontece se o motorista tentar iniciar a viagem de uma entrega que já tem uma viagem iniciada? O sistema deve impedir um segundo início, mantendo o trajeto já em andamento como o válido.
 - O que acontece se não houver praça de pedágio cadastrada para um trecho identificado na rota? O trajeto deve continuar sendo registrado mesmo assim, sinalizando o trecho sem valor de pedágio cadastrado para tratamento posterior pelo administrador do tenant.
