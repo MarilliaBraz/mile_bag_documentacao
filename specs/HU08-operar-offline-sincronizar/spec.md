@@ -29,6 +29,7 @@ O motorista está em uma rota com conectividade instável ou inexistente. Ele co
 
 ### Edge Cases
 
+- O que acontece com a foto de BDO tirada offline, já que a conferência dos campos (HU01) depende do OCR feito no servidor? Na sincronização ela vira um BDO pendente de conferência, registrado em nome de quem fotografou, e aparece no painel do motorista em "Fotos de BDO para conferir". De lá ele confere e confirma, ou descarta. Até a confirmação o BDO não fica disponível para entrega.
 - O que acontece se o motorista permanecer offline por um período muito longo, acumulando dezenas de registros pendentes? Todos devem ser preservados localmente até a sincronização, sem que o armazenamento local do dispositivo os descarte silenciosamente.
 - O que acontece se a conexão cair no meio do envio de um lote de sincronização? Os itens já confirmados pelo servidor não devem ser reenviados; os itens não confirmados devem ser reenviados na próxima tentativa, sem duplicação.
 - O que acontece se dois eventos offline relacionados à mesma entrega forem criados fora de ordem no dispositivo (ex.: relógio do aparelho incorreto)? A sincronização deve preservar a ordem de criação registrada localmente, não a ordem de chegada ao servidor.
