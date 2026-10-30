@@ -101,3 +101,9 @@ Cada motivo do catálogo tem um **tipo**: não entrega (padrão) ou **reagendame
 **Descrição:** Um alerta de emergência é um registro do tenant, acionado por um motorista (RF23), composto por: motorista, entrega em andamento no momento (quando houver), coordenadas (opcionais — o alerta nunca deixa de ser registrado por falta de GPS), data e hora do acionamento e situação — `ABERTO`, `CANCELADO` (pelo próprio motorista, acionado por engano) ou `ATENDIDO` (pelo administrador do tenant, com observação opcional, data/hora e autoria). Um alerta nunca é apagado; só muda de situação uma vez, a partir de `ABERTO`. Um motorista tem no máximo um alerta `ABERTO` por vez: acionar de novo devolve o mesmo alerta, em vez de criar outro.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-22 (RF23).
+
+## RD17 — Link de acompanhamento da entrega
+
+**Descrição:** O link de acompanhamento é um registro do tenant ligado a uma tentativa de entrega (o trajeto iniciado, RD04), identificado por um código aleatório não sequencial e impossível de adivinhar, que é a única credencial da página pública. Cada tentativa tem no máximo um link, criado ao iniciar a viagem; uma nova tentativa (entrega reaberta e iniciada de novo, RN05) gera um link novo, e o anterior passa a mostrar o resultado da tentativa a que pertencia. A tentativa guarda a **posição atual** do motorista (coordenadas e data/hora da leitura), substituída a cada envio do aplicativo (RN16).
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF24).
