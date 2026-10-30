@@ -33,6 +33,8 @@ HUs/
 │   ├── HU11-parametrizar-configuracoes-tenant.md
 │   ├── HU12-gerar-fechamento-quinzenal.md
 │   └── HU13-emitir-relatorios-identidade-visual.md
+├── companhia-aerea/
+│   └── HU34-registrar-bagagem-com-etiqueta.md
 └── administrador-plataforma/
     ├── HU14-cadastrar-empresa-assinante.md
     ├── HU15-convidar-primeiro-administrador-tenant.md
@@ -81,3 +83,4 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU31 | Acompanhar a bagagem em tempo real | Passageiro / Motorista / Administrador do tenant | RF24, RN16, RD17, RI19 | `motorista/HU31-acompanhar-bagagem.md` |
 | HU32 | Ser avisado com som quando chega uma bagagem nova | Motorista | RF25, RD18, RI20 | `motorista/HU32-aviso-bdo-novo.md` |
 | HU33 | Cadastrar companhias aéreas e seus funcionários | Administrador da plataforma / Administrador da companhia aérea | RF26, RD19 | `administrador-plataforma/HU33-cadastrar-companhias-aereas.md` |
+| HU34 | Registrar bagagem encontrada pela foto da etiqueta | Funcionário da companhia aérea | RF27, RD20, RI21 | `companhia-aerea/HU34-registrar-bagagem-com-etiqueta.md` |
