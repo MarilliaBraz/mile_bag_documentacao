@@ -40,7 +40,7 @@ Como motorista, eu quero fotografar o BDO recebido da companhia aérea quando el
 ### Functional Requirements
 
 - **FR-001**: O sistema MUST permitir ao motorista capturar uma fotografia do BDO a partir do dispositivo.
-- **FR-002**: O sistema MUST extrair automaticamente os campos do padrão WorldTracer a partir da fotografia capturada.
+- **FR-002**: O sistema MUST extrair automaticamente os campos do padrão WorldTracer a partir da fotografia capturada. Revisado em 2026-10-24: além dos rótulos curtos do WorldTracer (`PAX:`, `ADDR:`, `TAG:`...), MUST reconhecer os rótulos em português dos formulários das companhias (ex.: "Número do BDO", "Nome do passageiro", "Endereço de entrega", "Companhia aérea", "Etiqueta da bagagem"), sem diferenciar maiúsculas, acentos e cedilha. A mesma lista de rótulos vale para o telex recebido por e-mail (HU02).
 - **FR-003**: O sistema MUST apresentar uma tela de conferência com os valores extraídos antes de qualquer gravação definitiva do registro.
 - **FR-004**: O sistema MUST permitir a correção manual de qualquer campo extraído automaticamente, na tela de conferência.
 - **FR-005**: O sistema MUST impedir a gravação do registro sem confirmação explícita do motorista na tela de conferência.
@@ -63,5 +63,5 @@ Como motorista, eu quero fotografar o BDO recebido da companhia aérea quando el
 ## Assumptions
 
 - O dispositivo do motorista possui câmera com qualidade suficiente para permitir a extração automática dos campos.
-- O layout do BDO fotografado segue o padrão de telex do WorldTracer descrito nas evidências do projeto.
+- O layout do BDO fotografado segue o padrão de telex do WorldTracer descrito nas evidências do projeto ou um formulário em português com rótulos no formato "Rótulo: valor", um campo por linha (ver FR-002).
 - A verificação de duplicidade (Edge Case) é feita por correspondência de campos-chave do BDO (ex. número do documento), não por comparação de imagem.
