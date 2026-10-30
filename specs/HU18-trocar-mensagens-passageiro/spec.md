@@ -58,6 +58,7 @@ Como motorista, eu quero enviar e receber mensagens do passageiro por Telegram e
 - **FR-007**: O sistema MUST impedir o envio de mensagem manual quando não houver nenhum canal disponível para aquela entrega.
 - ~~**FR-008**~~: removido nesta revisão — a janela de 24h e os modelos pré-aprovados eram restrição exclusiva da WhatsApp Business API; a API de bots do Telegram não tem equivalente (ver `research.md`, item 4).
 - **FR-009**: O sistema MUST registrar o status de entrega de cada mensagem (enviada, falhou), visível ao motorista, sem bloquear o restante do app quando o envio falhar.
+- **FR-009a**: A falha de envio MUST ser legível em qualquer balão da conversa (indica qual canal não enviou). Quando uma mensagem do motorista não chega por nenhum canal, o motorista MUST poder reenviá-la com um toque ("Enviar de novo"); se chegou por pelo menos um canal, o reenvio não é oferecido, para não duplicar a mensagem ao passageiro.
 - **FR-010**: O sistema MUST usar um único bot do Telegram e um único domínio de e-mail de envio para toda a plataforma — não um bot/domínio por tenant — para não contrariar RN09 (provisionamento de tenant sem implantação dedicada).
 
 ### Key Entities
