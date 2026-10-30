@@ -9,5 +9,5 @@
 - [x] T007 Busca e compartilhamento: título, Open Graph, robots e sitemap
 - [x] T008 Plano de divulgação (`marketing/plano-divulgacao.md`)
 - [x] T009 Validação na homologação
-- [ ] T010 Pull Requests
+- [x] T010 Pull Requests (doc #21, API #22, app #32)
 - [ ] T011 (pendente) Envio real do formulário em produção, com o SMTP de produção configurado
