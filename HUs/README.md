@@ -25,7 +25,8 @@ HUs/
 │   ├── HU28-sinalizar-dados-incompletos-bdo.md
 │   ├── HU29-reagendar-entrega.md
 │   ├── HU30-acionar-alerta-emergencia.md
-│   └── HU31-acompanhar-bagagem.md
+│   ├── HU31-acompanhar-bagagem.md
+│   └── HU32-aviso-bdo-novo.md
 ├── administrador-tenant/
 │   ├── HU09-configurar-tabelas-tarifa.md
 │   ├── HU10-cadastrar-pracas-pedagio.md
@@ -77,3 +78,4 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU29 | Reagendar a entrega com o passageiro | Motorista | RF22, RD07, RI17 | `motorista/HU29-reagendar-entrega.md` |
 | HU30 | Acionar alerta de emergência | Motorista / Administrador do tenant | RF23, RD16, RI18 | `motorista/HU30-acionar-alerta-emergencia.md` |
 | HU31 | Acompanhar a bagagem em tempo real | Passageiro / Motorista / Administrador do tenant | RF24, RN16, RD17, RI19 | `motorista/HU31-acompanhar-bagagem.md` |
+| HU32 | Ser avisado com som quando chega uma bagagem nova | Motorista | RF25, RD18, RI20 | `motorista/HU32-aviso-bdo-novo.md` |

@@ -115,3 +115,9 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 **Descrição:** A página aberta pelo link de acompanhamento (RF24) não exige login e deve funcionar bem no celular. Mostra o nome da empresa (identidade visual do tenant, RF15, quando houver), o número do BDO, a etapa da entrega (viagem iniciada, a caminho, motorista no endereço — RD05), um mapa com a posição atual do motorista e o destino, e a hora da última atualização da posição, atualizando-se sozinha em intervalos curtos. Sem posição recente, avisa há quanto tempo o motorista não atualiza a posição, sem esconder o mapa. Encerrada a tentativa, mostra só "Entregue" ou "Não foi possível entregar nesta tentativa" (com a janela de reagendamento, quando houver — RF22). Link inexistente mostra "Link de acompanhamento inválido". A página exibe a atribuição do OpenStreetMap (RNF09) e nunca mostra o nome completo, telefone ou e-mail do motorista.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF24, RN16).
+
+## RI20 — Aviso de bagagem nova no aplicativo do motorista
+
+**Descrição:** Com o aplicativo do motorista aberto em qualquer tela, um BDO novo recebido por e-mail (RF25) aparece como um aviso destacado no topo, "Nova bagagem para retirar no aeroporto", com o número do BDO e o atalho "Ver" para o painel, acompanhado de um sinal sonoro curto e de vibração; o aviso some ao ser fechado ou ao abrir o painel. Na Conta do motorista há o controle "Avisos de bagagem nova com o aplicativo fechado", que pede a permissão de notificações do aparelho e mostra o estado atual (ativados, desativados, bloqueados no navegador ou indisponíveis neste aparelho), com orientação de como liberar quando bloqueados. Ao tocar na notificação do sistema, o aplicativo abre no painel.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF25).
