@@ -32,7 +32,7 @@ Como motorista, eu quero fotografar o BDO recebido da companhia aérea quando el
 
 - O que acontece quando o OCR não consegue extrair um ou mais campos obrigatórios? O motorista deve poder preencher manualmente os campos faltantes na própria tela de conferência antes de confirmar.
 - O que acontece quando a foto está ilegível (desfocada, mal enquadrada)? O sistema deve permitir refazer a foto antes de prosseguir para a extração.
-- O que acontece quando o motorista desiste da conferência ou percebe que fotografou o documento errado? Ele descarta a captura (FR-005a) e fotografa de novo; nada fica salvo. Capturas pendentes abandonadas sem descarte não são apagadas automaticamente, porque as capturas offline (HU08) também ficam pendentes até a conferência.
+- O que acontece quando o motorista desiste da conferência ou percebe que fotografou o documento errado? Ele descarta a captura (FR-005a) e fotografa de novo; nada fica salvo. Capturas pendentes abandonadas sem descarte não são apagadas automaticamente, porque as capturas offline (HU08) também ficam pendentes até a conferência; o painel lista as capturas pendentes do motorista ("Fotos de BDO para conferir") para ele retomar a conferência.
 - O que acontece quando o motorista fotografa um BDO já capturado anteriormente (duplicidade)? O sistema deve sinalizar a possível duplicidade ao motorista antes de confirmar um novo registro — inclusive quando o BDO já existente foi recebido automaticamente por e-mail (RF21) e não por fotografia.
 - O que acontece sem conexão com a internet? A captura e a tela de conferência devem funcionar normalmente, com o registro pendente de sincronização (tratado em HU08).
 
