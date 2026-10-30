@@ -167,3 +167,9 @@
 **Descrição:** O funcionário da companhia aérea (RF26) deve poder registrar uma bagagem encontrada sem etiqueta a partir de uma fotografia dela. O sistema sugere a cor predominante tirada da foto; o funcionário descreve a bagagem com opções predefinidas — tipo, tamanho, cor e sinais particulares —, com marca e observações opcionais. A localização e o aeroporto seguem o RF27. Ao registrar, o sistema gera o código de bagagem sem identificação (RD21), com QR code, numa etiqueta para imprimir e colar na bagagem. Um registro não conferido pode ser descartado.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28, a pedido da administração/product owner (RF26): a descrição é por formulário guiado, sem serviço pago de reconhecimento de imagem (RNF08); a cor é extraída da própria foto, sem custo.
+
+## RF29 — Consultar bagagens encontradas, ficha, exportação e busca nacional
+
+**Descrição:** O administrador e os funcionários da companhia aérea (RF26) devem poder consultar as bagagens encontradas pela própria companhia (RF27, RF28), com filtros por aeroporto, período, tipo (com ou sem etiqueta), tipo de volume, cor, situação e texto (número da etiqueta, código SID ou nome do passageiro); abrir cada registro; baixar a ficha em PDF de uma bagagem registrada — foto, dados da etiqueta ou descrição, mapa, coordenadas, aeroporto, autor e data e, na bagagem sem etiqueta, o QR code do código SID —; e exportar o resultado da busca em planilha CSV. Devem poder também procurar um número de etiqueta exato em todas as companhias (busca nacional, RD22).
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28, a pedido da administração/product owner (RF26): é a consulta que substitui a procura por fotos em grupos de WhatsApp.
