@@ -30,7 +30,7 @@ O motorista chega ao endereço do passageiro, mas não consegue concluir a entre
 ### Edge Cases
 
 - O que acontece se a entrega for reaberta por ocorrência mais de uma vez? Cada nova ocorrência é registrada e preservada; o histórico completo de tentativas fica visível, e não apenas a mais recente.
-- O que acontece se o catálogo de motivos de ocorrência do tenant não tiver nenhum motivo cadastrado? O motorista não deve conseguir registrar a ocorrência até que o administrador do tenant cadastre ao menos um motivo (ver HU11).
+- O que acontece se o catálogo de motivos de ocorrência do tenant não tiver nenhum motivo ativo? Toda empresa nasce com um catálogo padrão (ver HU11, revisado em 2026-10-24), então isso só acontece se o administrador desativar todos os motivos; nesse caso o motorista não consegue registrar a ocorrência e é orientado a falar com o administrador.
 - O que acontece se dois motoristas diferentes tentarem registrar uma ocorrência para a mesma entrega ao mesmo tempo? Apenas o primeiro registro válido é aceito; o segundo deve ser tratado como uma tentativa após a reabertura, não como uma ocorrência duplicada da mesma tentativa.
 
 ## Requirements *(mandatory)*
@@ -59,5 +59,5 @@ O motorista chega ao endereço do passageiro, mas não consegue concluir a entre
 
 ## Assumptions
 
-- O catálogo de motivos de ocorrência é responsabilidade de configuração de cada tenant (coberta pela HU11); esta HU assume que ao menos um motivo já está cadastrado no tenant em operação.
+- O catálogo de motivos de ocorrência é responsabilidade de configuração de cada tenant (coberta pela HU11); toda empresa começa com o catálogo padrão definido na HU11, que o administrador pode ajustar.
 - Uma ocorrência não exige evidência fotográfica; apenas a seleção do motivo e uma descrição textual opcional.
