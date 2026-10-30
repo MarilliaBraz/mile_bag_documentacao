@@ -33,6 +33,8 @@ HUs/
 │   ├── HU11-parametrizar-configuracoes-tenant.md
 │   ├── HU12-gerar-fechamento-quinzenal.md
 │   └── HU13-emitir-relatorios-identidade-visual.md
+├── visitante/
+│   └── HU38-pagina-institucional.md
 ├── companhia-aerea/
 │   ├── HU34-registrar-bagagem-com-etiqueta.md
 │   ├── HU35-registrar-bagagem-sem-etiqueta.md
@@ -90,3 +92,4 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU35 | Registrar bagagem encontrada sem etiqueta | Funcionário da companhia aérea | RF28, RD20, RD21, RI22 | `companhia-aerea/HU35-registrar-bagagem-sem-etiqueta.md` |
 | HU36 | Consultar bagagens encontradas, emitir a ficha e buscar a etiqueta no país | Administrador / Funcionário da companhia aérea | RF29, RD20, RD21, RD22, RI23 | `companhia-aerea/HU36-consultar-bagagens-encontradas.md` |
 | HU37 | Encaminhar a bagagem encontrada para entrega | Administrador / Funcionário da companhia aérea / Administrador da plataforma | RF30, RD23, RI24 | `companhia-aerea/HU37-encaminhar-bagagem-para-entrega.md` |
+| HU38 | Conhecer o Milebag e pedir uma demonstração | Visitante (empresa de entrega / companhia aérea) | RF31, RI25 | `visitante/HU38-pagina-institucional.md` |

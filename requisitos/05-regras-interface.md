@@ -145,3 +145,9 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 **Descrição:** A ficha de uma bagagem registrada tem o botão "Encaminhar para entrega", que abre um painel com a empresa parceira, o número do processo, o passageiro (já preenchido pela etiqueta, quando houver), o endereço, o telefone e o e-mail. Encaminhada, a ficha mostra o quadro "Entrega" com a empresa, o processo, o passageiro, o endereço, a etapa e quem encaminhou e quando, com "Cancelar encaminhamento" enquanto a etapa for "Aguardando motorista". A consulta mostra a etapa de cada bagagem encaminhada. Sem empresa parceira, o botão avisa que a plataforma precisa ligar uma. Na área da plataforma, cada companhia tem "Empresas parceiras", com a lista das empresas de entrega para marcar.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-29 (RF30).
+
+## RI25 — Página institucional
+
+**Descrição:** A página inicial tem um cabeçalho fixo com a marca, "Entrar" e "Pedir demonstração", visíveis em toda a rolagem a partir de 360 px de largura. As seções seguem uma linha que leva a mala da esteira do aeroporto até a porta do passageiro, avançando com a rolagem: o problema, a jornada (registro na companhia, encaminhamento, motorista, acompanhamento pelo passageiro, comprovante e fechamento, cada parada com uma tela do app), para quem é (empresa de entrega e companhia aérea, em abas no celular), os diferenciais, como começar e o pedido de demonstração, onde a mala chega com o selo "Entregue". Visual escuro com as cores do app; animações desligadas com a preferência de movimento reduzido; textos em pt, es e en; aviso de uso dos dados do formulário no rodapé.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-30 (RF31).
