@@ -42,6 +42,7 @@ Como administrador do tenant, quero configurar os motivos de ocorrência, os cam
 
 - **FR-001**: O sistema MUST permitir que o administrador do tenant cadastre e edite um catálogo próprio de motivos de ocorrência.
 - **FR-002**: O sistema MUST exibir ao motorista, ao registrar uma ocorrência, exclusivamente o catálogo de motivos configurado pelo tenant desse motorista.
+- **FR-001a** (revisado em 2026-10-24): Toda empresa MUST nascer com um catálogo padrão de motivos de ocorrência — "Ausência do recebedor", "Endereço não localizado", "Recusa de recebimento" e "Reagendada com o passageiro" (este último de reagendamento, HU29) —, que o administrador pode desativar ou complementar. Empresas criadas antes desta regra e ainda sem nenhum motivo recebem o mesmo catálogo. Motivo: sem catálogo, o motorista ficava sem como registrar uma não entrega (achado do teste em homologação).
 - **FR-003**: O sistema MUST permitir que o administrador do tenant marque campos do formulário de baixa como obrigatórios ou opcionais.
 - **FR-004**: O sistema MUST refletir, na interface de baixa exibida ao motorista, os campos obrigatórios configurados pelo tenant.
 - **FR-005**: O sistema MUST permitir que o administrador do tenant cadastre e edite suas bases aeroportuárias.
