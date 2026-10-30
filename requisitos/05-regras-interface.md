@@ -91,3 +91,21 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 **Descrição:** A tela da entrega deve exibir um botão de ligação direta (ex.: link `tel:`) para o telefone do passageiro (RD02, RF20), disponível no mesmo local onde a conversa por entrega é exibida (RI12).
 
 **Origem:** Definida em sessão de trabalho de 2026-09-09, a partir do print real da tela "Preencher" do ATIVMOB (`evidencias/analise-fluxograma-ativmob.md` §3.4).
+
+## RI16 — Aviso de dados de contato incompletos do BDO
+
+**Descrição:** Quando um BDO está incompleto segundo a RN15, a interface do motorista deve exibir um aviso (ícone + texto, nunca só cor) dizendo o que falta — "Endereço sem número", "Telefone ausente" etc. — em três lugares: na tela de conferência do OCR (atualizado enquanto o motorista corrige os campos), no cartão do BDO na lista de disponíveis (RD15) e no detalhe da entrega. O aviso não impede nenhuma ação.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-22 (RN15).
+
+## RI17 — Janela de reagendamento no registro de ocorrência e nas listas
+
+**Descrição:** No formulário de ocorrência (RF07), ao escolher um motivo do tipo reagendamento (RD07), devem aparecer os campos de data, horário de início e horário de fim combinados com o passageiro, obrigatórios para esse motivo e ausentes para os demais; o fim deve ser posterior ao início e ainda não ter passado. A janela combinada é exibida em destaque no cartão da entrega na lista de disponíveis, no painel e no detalhe da entrega (RD15), sem alterar a ordem das listas.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-22 (RF22).
+
+## RI18 — Botão de emergência sempre ao alcance
+
+**Descrição:** Toda tela da aplicação do motorista deve oferecer o acesso ao alerta de emergência (RF23) no cabeçalho, com no máximo dois toques até o envio (abrir → confirmar) e, na mesma tela, a ligação direta para o 190. Sem conexão, a tela informa que o alerta não pode ser enviado e destaca a ligação para o 190. Depois de enviado, a tela confirma a data e hora do envio e oferece "Cancelar alerta (acionei por engano)". No back-office do administrador do tenant, alertas em aberto aparecem em destaque em todas as telas até serem marcados como atendidos.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-22 (RF23).

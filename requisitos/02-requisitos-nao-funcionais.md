@@ -61,3 +61,16 @@
 **Descrição:** O provisionamento de uma nova empresa assinante não deve exigir implantação de infraestrutura própria — apenas a criação do registro do tenant e o convite ao primeiro administrador, permitindo início de operação em poucas horas.
 
 **Origem:** Seções 1.4 e 2.4.
+
+## RNF11 — Manter a aplicação do motorista estável e econômica em bateria
+
+**Descrição:** A aplicação do motorista deve suportar uma jornada inteira de trabalho sem travar, fechar sozinha ou esgotar a bateria do aparelho. Isso se traduz em quatro regras verificáveis:
+
+1. **Nenhuma tela branca:** uma falha inesperada em qualquer tela é contida e substituída por uma tela de recuperação ("Tentar de novo" / "Voltar ao painel"), sem perder os registros já guardados na fila local (RNF02). As falhas ficam registradas no próprio aparelho para conferência.
+2. **Nada rodando em segundo plano:** com a aplicação minimizada ou com a tela do aparelho apagada, nenhuma consulta periódica ao servidor é feita (sincronização de reforço, atualização da conversa); ao voltar ao primeiro plano, elas retomam imediatamente.
+3. **GPS só sob demanda:** a posição é lida apenas no momento de um registro (checkpoint, marco, comprovante, ocorrência, alerta de emergência) — nunca por rastreamento contínuo —, com alta precisão apenas como primeira tentativa e tempo limite curto.
+4. **Câmera só sob demanda:** a câmera é aberta apenas durante a captura (BDO ou comprovante) e liberada logo em seguida.
+
+**Verificação:** as regras 2 a 4 são verificáveis pelas ferramentas de desenvolvedor do navegador (aba Rede e sensores) com a aplicação em segundo plano por 30 minutos; a regra 1, por teste que provoca uma falha de renderização e confirma a tela de recuperação.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-22, a pedido da administração/product owner, a partir de `evidencias/analise-oportunidades.md` §2.8 (pesquisa com entregadores, Q27: "trava ou fecha sozinho" e "gasta muita bateria", 66,7% cada, sobre o app atual).
