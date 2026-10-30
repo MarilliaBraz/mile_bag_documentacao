@@ -36,7 +36,8 @@ HUs/
 └── administrador-plataforma/
     ├── HU14-cadastrar-empresa-assinante.md
     ├── HU15-convidar-primeiro-administrador-tenant.md
-    └── HU16-gerenciar-planos-assinatura.md
+    ├── HU16-gerenciar-planos-assinatura.md
+    └── HU33-cadastrar-companhias-aereas.md
 ```
 
 ## Formato
@@ -79,3 +80,4 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU30 | Acionar alerta de emergência | Motorista / Administrador do tenant | RF23, RD16, RI18 | `motorista/HU30-acionar-alerta-emergencia.md` |
 | HU31 | Acompanhar a bagagem em tempo real | Passageiro / Motorista / Administrador do tenant | RF24, RN16, RD17, RI19 | `motorista/HU31-acompanhar-bagagem.md` |
 | HU32 | Ser avisado com som quando chega uma bagagem nova | Motorista | RF25, RD18, RI20 | `motorista/HU32-aviso-bdo-novo.md` |
+| HU33 | Cadastrar companhias aéreas e seus funcionários | Administrador da plataforma / Administrador da companhia aérea | RF26, RD19 | `administrador-plataforma/HU33-cadastrar-companhias-aereas.md` |
