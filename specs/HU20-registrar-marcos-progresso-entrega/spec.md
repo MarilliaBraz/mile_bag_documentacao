@@ -33,7 +33,7 @@ Como motorista, eu quero registrar que estou a caminho do endereço e que chegue
 ### Edge Cases
 
 - O que acontece se eu tocar em "Cheguei" sem ter tocado antes em "Estou a caminho"? O sistema permite normalmente — a ordem sugerida na interface (RI14) é uma recomendação visual, não uma trava (nenhum FR desta HU exige sequência obrigatória).
-- O que acontece se eu tocar duas vezes no mesmo marco (ex.: "Estou a caminho" duas vezes)? Cada toque registra um novo `CheckpointGps` — não há deduplicação nem erro; o painel (HU19) sempre mostra o mais recente.
+- O que acontece se eu tocar duas vezes no mesmo marco (ex.: "Estou a caminho" duas vezes)? Depois do primeiro registro, o botão do marco mostra o horário e fica desabilitado. Se um segundo registro chegar à API (ex.: toque duplo), ele é gravado sem erro, mas o passageiro não é avisado de novo; o painel (HU19) sempre mostra o mais recente.
 - O que acontece se o passageiro não tiver telefone nem e-mail cadastrado no BDO? O marco é registrado normalmente; nenhuma notificação é enviada (RD14 — mensageria sem contato disponível simplesmente não dispara).
 - O que acontece se eu estiver offline (HU08)? O marco é registrado localmente e sincronizado quando a conexão voltar; a notificação ao passageiro só é enviada depois da sincronização (não há como notificar sem conectividade).
 
@@ -45,7 +45,7 @@ Como motorista, eu quero registrar que estou a caminho do endereço e que chegue
 - **FR-002**: O sistema MUST permitir que o motorista registre o marco "chegada no endereço" durante a execução de uma viagem, com uma única ação (RI14).
 - **FR-003**: O sistema MUST NOT exigir nenhum dos dois marcos como pré-condição para o registro do comprovante de entrega (HU06) ou de uma ocorrência (HU07) — o motorista pode encerrar a entrega a qualquer momento, com ou sem marcos registrados.
 - **FR-004**: O sistema MUST NOT impor ordem obrigatória entre os dois marcos — cada um pode ser registrado independentemente, quantas vezes o motorista tocar.
-- **FR-005**: O sistema MUST disparar uma notificação automática ao passageiro, pela conversa da entrega (HU18/RF17), a cada marco registrado, quando houver contato disponível (RD02) — sem impedir o registro do marco quando não houver.
+- **FR-005**: O sistema MUST disparar uma notificação automática ao passageiro, pela conversa da entrega (HU18/RF17), no primeiro registro de cada marco da viagem, quando houver contato disponível (RD02) — sem impedir o registro do marco quando não houver.
 - **FR-006**: O sistema MUST refletir o marco mais recente de cada entrega no painel de entregas do dia (HU19).
 - **FR-007**: O sistema MUST funcionar em modo offline (HU08), registrando o marco localmente e sincronizando (incluindo a notificação) quando a conectividade for restabelecida.
 
@@ -64,5 +64,5 @@ Esta HU não introduz nenhuma entidade nova — reaproveita `CheckpointGps`, já
 ## Assumptions
 
 - **Dependência em aberto com HU18**: o disparo da notificação (FR-005) depende da implementação do serviço de mensageria de HU18 (`MensagemService`, `../HU18-trocar-mensagens-passageiro/`, com ciclo spec-kit já gerado). Esta HU define a interface esperada (`MensagemService.notificarAutomatica(entregaId, tipoEvento)`) e pode ser implementada e validada de ponta a ponta (registro dos marcos, reflexo no painel) independentemente da ordem de implementação — a notificação em si só funciona depois que HU18 for implementada (ver `tasks.md`).
-- Não há limite de quantas vezes um marco pode ser registrado na mesma entrega (Edge Case) — cada toque é um novo registro, sem deduplicação.
+- A API não limita quantas vezes um marco pode ser registrado na mesma entrega (Edge Case): cada registro é gravado, mas só o primeiro de cada marco gera aviso ao passageiro.
 - A ordem sugerida na interface ("a caminho" antes de "chegada") é apenas uma recomendação de UX (RI14), não uma regra de negócio.

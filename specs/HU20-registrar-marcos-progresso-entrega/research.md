@@ -18,10 +18,12 @@
 
 **Alternatives considered**: Esperar HU18 estar pronta antes de iniciar HU20 — descartado, atrasaria sem necessidade um recurso que os entregadores já validam em campo (reclamações de horário não avisado, `../../evidencias/reclame-aqui-pack-and-go.md`) e que não depende tecnicamente de HU18 para a parte de registro/visibilidade.
 
-## 3. Sem deduplicação de marcos repetidos
+## 3. Marco repetido: registra, mas não reenvia o aviso (revisado em 2026-10-24)
 
-**Decision**: Cada toque em "Estou a caminho" ou "Cheguei" cria um novo `CheckpointGps`, mesmo que o motorista já tenha registrado o mesmo marco antes na mesma entrega.
+**Decision**: Um novo registro do mesmo marco na mesma viagem continua criando um `CheckpointGps` (histórico), mas a notificação ao passageiro (FR-005) só sai no **primeiro** registro de cada marco. No app, o marco registrado passa a mostrar o horário e fica desabilitado.
 
-**Rationale**: Simplicidade — deduplicar exigiria decidir o que fazer com a notificação duplicada (reenviar? suprimir?), uma regra de negócio não solicitada. O painel (HU19) sempre mostra o mais recente, então o histórico de repetições não atrapalha a experiência do motorista nem do administrador.
+**Revisão (2026-10-24)**: a decisão original (sem deduplicação) deixou em aberto o que fazer com a notificação repetida. No teste em homologação, cada toque a mais reenviava a mensagem ao passageiro; a resposta escolhida foi suprimir o aviso repetido.
 
-**Alternatives considered**: Bloquear um segundo toque no mesmo marco — descartado por adicionar fricção (contraria RI02, mínimo de toques) sem benefício claro.
+**Rationale**: O passageiro não deve receber o mesmo aviso várias vezes por um toque duplo ou repetido. Manter o registro no histórico preserva a auditoria e o painel (HU19), que segue mostrando o mais recente.
+
+**Alternatives considered**: Recusar o segundo registro na API (409) — descartado: outros clientes ou uma repetição legítima não devem falhar, basta não reavisar. Manter o reenvio a cada toque (decisão original) — descartado pelo incômodo ao passageiro.
