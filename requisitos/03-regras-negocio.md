@@ -30,7 +30,9 @@ Políticas da operação de devolução de bagagens que existem independentement
 
 **Descrição:** Quando a entrega não se concretiza, deve ser registrada uma ocorrência padronizada e o BDO correspondente deve ser reaberto para nova tentativa, não podendo permanecer em estado de finalizado sem entrega comprovada.
 
-**Origem:** Seções 3.5 e 3.6 (RF07).
+**Reaberta = disponível de novo (esclarecido em 2026-10-22):** a entrega reaberta fica sem motorista responsável e volta à lista de BDOs disponíveis para autoatribuição (RD15), onde qualquer motorista do tenant — inclusive o mesmo — pode assumi-la. Quando o motivo da ocorrência é do tipo reagendamento (RF22), a entrega reaberta carrega a janela combinada com o passageiro, exibida a quem a assumir.
+
+**Origem:** Seções 3.5 e 3.6 (RF07). Esclarecimento sobre o retorno à lista de disponíveis acrescentado em 2026-10-22: até então a entrega reaberta ficava sem motorista e, ao mesmo tempo, fora da lista de disponíveis (que só considerava BDOs sem nenhuma entrega), ficando invisível para todos — ver `specs/HU29-reagendar-entrega/spec.md`.
 
 ## RN06 — Pedágio sempre cobrado em ida e volta
 
@@ -91,3 +93,9 @@ Quando a divergência atinge esse limiar, o motorista deve informar uma justific
 O limiar padrão (20% ou 3 km, o que for maior) é configurável por tenant (RF13/RI10) — tenants com operações em regiões de trajetos tipicamente mais longos, ou mais sujeitas a obras/trânsito, podem ajustar esse valor para a realidade deles.
 
 **Origem:** Definida em sessão de trabalho de 2026-09-09, como contrapartida à flexibilização de RN02 — preserva o objetivo original de mitigar risco de divergência de quilometragem sem travar a rota do motorista. Limiar (20% ou 3 km, o maior) e configurabilidade por tenant definidos em sessão de trabalho de 2026-09-09.
+
+## RN15 — Dados de contato incompletos no BDO são sinalizados, nunca bloqueiam
+
+**Descrição:** Um BDO cujo endereço de entrega esteja ausente ou sem número (aceita-se "S/N" como número informado), ou cujo telefone do passageiro esteja ausente ou com quantidade de dígitos fora do formato brasileiro (10 a 13 dígitos, com ou sem DDI 55), deve ser **sinalizado** como incompleto — na conferência do OCR (RI01) e nas listas do motorista (RD15) —, para que o motorista saiba antes de sair para a rota que precisará confirmar esses dados. A sinalização **não bloqueia** a confirmação, a autoatribuição nem a entrega: a bagagem continua precisando ser entregue, e o dado pode ser completado por outro canal (ex.: contato com a companhia aérea).
+
+**Origem:** Definida em sessão de trabalho de 2026-10-22, a pedido da administração/product owner, a partir de `evidencias/analise-oportunidades.md` §2.2 (pesquisa com entregadores, Q8: endereço incompleto, 100%; telefone do passageiro errado, 66,7%). A sinalização vale para as duas vias de entrada do BDO (RF01 e RF21) — a via por e-mail não passa pela conferência do OCR, por isso a regra é avaliada sobre o próprio BDO, não só na tela de conferência.
