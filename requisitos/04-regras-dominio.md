@@ -137,3 +137,9 @@ Cada motivo do catálogo tem um **tipo**: não entrega (padrão) ou **reagendame
 **Descrição:** A busca nacional é a única exceção ao isolamento entre companhias aéreas (RD19, RNF01). Qualquer companhia informa um número de etiqueta exato (RD20) e recebe, de cada bagagem com etiqueta **registrada** com aquele número em qualquer companhia: a companhia que registrou (nome e código IATA), o aeroporto, a data e hora do registro e as coordenadas, quando houver. Não recebe a foto, o nome do passageiro, os demais dados da etiqueta, o autor nem a ficha de outra companhia. Rascunhos e bagagens sem etiqueta não aparecem. Só os campos acima ficam fora do isolamento por companhia no banco.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF29).
+
+## RD23 — Encaminhamento para empresa parceira
+
+**Descrição:** Uma companhia aérea só encaminha bagagens para as empresas de entrega que o administrador da plataforma ligou a ela (parceria); a empresa não recebe bagagem de companhia que não seja parceira. Cada bagagem tem no máximo um encaminhamento ativo. O encaminhamento cria um BDO confirmado na empresa (o BDO pertence à empresa, com o isolamento de sempre) e a companhia passa a ver só a **etapa** da entrega desse BDO — aguardando motorista, motorista designado, a caminho, entregue ou não entregue —, nunca o motorista, a rota nem os demais dados da empresa. Só a etapa fica fora do isolamento por tenant no banco. O encaminhamento pode ser cancelado enquanto a entrega não tiver motorista; o cancelamento remove o BDO da empresa. Retirar uma parceria não afeta os encaminhamentos já feitos.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-29 (RF30).
