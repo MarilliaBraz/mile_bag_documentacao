@@ -35,6 +35,7 @@ Como motorista, eu quero ver as rotas sugeridas até o endereço de entrega, com
 
 - O que acontece quando o endereço do BDO não pode ser geocodificado (endereço incompleto ou não localizado)? O motorista deve poder ajustar manualmente o ponto de entrega no mapa antes de calcular a rota.
 - O que acontece quando não há cobertura de dados de mapa suficiente na região (área rural, por exemplo)? O motorista deve poder traçar rota própria mesmo sem rota sugerida disponível.
+- O que acontece quando o serviço de rotas está fora do ar? O motorista vê que o serviço está indisponível, e não "nenhuma rota encontrada", para saber que pode recalcular em alguns minutos; enquanto isso, pode traçar rota própria.
 - O que acontece se o motorista solicitar o cálculo de rota mais de uma vez antes de iniciar a viagem? Cada novo cálculo substitui a proposta anterior na tela — nada é registrado no trajeto até o início da viagem (HU04).
 - O que acontece se o motorista solicitar o cálculo de rota várias vezes **depois** de iniciar a viagem? Cada cálculo selecionado é adicionado ao histórico do trajeto (HU04); nenhum cálculo anterior é apagado, e não há limite de recálculos.
 
