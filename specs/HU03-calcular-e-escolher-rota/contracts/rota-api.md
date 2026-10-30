@@ -10,6 +10,7 @@ Calcula as alternativas de rota entre a posição atual do motorista (ou a base,
 
 - **Request**: opcionalmente, coordenadas de destino ajustadas manualmente (quando a geocodificação automática falhou).
 - **Response 200**: lista de alternativas de rota (distância, tempo estimado, trechos com pedágio) e `motorRotasDisponivel`. Lista vazia com `motorRotasDisponivel = true` significa que o motor de rotas respondeu mas não achou caminho; com `motorRotasDisponivel = false`, que o motor está fora do ar (falha de conexão ou erro 5xx). Nos dois casos a resposta continua 200, e o motorista pode traçar rota própria.
+  - `tracados`: para cada alternativa, `alternativaId` e `pontos` (lista de coordenadas), só para desenhar no mapa. Vem simplificado (desvio máximo de 5 m do traçado do motor de rotas) e não é gravado.
 - **Erros**:
   - `404` — entrega não encontrada, não pertence ao tenant, ou ainda não autoatribuída.
   - `422` — endereço não pôde ser geocodificado e nenhuma coordenada manual foi informada.
