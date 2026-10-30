@@ -121,3 +121,9 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 **Descrição:** Com o aplicativo do motorista aberto em qualquer tela, um BDO novo recebido por e-mail (RF25) aparece como um aviso destacado no topo, "Nova bagagem para retirar no aeroporto", com o número do BDO e o atalho "Ver" para o painel, acompanhado de um sinal sonoro curto e de vibração; o aviso some ao ser fechado ou ao abrir o painel. Na Conta do motorista há o controle "Avisos de bagagem nova com o aplicativo fechado", que pede a permissão de notificações do aparelho e mostra o estado atual (ativados, desativados, bloqueados no navegador ou indisponíveis neste aparelho), com orientação de como liberar quando bloqueados. Ao tocar na notificação do sistema, o aplicativo abre no painel.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-28 (RF25).
+
+## RI21 — Registro da bagagem pelo celular do funcionário
+
+**Descrição:** No celular, o funcionário abre "Registrar bagagem com etiqueta", fotografa a etiqueta com a câmera e, enquanto a foto é lida, o aparelho informa a posição. A tela de conferência mostra a foto, os campos lidos para corrigir (com o aviso dos que não foram lidos), de onde veio a localização (foto, aparelho ou nenhuma) e o aeroporto sugerido com a distância, com a opção de escolher outro; sem localização, o aeroporto é escolhido na lista. "Registrar" exige número da etiqueta e aeroporto; "Descartar" apaga o rascunho. O início do funcionário lista os registros recentes da companhia e os rascunhos dele por conferir.
+
+**Origem:** Definida em sessão de trabalho de 2026-10-28 (RF27).
