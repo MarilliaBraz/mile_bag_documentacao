@@ -50,7 +50,7 @@ Como motorista, eu quero ver as rotas sugeridas até o endereço de entrega, com
 - **FR-005**: O sistema MUST solicitar uma justificativa do motorista ao optar por rota própria (distinta da justificativa de divergência de RN14/HU04, que é sobre o resultado final do trajeto, não sobre a escolha no momento do cálculo).
 - **FR-006**: O sistema MUST permitir o ajuste manual do ponto de entrega no mapa quando o endereço não puder ser geocodificado automaticamente.
 - **FR-007**: O sistema MUST permitir ao motorista repetir o cálculo de rota (FR-001–FR-006) a qualquer momento durante a execução da viagem, não só antes de iniciá-la, sem exigir aprovação prévia.
-- **FR-008**: O sistema MUST exibir a navegação e o mapa dentro do próprio aplicativo — MUST NOT delegar a navegação a um app de mapas externo.
+- **FR-008**: O sistema MUST exibir o mapa e as rotas dentro do próprio aplicativo, e a rota, a quilometragem, o pedágio e a cobrança MUST vir sempre dos cálculos do próprio sistema. Durante a viagem, o app MAY oferecer um botão que abre o Waze já navegando até o endereço de entrega (só a navegação por voz e o desvio de trânsito vão para o app externo; a rota registrada não muda). *Revisado em 2026-11-22: antes o FR-008 proibia qualquer app de mapas externo.*
 
 ### Key Entities
 
