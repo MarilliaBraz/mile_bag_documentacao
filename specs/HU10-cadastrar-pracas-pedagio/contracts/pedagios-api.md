@@ -15,7 +15,18 @@ Cadastra uma nova praça de pedágio, já com seu primeiro valor.
 
 Lista as praças de pedágio do tenant autenticado, com o valor atualmente vigente de cada uma.
 
-- **Response 200**: lista de praças (`id`, `nome`, `valorVigente`, `vigenteDesde`).
+- **Response 200**: lista de praças (`id`, `nome`, `valorVigente`, `vigenteDesde`, `latitude`, `longitude`, `cidade`).
+
+> V57 (2026-11-22): `cidade` ("Cidade/UF") é descoberta pela localização, no cadastro e em `PUT /{id}/localizacao`. É só informativa: fica nula sem localização ou se o serviço de mapa não achar a cidade, e a localização é gravada mesmo assim. Praças localizadas antes da V57 ficam sem cidade até a localização ser gravada de novo.
+
+## `PUT /api/v1/pracas-pedagio/{id}/nome`
+
+Corrige o nome de uma praça (ajustes de 2026-11-22). Só o administrador do tenant.
+
+- **Request**: `{ nome }` (espaços das pontas são removidos).
+- **Response 200**: a praça atualizada, no mesmo formato da listagem.
+- **Erros**: `400` — nome vazio; `404` — praça inexistente ou de outro tenant.
+- As viagens já encerradas guardam o nome da época (no trecho de pedágio congelado); as próximas rotas e viagens usam o nome novo.
 
 ## `GET /api/v1/pracas-pedagio/{id}/valores`
 
