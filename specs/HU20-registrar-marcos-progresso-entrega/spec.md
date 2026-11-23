@@ -41,8 +41,8 @@ Como motorista, eu quero registrar que estou a caminho do endereço e que chegue
 
 ### Functional Requirements
 
-- **FR-001**: O sistema MUST permitir que o motorista registre o marco "a caminho do endereço" durante a execução de uma viagem, com uma única ação (RI14).
-- **FR-002**: O sistema MUST permitir que o motorista registre o marco "chegada no endereço" durante a execução de uma viagem, com uma única ação (RI14).
+- **FR-001**: *Revisado em 2026-11-22.* Iniciar a viagem (HU04) vale como o marco "a caminho do endereço": o passageiro recebe um aviso só (o de viagem iniciada, com o link de acompanhamento) e o app não tem mais um botão "Estou a caminho" separado. Antes, o motorista registrava esse marco com um toque à parte, e o passageiro recebia dois avisos.
+- **FR-002**: O sistema MUST permitir que o motorista registre o marco "chegada no endereço" durante a execução de uma viagem, com uma única ação (RI14). *Desde 2026-11-22, o botão "Cheguei ao endereço" leva direto ao registro da entrega (HU06), o próximo passo; o registro da entrega continua disponível sem a chegada (FR-003).*
 - **FR-003**: O sistema MUST NOT exigir nenhum dos dois marcos como pré-condição para o registro do comprovante de entrega (HU06) ou de uma ocorrência (HU07) — o motorista pode encerrar a entrega a qualquer momento, com ou sem marcos registrados.
 - **FR-004**: O sistema MUST NOT impor ordem obrigatória entre os dois marcos — cada um pode ser registrado independentemente, quantas vezes o motorista tocar.
 - **FR-005**: O sistema MUST disparar uma notificação automática ao passageiro, pela conversa da entrega (HU18/RF17), no primeiro registro de cada marco da viagem, quando houver contato disponível (RD02) — sem impedir o registro do marco quando não houver.
