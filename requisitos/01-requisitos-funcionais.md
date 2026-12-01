@@ -2,6 +2,8 @@
 
 ## RF01 — Capturar imagem do BDO (via de contingência)
 
+> **Substituída em 21/11/2026 (CR-08).** A captura do BDO por fotografia foi removida do sistema. O BDO entra pelo e-mail (RF21) ou é incluído pela empresa no painel, colando o telex do WorldTracer ou digitando (API PR #32, app PR #46, migração V49). Os BDOs capturados antes ficam no histórico. Registro da mudança: `Gestão de configuração e mudanças/solicitacoes-de-mudanca.md`, fora deste repositório.
+
 **Descrição:** O sistema deve permitir o registro do BDO por fotografia, com extração automática dos campos do padrão WorldTracer por OCR (Tesseract) e tela de conferência obrigatória, na qual o reconhecimento sugere os valores e o operador confirma. A imagem original deve ser anexada ao registro como prova documental. Esta é a via de contingência do sistema: o motorista deve poder capturar o BDO por fotografia a qualquer momento, mesmo quando o BDO correspondente já deveria ter chegado automaticamente por e-mail (RF21) e, por algum motivo, não apareceu no sistema — sem essa via, uma falha do RF21 pararia a operação do motorista em campo.
 
 **Origem:** Seções 2.2.1 e 3.6 (RF01). Reclassificada como via de contingência em sessão de trabalho de 2026-09-09, quando RF21 (recebimento automático por e-mail) passou a ser a via principal.

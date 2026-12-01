@@ -185,7 +185,12 @@ Não integram esta versão: integração eletrônica direta com os sistemas das 
   - Motoristas da empresa parceira – Validação em campo e teste de usabilidade.
 - **Data de Início:** 10/08/2026
 - **Data Prevista de Término:** 07/12/2026
-- **Versão do Documento:** 1.0
+- **Versão do Documento:** 1.1
+
+| Versão | Data | Alteração | Aprovação |
+|---|---|---|---|
+| 1.0 | 10/08/2026 | Versão inicial | — |
+| 1.1 | 01/12/2026 | CR-08: a captura do BDO por fotografia (RF01, HU01) foi substituída pela inclusão do BDO pela empresa no painel; o recebimento por e-mail (RF21) continua. | Gerente do projeto em 21/11/2026; aceite do patrocinador pendente |
 
 ### 3.2 Contexto e justificativa
 
@@ -248,7 +253,7 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 
 | ID | Requisito | Descrição |
 |---|---|---|
-| RF01 | Capturar imagem do BDO (via de contingência) | O sistema deverá permitir o registro do BDO por fotografia, com extração automática dos campos do padrão WorldTracer e tela de conferência obrigatória, para quando o recebimento automático (RF21) falhar ou atrasar. |
+| RF01 | Capturar imagem do BDO (via de contingência) · **substituído na v1.1 (CR-08)** | O sistema deverá permitir o registro do BDO por fotografia, com extração automática dos campos do padrão WorldTracer e tela de conferência obrigatória, para quando o recebimento automático (RF21) falhar ou atrasar. |
 | RF02 | Autoatribuir a entrega | O motorista deverá poder atribuir a si mesmo qualquer BDO disponível (recém-capturado por fotografia ou já recebido automaticamente por e-mail, RF21). |
 | RF03 | Calcular a rota da entrega | O sistema deverá calcular distância, tempo e trechos com pedágio por meio de serviço de rotas de código aberto sobre dados do OpenStreetMap, permitindo a escolha de rota alternativa ou o traçado de rota própria. |
 | RF04 | Registrar o trajeto real da viagem | O sistema deverá permitir o recálculo livre da rota durante a execução e registrar o trajeto percorrido (cálculos de rota e checkpoints de GPS), consolidando quilometragem e pedágios no encerramento como base do pagamento. |
@@ -456,7 +461,7 @@ Lista os requisitos funcionais e não funcionais do sistema, seguidos das histó
 
 | ID | Requisito | Descrição |
 |---|---|---|
-| RF01 | Capturar imagem do BDO (via de contingência) | Registrar o BDO por fotografia, com extração automática dos campos do padrão WorldTracer por OCR (Tesseract) e tela de conferência obrigatória, na qual o reconhecimento sugere os valores e o operador confirma. A imagem original fica anexada ao registro como prova documental. Via de contingência, usada quando RF21 falhar ou atrasar. |
+| RF01 | Capturar imagem do BDO (via de contingência) · **substituído na v1.1 (CR-08)** | Registrar o BDO por fotografia, com extração automática dos campos do padrão WorldTracer por OCR (Tesseract) e tela de conferência obrigatória, na qual o reconhecimento sugere os valores e o operador confirma. A imagem original fica anexada ao registro como prova documental. Via de contingência, usada quando RF21 falhar ou atrasar. |
 | RF02 | Autoatribuir a entrega | Permitir que o motorista atribua a si mesmo qualquer BDO disponível no sistema (recém-capturado por fotografia, RF01, ou já recebido automaticamente por e-mail, RF21, e ainda sem motorista responsável). |
 | RF03 | Calcular a rota da entrega | Calcular distância, tempo estimado e trechos com pedágio por serviço de rotas de código aberto (Valhalla ou OSRM) sobre dados do OpenStreetMap, permitindo escolher entre rotas alternativas ou traçar rota própria. |
 | RF04 | Registrar o trajeto real da viagem | O sistema deve permitir que o motorista recalcule a rota quantas vezes forem necessárias durante a execução da viagem, sem bloqueio prévio. Cada cálculo de rota utilizado fica registrado com data e hora e, junto aos marcos de progresso e às coordenadas do comprovante final ou ocorrência, forma uma sequência de checkpoints que reconstrói o trajeto realmente percorrido. O valor de quilometragem, pedágio e tempo usado como base do pagamento é sempre calculado a partir dessa sequência registrada, nunca de um valor único travado no início da viagem. |
@@ -499,7 +504,7 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 
 | HU | Título | Persona | Requisito(s) |
 |---|---|---|---|
-| HU01 | Capturar o BDO por fotografia (via de contingência) | Motorista | RF01 |
+| HU01 | Capturar o BDO por fotografia (via de contingência) · **substituída na v1.1 (CR-08)** | Motorista | RF01 |
 | HU02 | Autoatribuir a entrega | Motorista | RF02, RF21 |
 | HU03 | Calcular e recalcular a rota da entrega | Motorista | RF03 |
 | HU04 | Iniciar a viagem e registrar o trajeto real | Motorista | RF04 |
@@ -524,6 +529,8 @@ Cada HU segue o formato **Como** \<persona\>, **eu quero** \<ação\>, **para qu
 #### 5.3.1 Motorista
 
 **HU01: Capturar o BDO por fotografia (via de contingência)**
+
+> **Substituída em 21/11/2026 (CR-08).** A captura do BDO por fotografia foi removida do sistema. O BDO entra pelo e-mail (RF21) ou é incluído pela empresa no painel, colando o telex do WorldTracer ou digitando (API PR #32, app PR #46, migração V49). Os BDOs capturados antes ficam no histórico. Registro da mudança: `Gestão de configuração e mudanças/solicitacoes-de-mudanca.md`, fora deste repositório.
 
 **Como** motorista, **eu quero** fotografar o BDO recebido da companhia aérea quando ele não tiver chegado automaticamente no sistema, **para que** eu não fique parado em campo esperando uma falha do recebimento automático (RF21) ser corrigida.
 
