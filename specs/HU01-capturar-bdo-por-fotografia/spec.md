@@ -6,7 +6,9 @@
 
 **Updated**: 2026-09-09 — RF01 deixou de ser a única via de entrada do BDO; ver `../../evidencias/Projeto_de_software_-_ADS_com_TAP.md`, seções 1.2/1.4/2.1.
 
-**Status**: Draft
+**Status**: Substituída em 21/11/2026 (CR-08)
+
+> **Substituída em 21/11/2026 (CR-08).** A captura do BDO por fotografia foi removida do sistema. O BDO entra pelo e-mail (RF21) ou é incluído pela empresa no painel, colando o telex do WorldTracer ou digitando (API PR #32, app PR #46, migração V49). Os BDOs capturados antes ficam no histórico. Registro da mudança: `Gestão de configuração e mudanças/solicitacoes-de-mudanca.md`, fora deste repositório.
 
 **Input**: HU de origem: `../../HUs/motorista/HU01-capturar-bdo-por-fotografia.md`
 

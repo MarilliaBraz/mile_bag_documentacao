@@ -4,7 +4,7 @@
 
 **Como** funcionário da companhia aérea,
 **eu quero** fotografar uma bagagem encontrada sem etiqueta, descrevê-la com poucos toques e colar nela um código do Milebag,
-**para que** ela possa ser reconhecida pelo passageiro e localizada no cadastro, mesmo sem nenhum dado do dono.
+**para que** ela possa ser reconhecida pelo passageiro e localizada no cadastro, mesmo sem nenhum dado do dono, em vez de virar uma foto enviada a um grupo de WhatsApp.
 
 **Requisito(s) relacionado(s):** RF28, RD20, RD21, RI22, RF26, RNF08
 

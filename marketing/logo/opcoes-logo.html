@@ -1,0 +1,560 @@
+<title>Logo Milebag</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: prancha de apresentação de marca — uma faixa por opção, palco escuro grande à esquerda,
+   aplicações (fundo claro, ícones) à direita, texto de defesa embaixo. */
+:root {
+  --marinho: #0b1530;
+  --azul: #2563eb;
+  --azul-claro: #6ea0ff;
+  --amarelo: #ffc21a;
+  --branco: #ffffff;
+  --bg: #070f24;
+  --surface: #0f1a38;
+  --fg: #e8eefc;
+  --fg-soft: #a9b6d3;
+  --line: rgba(232, 238, 252, 0.12);
+  --accent: #ffc21a;
+  --panel-light-border: transparent;
+  --font-display: "Sora", "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f5fb; --surface: #ffffff; --fg: #0b1530; --fg-soft: #4a5878;
+    --line: rgba(11, 21, 48, 0.12); --accent: #2563eb; --panel-light-border: rgba(11, 21, 48, 0.12);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f3f5fb; --surface: #ffffff; --fg: #0b1530; --fg-soft: #4a5878;
+  --line: rgba(11, 21, 48, 0.12); --accent: #2563eb; --panel-light-border: rgba(11, 21, 48, 0.12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap {
+  max-width: 1160px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 56px 80px;
+  display: grid; gap: 72px;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+.intro { display: grid; gap: 28px; }
+.intro h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; font-weight: 800; max-width: 20ch; }
+.intro .lead { font-size: 1.12rem; color: var(--fg-soft); max-width: 64ch; }
+.brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.brief > div { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; min-width: 0; align-content: start; }
+.brief h3 { font-size: 0.95rem; font-weight: 700; }
+.brief p { font-size: 0.95rem; color: var(--fg-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--fg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px 4px 5px; }
+.chip i { width: 16px; height: 16px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); }
+
+.option { display: grid; gap: 24px; scroll-margin-top: 24px; }
+.option-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.option-letter { font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--amarelo); color: var(--marinho); flex-shrink: 0; align-self: center; }
+.option-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+.option-head .tagline { color: var(--fg-soft); font-size: 1rem; flex-basis: 100%; padding-left: 48px; }
+.option.recomendada .option-head h2::after {
+  content: "Recomendada"; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-left: 12px; vertical-align: middle; padding: 3px 8px; border-radius: 6px; background: var(--amarelo); color: var(--marinho);
+}
+
+.board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 12px; }
+.stage { border-radius: 20px; display: grid; place-items: center; padding: 48px 24px; min-height: 340px; position: relative; overflow: hidden; }
+.on-dark { background: var(--marinho); color: #b7c3dd; }
+.on-dark.stage {
+  background:
+    radial-gradient(110% 90% at 88% -5%, rgba(37, 99, 235, 0.34), transparent 60%),
+    radial-gradient(70% 60% at 0% 110%, rgba(255, 194, 26, 0.08), transparent 70%),
+    var(--marinho);
+}
+.on-light { background: var(--branco); color: var(--marinho); border: 1px solid var(--panel-light-border); }
+.stage-note { position: absolute; left: 16px; bottom: 12px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; opacity: 0.6; }
+.side { display: grid; gap: 12px; grid-template-rows: auto 1fr; min-width: 0; }
+.side .stage { min-height: 170px; padding: 32px 16px; }
+.icons { border-radius: 20px; background: var(--surface); border: 1px solid var(--line); padding: 20px; display: flex; align-items: flex-end; justify-content: space-around; gap: 12px; flex-wrap: wrap; }
+.icons figure { margin: 0; display: grid; justify-items: center; gap: 8px; }
+.icons figcaption { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); }
+.app { border-radius: 22%; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(255,255,255,0.08); }
+.app svg { width: 76%; height: 76%; }
+.app.full svg { width: 100%; height: 100%; }
+.app.round { border-radius: 50%; }
+.app.s72 { width: 72px; height: 72px; }
+.app.s44 { width: 44px; height: 44px; }
+.fav { width: 16px; height: 16px; display: block; }
+.fav32 { width: 32px; height: 32px; display: block; }
+
+/* ---------- lockup ---------- */
+.lockup { --s: 96px; display: inline-flex; align-items: center; gap: calc(var(--s) * 0.2); }
+.lockup .sym { width: var(--s); height: var(--s); flex-shrink: 0; display: block; }
+.lockup .txt { display: grid; gap: calc(var(--s) * 0.07); }
+.wm { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; line-height: 0.95; white-space: nowrap; font-size: calc(var(--s) * 0.56); }
+.wm b { font-weight: inherit; }
+.wm.caps { text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800; font-size: calc(var(--s) * 0.4); }
+.wm.skew { display: inline-block; transform: skewX(-9deg); transform-origin: left bottom; }
+.slogan {
+  font-family: var(--font-display); font-weight: 600; text-transform: uppercase; white-space: nowrap;
+  font-size: calc(var(--s) * 0.115); letter-spacing: 0.34em;
+  display: flex; align-items: center; gap: 0.8em;
+}
+.slogan::before { content: ""; width: 1.8em; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.9; }
+.on-dark .wm { color: #ffffff; }
+.on-dark .wm b { color: var(--azul-claro); }
+.on-dark .slogan { color: var(--amarelo); }
+.on-light .wm { color: var(--marinho); }
+.on-light .wm b { color: var(--azul); }
+.on-light .slogan { color: var(--azul); }
+
+/* ---------- defesa ---------- */
+.defense { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.defense > div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.defense h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); }
+.defense p, .defense li { font-size: 0.98rem; }
+.defense ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.reads { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1.35; }
+.reads::before { content: "“"; color: var(--accent); }
+.reads::after { content: "”"; color: var(--accent); }
+hr.sep { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+.compare { display: grid; gap: 20px; }
+.compare h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); font-weight: 500; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.dot.alto { background: #22c55e; }
+.dot.medio { background: var(--amarelo); }
+.dot.baixo { background: #f87171; }
+.verdict { border-radius: 20px; padding: 28px; display: grid; gap: 12px; background: var(--marinho); color: #e8eefc; }
+.verdict h3 { font-size: 1.35rem; color: #fff; }
+.verdict p { color: #c4cfe6; max-width: 72ch; }
+.verdict strong { color: var(--amarelo); font-weight: 700; }
+
+@media (max-width: 860px) {
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .defense { grid-template-columns: minmax(0, 1fr); }
+  .stage { min-height: 240px; }
+  .option-head .tagline { padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .lockup.big { --s: 60px !important; }
+}
+a { color: var(--accent); }
+</style>
+
+<!-- ===================== SÍMBOLOS (viewBox 120) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-azul" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a86ff"/>
+      <stop offset="1" stop-color="#1d4fd8"/>
+    </linearGradient>
+    <linearGradient id="g-azul-lado" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b92ff"/>
+      <stop offset="0.55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1a45c4"/>
+    </linearGradient>
+    <linearGradient id="g-marinho" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2c5c"/>
+      <stop offset="1" stop-color="#0b1530"/>
+    </linearGradient>
+    <linearGradient id="g-amarelo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffc21a"/>
+    </linearGradient>
+    <radialGradient id="g-luz" cx="0.5" cy="0.6" r="0.6">
+      <stop offset="0" stop-color="#ffc21a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc21a" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="m-m" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <path d="M38.5 100V63A6.5 6.5 0 0 1 51.5 63V100Z" fill="#000"/>
+      <path d="M68.5 100V63A6.5 6.5 0 0 1 81.5 63V100Z" fill="#000"/>
+    </mask>
+    <path id="p-anel" d="M16 60A44 44 0 1 1 104 60A44 44 0 1 1 16 60"/>
+    <path id="p-aviao" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
+  </defs>
+
+  <!-- 1: m-mala com etiqueta -->
+  <symbol id="s-1" viewBox="0 0 120 120">
+    <path d="M47 35V27A5.5 5.5 0 0 1 52.5 21.5H67.5A5.5 5.5 0 0 1 73 27V35" fill="none" stroke="#2563eb" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M73 27C77 20 81 17.5 85.5 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <g transform="rotate(14 96 17)">
+      <path d="M86 9H104A3.5 3.5 0 0 1 107.5 12.5V21.5A3.5 3.5 0 0 1 104 25H86L80 17Z" fill="url(#g-amarelo)"/>
+      <circle cx="85.5" cy="17" r="2" fill="#0b1530"/>
+      <rect x="91" y="14" width="12" height="2" rx="1" fill="#0b1530" opacity="0.55"/>
+      <rect x="91" y="18.5" width="8" height="2" rx="1" fill="#0b1530" opacity="0.55"/>
+    </g>
+    <path d="M20 98V51A17 17 0 0 1 37 34H83A17 17 0 0 1 100 51V98Z" fill="url(#g-azul-lado)" mask="url(#m-m)"/>
+    <path d="M27 46A10 10 0 0 1 37 40H83A10 10 0 0 1 93 46" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="29" cy="104.5" r="5" fill="#ffc21a"/>
+    <circle cx="91" cy="104.5" r="5" fill="#ffc21a"/>
+  </symbol>
+
+  <!-- 2: selo circular -->
+  <symbol id="s-2" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="58" fill="url(#g-marinho)"/>
+    <circle cx="60" cy="60" r="54.5" fill="none" stroke="#ffc21a" stroke-width="1.6"/>
+    <circle cx="60" cy="60" r="38.5" fill="none" stroke="#6ea0ff" stroke-opacity="0.55" stroke-width="1"/>
+    <text font-family="Sora, sans-serif" font-weight="700" font-size="8.6" fill="#e8eefc" letter-spacing="1.6">
+      <textPath href="#p-anel" startOffset="0" textLength="272" lengthAdjust="spacing">MILEBAG • DA ESTEIRA À PORTA • ENTREGA •</textPath>
+    </text>
+    <path d="M60 92C60 92 42 75.5 42 62A18 18 0 0 1 78 62C78 75.5 60 92 60 92Z" fill="url(#g-azul)"/>
+    <path d="M55.5 58V55.2A2.4 2.4 0 0 1 57.9 52.8H62.1A2.4 2.4 0 0 1 64.5 55.2V58" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="49.5" y="57.5" width="21" height="14.5" rx="3.5" fill="#fff"/>
+    <rect x="54.2" y="57.5" width="2.7" height="14.5" fill="#ffc21a"/>
+    <rect x="63.1" y="57.5" width="2.7" height="14.5" fill="#ffc21a"/>
+    <path d="M30 70C31 56 36 45 47 38" fill="none" stroke="#6ea0ff" stroke-width="1.8" stroke-dasharray="0.1 4.5" stroke-linecap="round"/>
+    <use href="#p-aviao" fill="#ffc21a" transform="translate(45 30) rotate(55) scale(0.55)"/>
+  </symbol>
+
+  <!-- 3: mala com órbita de voo -->
+  <symbol id="s-3" viewBox="0 0 120 120">
+    <g transform="rotate(-16 60 64)">
+      <path d="M6 64A54 17 0 0 1 114 64" fill="none" stroke="#ffc21a" stroke-width="3.6" stroke-linecap="round" stroke-opacity="0.85"/>
+    </g>
+    <path d="M50 31V22.5A4.5 4.5 0 0 1 54.5 18H65.5A4.5 4.5 0 0 1 70 22.5V31" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+    <rect x="35" y="30" width="50" height="70" rx="11" fill="url(#g-azul-lado)"/>
+    <g stroke="#fff" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round">
+      <path d="M46 40V90"/><path d="M55.3 40V90"/><path d="M64.7 40V90"/><path d="M74 40V90"/>
+    </g>
+    <path d="M35 46V41A11 11 0 0 1 46 30H52" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="44" cy="105" r="4.5" fill="#6ea0ff"/>
+    <circle cx="76" cy="105" r="4.5" fill="#6ea0ff"/>
+    <g transform="rotate(-16 60 64)">
+      <path d="M114 64A54 17 0 0 1 6 64" fill="none" stroke="#ffc21a" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+    <use href="#p-aviao" fill="#ffc21a" transform="translate(112 49) rotate(-16) translate(-10 -12) scale(0.85)"/>
+  </symbol>
+
+  <!-- 4: cena "da esteira à porta" em ladrilho -->
+  <symbol id="s-4" viewBox="0 0 120 120">
+    <rect x="2" y="2" width="116" height="116" rx="28" fill="url(#g-marinho)"/>
+    <rect x="2.75" y="2.75" width="114.5" height="114.5" rx="27.3" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    <circle cx="90" cy="58" r="30" fill="url(#g-luz)"/>
+    <path d="M76 72V44A14 14 0 0 1 104 44V72Z" fill="url(#g-amarelo)"/>
+    <path d="M76 72V44A14 14 0 0 1 104 44V72" fill="none" stroke="#e8eefc" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M76 45L67 40V77L76 72Z" fill="#2563eb"/>
+    <circle cx="70" cy="58" r="1.4" fill="#ffc21a"/>
+    <path d="M60 72H112" stroke="#e8eefc" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.6"/>
+    <use href="#p-aviao" fill="#e8eefc" transform="translate(27 27) rotate(120) translate(-12 -12) scale(0.95)"/>
+    <path d="M38 33C46 40 44 52 38 60" fill="none" stroke="#6ea0ff" stroke-width="1.8" stroke-dasharray="0.1 4.5" stroke-linecap="round"/>
+    <ellipse cx="34" cy="94" rx="23" ry="8.5" fill="#16244a" stroke="#6ea0ff" stroke-width="4.5"/>
+    <ellipse cx="34" cy="94" rx="13" ry="4" fill="none" stroke="#6ea0ff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M30 73V70.5A2 2 0 0 1 32 68.5H36A2 2 0 0 1 38 70.5V73" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <rect x="24.5" y="72.5" width="19" height="15" rx="3" fill="#fff"/>
+    <rect x="32.5" y="72.5" width="3" height="15" fill="#ffc21a"/>
+    <path d="M48 85C62 89 68 75 79 73" fill="none" stroke="#ffc21a" stroke-width="3.4" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 5: mala alada -->
+  <symbol id="s-5" viewBox="0 0 120 120">
+    <path d="M48 46L103 24C109 21.8 113 28 108.5 31.2L89 48Z" fill="url(#g-amarelo)"/>
+    <path d="M48 62L109 44C115 42.5 118 49 112.5 52L91 64Z" fill="#6ea0ff"/>
+    <path d="M48 78L103 66C109 65 110.5 71 105 73.4L87 80Z" fill="#3b7bff"/>
+    <path d="M27 41V32.5A4.5 4.5 0 0 1 31.5 28H43.5A4.5 4.5 0 0 1 48 32.5V41" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+    <rect x="13" y="40" width="49" height="58" rx="10" fill="url(#g-azul-lado)"/>
+    <g stroke="#fff" stroke-opacity="0.24" stroke-width="3" stroke-linecap="round">
+      <path d="M25 50V88"/><path d="M37.5 50V88"/><path d="M50 50V88"/>
+    </g>
+    <path d="M13 55V50A10 10 0 0 1 23 40H29" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="23" cy="103" r="4.5" fill="#ffc21a"/>
+    <circle cx="52" cy="103" r="4.5" fill="#ffc21a"/>
+  </symbol>
+</svg>
+
+<main class="wrap">
+
+  <header class="intro">
+    <span class="eyebrow">Milebag · identidade visual · rodada 2</span>
+    <h1>Cinco marcas com mais presença para o Milebag</h1>
+    <p class="lead">Nesta rodada os símbolos ganharam camadas, volume, detalhes do mundo da aviação (etiqueta, esteira, rota de voo, porta de entrega) e uma assinatura completa com slogan. O slogan também ajuda a explicar o negócio: quem lê a logo sai sabendo que o Milebag <strong>entrega bagagens</strong>.</p>
+    <div class="brief">
+      <div>
+        <h3>Ponto de partida</h3>
+        <p>Mensagem central da campanha, “Da esteira do aeroporto à porta do passageiro”, e o visual “A jornada da mala” da página institucional.</p>
+      </div>
+      <div>
+        <h3>Onde precisa funcionar</h3>
+        <p>Cabeçalho do site, ícone do app do motorista, favicon, perfil redondo do LinkedIn, relatório quinzenal, folheto e crachá.</p>
+      </div>
+      <div>
+        <h3>Paleta da página institucional</h3>
+        <div class="chips">
+          <span class="chip"><i style="background:#0b1530"></i>#0b1530</span>
+          <span class="chip"><i style="background:#2563eb"></i>#2563eb</span>
+          <span class="chip"><i style="background:#6ea0ff"></i>#6ea0ff</span>
+          <span class="chip"><i style="background:#ffc21a"></i>#ffc21a</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== 1 ===================== -->
+  <section class="option recomendada" id="opcao-1">
+    <div class="option-head">
+      <span class="option-letter">1</span>
+      <h2>A mala que é um “m”</h2>
+      <p class="tagline">O corpo da mala forma a letra m, com alça, rodinhas e uma etiqueta amarela de bagagem pendurada.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#s-1"/></svg><span class="txt"><span class="wm">mile<b>bag</b></span><span class="slogan">Entrega de bagagens</span></span></div>
+        <span class="stage-note">fundo marinho #0b1530</span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#s-1"/></svg><span class="txt"><span class="wm">mile<b>bag</b></span><span class="slogan">Entrega de bagagens</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72 on-dark"><svg aria-hidden="true"><use href="#s-1"/></svg></div><figcaption>app</figcaption></figure>
+          <figure><div class="app s44 round on-light"><svg aria-hidden="true"><use href="#s-1"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true" style="color:var(--fg-soft)"><use href="#s-1"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true" style="color:var(--fg-soft)"><use href="#s-1"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Milebag cuida de malas despachadas.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>Junta três leituras num desenho só: a inicial do nome, a mala e a etiqueta que a companhia fotografa para registrar a bagagem encontrada. Sem a etiqueta, o “m” continua legível como favicon. É um símbolo que só o Milebag pode ter, porque nasce da própria letra.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Louis Vuitton e Rimowa:</strong> mala como objeto de marca, com detalhes de acabamento.</li>
+          <li><strong>Pinterest e Beats:</strong> a inicial que vira um objeto reconhecível.</li>
+          <li><strong>Mercado Livre:</strong> um gesto do dia a dia (o aperto de mão) virando símbolo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- ===================== 2 ===================== -->
+  <section class="option" id="opcao-2">
+    <div class="option-head">
+      <span class="option-letter">2</span>
+      <h2>Selo de entrega</h2>
+      <p class="tagline">Um emblema circular, como um carimbo de despacho: o slogan contorna o anel e, no centro, a mala no pin chega depois da rota do avião.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <div class="lockup big" style="--s:132px"><svg class="sym" aria-hidden="true"><use href="#s-2"/></svg><span class="txt"><span class="wm caps">Milebag</span><span class="slogan">Da esteira à porta</span></span></div>
+        <span class="stage-note">fundo marinho #0b1530</span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:76px"><svg class="sym" aria-hidden="true"><use href="#s-2"/></svg><span class="txt"><span class="wm caps">Milebag</span><span class="slogan">Da esteira à porta</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72 round full" style="background:transparent;box-shadow:none"><svg aria-hidden="true"><use href="#s-2"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><div class="app s44 round full" style="background:transparent;box-shadow:none"><svg aria-hidden="true"><use href="#s-2"/></svg></div><figcaption>44 px</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#s-2"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#s-2"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Uma empresa séria de entrega, com assinatura própria.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>É a opção mais “institucional”: tem cara de carimbo de conferido, combina com o comprovante de entrega e fica muito bem em folheto, adesivo de carro e crachá do motorista. O texto do anel some abaixo de 32 px, então o favicon usa só o centro.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Starbucks e Harley-Davidson:</strong> emblema circular com nome no anel.</li>
+          <li><strong>Correios:</strong> a linguagem do carimbo postal e do despacho.</li>
+          <li><strong>Lufthansa:</strong> o símbolo de aviação dentro de um círculo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- ===================== 3 ===================== -->
+  <section class="option" id="opcao-3">
+    <div class="option-head">
+      <span class="option-letter">3</span>
+      <h2>Mala em órbita</h2>
+      <p class="tagline">Uma mala de casco rígido, com frisos e brilho, envolvida pela rota amarela de um avião que dá a volta nela.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#s-3"/></svg><span class="txt"><span class="wm">mile<b>bag</b></span><span class="slogan">Logística de bagagens</span></span></div>
+        <span class="stage-note">fundo marinho #0b1530</span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#s-3"/></svg><span class="txt"><span class="wm">mile<b>bag</b></span><span class="slogan">Logística de bagagens</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72" style="background:#0b1530"><svg aria-hidden="true"><use href="#s-3"/></svg></div><figcaption>app</figcaption></figure>
+          <figure><div class="app s44 round" style="background:#ffffff"><svg aria-hidden="true"><use href="#s-3"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#s-3"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#s-3"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Bagagem que veio de avião e está sendo acompanhada.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>A órbita passa por trás e pela frente da mala, o que dá profundidade e movimento sem animação. Une os dois públicos: o avião fala com a companhia aérea, a mala com a empresa de entrega. Tem o maior impacto visual das cinco no palco escuro.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Embratel e NASA:</strong> a órbita como sinal de alcance e controle.</li>
+          <li><strong>LATAM e Azul:</strong> aviação com cor forte e gesto de movimento.</li>
+          <li><strong>Samsonite:</strong> o casco rígido com frisos como ícone da mala.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- ===================== 4 ===================== -->
+  <section class="option" id="opcao-4">
+    <div class="option-head">
+      <span class="option-letter">4</span>
+      <h2>Da esteira à porta</h2>
+      <p class="tagline">A jornada inteira num ícone: o avião, a mala na esteira, a rota pontilhada e a porta iluminada do passageiro.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#s-4"/></svg><span class="txt"><span class="wm">Mile<b>bag</b></span><span class="slogan">Da esteira à porta</span></span></div>
+        <span class="stage-note">fundo marinho #0b1530</span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#s-4"/></svg><span class="txt"><span class="wm">Mile<b>bag</b></span><span class="slogan">Da esteira à porta</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><svg class="app s72 full" aria-hidden="true" style="box-shadow:none"><use href="#s-4"/></svg><figcaption>app</figcaption></figure>
+          <figure><svg class="app s44 full" aria-hidden="true" style="box-shadow:none"><use href="#s-4"/></svg><figcaption>44 px</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#s-4"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#s-4"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Pegam a mala no aeroporto e entregam na minha casa.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>É a única que conta o serviço completo sem uma palavra, e é literalmente o slogan da campanha. Já nasce como ícone de app, e a porta amarela vira o “Entregue” do site. É a mais ilustrada: em 16 px aparecem só a porta e a esteira, por isso pede um favicon próprio.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Instagram e Waze:</strong> ícones de app que mostram uma pequena cena.</li>
+          <li><strong>Airbnb:</strong> o “chegar em casa” como promessa da marca.</li>
+          <li><strong>Loggi e Rappi:</strong> entrega brasileira contada pelo ícone do app.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- ===================== 5 ===================== -->
+  <section class="option" id="opcao-5">
+    <div class="option-head">
+      <span class="option-letter">5</span>
+      <h2>Mala alada</h2>
+      <p class="tagline">Uma mala com asa de três faixas, nas cores da marca, e o nome em itálico, como quem está de saída.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#s-5"/></svg><span class="txt"><span class="wm caps skew">Milebag</span><span class="slogan">Entrega de bagagens</span></span></div>
+        <span class="stage-note">fundo marinho #0b1530</span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#s-5"/></svg><span class="txt"><span class="wm caps skew">Milebag</span><span class="slogan">Entrega de bagagens</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72" style="background:#0b1530"><svg aria-hidden="true"><use href="#s-5"/></svg></div><figcaption>app</figcaption></figure>
+          <figure><div class="app s44 round" style="background:#ffffff"><svg aria-hidden="true"><use href="#s-5"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#s-5"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#s-5"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Entrega rápida de bagagens.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>A asa é o símbolo clássico da aviação e da rapidez, e as três faixas (amarelo, azul-claro e azul) apresentam a paleta inteira num gesto só. O nome em caixa alta inclinada reforça a velocidade. É a mais enérgica das cinco, boa para adesivo de carro e uniforme.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Hermès e Goodyear:</strong> a asa do mensageiro como sinal de entrega.</li>
+          <li><strong>Embraer e GOL:</strong> aviação brasileira com faixas de movimento.</li>
+          <li><strong>DHL:</strong> nome inclinado e linhas de velocidade.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="comparacao">
+    <span class="eyebrow">Comparação</span>
+    <h2>Como cada opção se sai no que importa</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Opção</th><th>Diz “bagagem”</th><th>Diz “entrega”</th><th>Funciona em 16 px</th><th>Exclusividade</th><th>Melhor uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 · Mala “m”</td><td><span class="dot alto"></span>Alto</td><td><span class="dot medio"></span>Pela etiqueta</td><td><span class="dot alto"></span>Sim</td><td><span class="dot alto"></span>Alta</td><td>Marca principal e app</td></tr>
+          <tr><td>2 · Selo</td><td><span class="dot alto"></span>Alto</td><td><span class="dot alto"></span>Alto</td><td><span class="dot medio"></span>Só o centro</td><td><span class="dot medio"></span>Média</td><td>Impressos, adesivo, crachá</td></tr>
+          <tr><td>3 · Órbita</td><td><span class="dot alto"></span>Alto</td><td><span class="dot medio"></span>Médio</td><td><span class="dot medio"></span>Com ajuste</td><td><span class="dot medio"></span>Média</td><td>Site e redes sociais</td></tr>
+          <tr><td>4 · Esteira à porta</td><td><span class="dot alto"></span>Alto</td><td><span class="dot alto"></span>Alto</td><td><span class="dot baixo"></span>Pede versão própria</td><td><span class="dot alto"></span>Alta</td><td>Ícone do app</td></tr>
+          <tr><td>5 · Mala alada</td><td><span class="dot alto"></span>Alto</td><td><span class="dot alto"></span>Alto</td><td><span class="dot alto"></span>Sim</td><td><span class="dot medio"></span>Média</td><td>Frota e uniforme</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="verdict">
+      <span class="eyebrow" style="color:#ffc21a">Recomendação</span>
+      <h3>Opção 1 como marca principal, com a 2 como selo</h3>
+      <p>A <strong>mala que é um “m”</strong> é a mais proprietária: une o nome, a mala e a etiqueta de bagagem, e continua clara do outdoor ao favicon. O <strong>selo de entrega</strong> entra como peça de apoio, onde a marca precisa de mais cerimônia: comprovante, folheto, adesivo no carro do motorista e crachá. Para isso, o centro do selo passaria a usar a mala “m” no lugar do pin.</p>
+    </div>
+  </section>
+
+</main>
