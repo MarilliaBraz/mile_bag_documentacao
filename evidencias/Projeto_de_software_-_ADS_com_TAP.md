@@ -189,9 +189,9 @@ Não integram esta versão: integração eletrônica direta com os sistemas das 
 
 **Código/ID do Projeto:** MLB-2026-01
 
-**Cliente/Organização:** Empresa terceirizada de entrega domiciliar de bagagens sediada em Goiânia (GO), participante do estudo de caso; no modelo SaaS, as demais empresas de entrega assinantes do serviço.
+**Cliente/Organização:** Mile Hub, empresa de entrega domiciliar de bagagens sediada em Goiânia (GO), participante do estudo de caso; no modelo SaaS, as demais empresas de entrega assinantes do serviço.
 
-**Patrocinador (Sponsor):** Direção da empresa Mile Hub Ltda, Inácio Barros Brito.
+**Patrocinador (Sponsor):** Mile Hub (empresa parceira), representada por Inácio Brito.
 
 **Gerente do Projeto:** Marillia Braz Neves Brito
 
@@ -354,7 +354,7 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 
 | Stakeholder                     | Papel                                                                               | Interesse/Influência |
 |---------------------------------|-------------------------------------------------------------------------------------|----------------------|
-| Direção da empresa de entrega   | Patrocinador                                                                        | Alto                 |
+| Direção da Mile Hub (Inácio Brito)   | Patrocinador                                                                        | Alto                 |
 | Administração / back-office     | Usuário principal                                                                   | Alto                 |
 | Motoristas                      | Usuários em campo                                                                   | Alto                 |
 | Companhias aéreas contratantes  | Destinatárias da prestação de contas e usuárias do cadastro de bagagens encontradas | Alto                 |
@@ -538,7 +538,7 @@ Na expansão comercial do serviço podem surgir outros custos, fora do escopo de
 
 A aprovação deste documento representa a autorização formal para o início do projeto, considerando os objetivos, escopo, entregas, premissas, restrições, riscos e demais condições apresentadas neste documento.
 
-**Patrocinador:** Inácio Barros Brito
+**Patrocinador:** Inácio Brito (Mile Hub)
 
 Assinatura: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
