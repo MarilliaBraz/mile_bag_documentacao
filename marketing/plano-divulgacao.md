@@ -23,16 +23,19 @@
 
 ### Primário — empresas de entrega de bagagens extraviadas
 
-> Dono ou gerente de operação de uma empresa que entrega bagagens extraviadas para as companhias, com uma equipe de motoristas, que hoje recebe BDO por e-mail ou papel, monta rota na mão e fecha a quinzena em planilha. Descobre soluções por indicação, grupos de WhatsApp do setor e LinkedIn. Quer menos retrabalho, comprovante que encerre discussão e fechamento sem erro.
+> Dono ou gerente de operação de uma empresa que entrega bagagens extraviadas para as companhias, de grande porte ou local, que terceiriza o serviço dos motoristas. Recebe o BDO por e-mail e, daí em diante, está num de dois cenários: repassa o BDO para um aplicativo adaptado, que não atende a parte financeira, ou nem usa aplicativo e registra tudo pelo WhatsApp, com fotos e planilhas. Nos dois casos fecha a quinzena em planilha. Descobre soluções por indicação, grupos de WhatsApp do setor e LinkedIn. Quer menos retrabalho, comprovante que encerre discussão e fechamento sem erro.
 
 - **Dores:** BDO solto, digitação de endereço, rota improvisada, falta de prova de entrega, ligações do passageiro, fechamento manual com quilômetros e pedágios.
+- **Dois perfis, duas conversas:**
+  - **Já usa aplicativo:** o campo está resolvido; a dor é o que o aplicativo não faz (leitura do BDO, tarifa negociada, fechamento). A conversa mostra uma experiência completamente diferente, que vai até o pagamento do motorista.
+  - **Opera pelo WhatsApp:** a dor é tudo espalhado entre conversas, fotos e planilhas. A conversa mostra a grande diferença e a comodidade de ter tudo num lugar só.
 - **Estágio de compra:** consciente do problema, sem buscar ativamente uma solução. Precisa **ver funcionando**.
 
 ### Secundário — companhias aéreas (bagagem encontrada / Lost & Found)
 
-> Supervisor ou gerente de bagagens de uma companhia num aeroporto, que tem malas encontradas esperando, procura etiquetas em grupos de WhatsApp e não sabe em que etapa está a entrega depois que a bagagem sai do aeroporto.
+> Supervisor ou gerente de bagagens de uma companhia num aeroporto, que tem malas encontradas esperando, procura etiquetas em grupos de WhatsApp e não sabe em que etapa está a entrega depois que a bagagem sai do aeroporto. As malas que não encontraram o dono são fotografadas e enviadas para um grupo de WhatsApp, onde se perdem no meio da conversa.
 
-- **Dores:** registro manual da bagagem encontrada, busca de etiqueta entre bases, falta de visibilidade da entrega, passageiro cobrando.
+- **Dores:** mala sem dono divulgada só por foto em grupo de WhatsApp, registro manual da bagagem encontrada, busca de etiqueta entre bases, falta de visibilidade da entrega, passageiro cobrando.
 - **Estágio de compra:** decisão lenta e corporativa. A porta de entrada costuma ser a **base local** e a empresa de entrega que já atende a companhia.
 
 ### Onde estão
@@ -49,6 +52,9 @@
 | Empresa de entrega | "O BDO chega pronto, o motorista recebe aviso e segue a rota no celular, mesmo sem internet." | Telas da jornada; vídeo curto do app |
 | Empresa de entrega | "Comprovante com foto, assinatura e local encerra a discussão sobre a entrega." | Tela do comprovante |
 | Empresa de entrega | "O fechamento da quinzena sai calculado, com quilômetros, pedágios e tarifas, e o motorista confere o dele." | Tela do relatório quinzenal |
+| Empresa que já usa aplicativo | "Seu aplicativo para na entrega. O Milebag vai até o pagamento do motorista." | Telas de tarifas e fechamento |
+| Empresa que opera pelo WhatsApp | "Sai a foto no grupo e a planilha no fim da quinzena; entra um lugar só para BDO, rota, comprovante e pagamento." | Telas da jornada do motorista |
+| Companhia aérea | "A mala sem dono deixa de ser foto perdida no grupo de WhatsApp e passa a ser um registro que qualquer base encontra." | Telas de registro sem etiqueta e busca nacional |
 | Companhia aérea | "Registre a mala pela foto da etiqueta e encaminhe para a parceira em poucos toques — e veja a etapa até o 'entregue'." | Telas de registro, ficha e etapa |
 | Os dois | "O passageiro acompanha a entrega por um link, sem ligar para ninguém." | Página "Acompanhe sua bagagem" |
 

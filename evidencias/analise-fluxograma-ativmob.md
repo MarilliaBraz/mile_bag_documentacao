@@ -8,6 +8,8 @@
 
 **Objetivo:** verificar se o MileBag (hoje só especificado, sem código ainda em `mile_bag_app/`) cobre todos os passos do ciclo do ATIVMOB — o app atual que o projeto pretende substituir (ver `evidencias/pesquisa-entregadores.md`, satisfação 3/5) — e identificar pontos de melhoria.
 
+> **Atualização de 2026-11-16** (ver `sessao/2026-11-16.md`): o ATIVMOB é o aplicativo adaptado usado por **parte** do mercado, e **não atende a parte financeira**. As demais empresas de entrega não usam aplicativo algum e registram toda a operação pelo WhatsApp, com fotos e planilhas. Esta análise cobre só o primeiro cenário; para o segundo, o grupo "Monitoramentos" citado abaixo não é exceção, é a operação inteira.
+
 ---
 
 ## 1. Mapeamento passo a passo

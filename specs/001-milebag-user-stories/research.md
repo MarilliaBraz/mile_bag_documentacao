@@ -29,7 +29,7 @@ Este documento resolve os itens marcados `NEEDS CLARIFICATION` no Technical Cont
 
 **Decision**: Tabelas compartilhadas com coluna discriminadora de tenant e Row Level Security (RLS) nativa do PostgreSQL, com a identidade do tenant propagada via claim no token JWT e aplicada por interceptador/filtro a cada requisição.
 
-**Rationale**: Decisão já tomada e justificada no documento de evidência (Quadro 2, seção 2.4): menor custo por tenant, atualização única do sistema e provisionamento imediato de novos tenants (FR-001), coerentes com o público-alvo de empresas pequenas e médias sem estrutura de TI própria. Banco por tenant ou schema por tenant foram descartados na própria fonte por custo e degradação de manutenção.
+**Rationale**: Decisão já tomada e justificada no documento de evidência (Quadro 2, seção 2.4): menor custo por tenant, atualização única do sistema e provisionamento imediato de novos tenants (FR-001), coerentes com um público-alvo que vai de empresas de grande porte a empresas locais sem estrutura de TI própria (revisado em 2026-11-16, ver `../../sessao/2026-11-16.md`). Banco por tenant ou schema por tenant foram descartados na própria fonte por custo e degradação de manutenção.
 
 **Alternatives considered**: Já registrados e descartados na fonte — ver Quadro 2 do documento de evidência. Não há necessidade de nova pesquisa.
 

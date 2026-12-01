@@ -9,6 +9,8 @@
 
 **Objetivo:** identificar o que essas evidências confirmam do escopo atual (reforço de prioridade) e o que aponta para lacunas ainda não cobertas por nenhuma RF/RN/RD/RI/HU — candidatas a novos itens.
 
+> **Atualização de 2026-11-16** (ver `sessao/2026-11-16.md`): três fatos novos da operação, que não vieram destas pesquisas, ampliam o contexto: (1) as empresas de entrega vão das de grande porte às locais, todas com motoristas terceirizados; (2) depois do BDO por e-mail, parte usa um aplicativo adaptado sem a parte financeira e parte opera só pelo WhatsApp, com fotos e planilhas; (3) as malas que não encontraram o dono são fotografadas e enviadas a um grupo de WhatsApp, problema tratado pelas HU34 a HU36.
+
 ---
 
 ## 1. Achados que **reforçam** requisitos já existentes

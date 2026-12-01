@@ -1,0 +1,610 @@
+<title>Logo Milebag</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: prancha técnica de marca. Cada opção ocupa uma faixa: palco escuro com grade de construção
+   à esquerda, fundo claro e ícones à direita, defesa embaixo. Âmbar só aparece como "sinal de destino". */
+:root {
+  --tinta: #060a14;
+  --marinho: #0b1530;
+  --aco: #131f3d;
+  --azul: #2563eb;
+  --azul-claro: #6ea0ff;
+  --titanio: #c9d2e3;
+  --ambar: #ffc21a;
+  --branco: #ffffff;
+  --bg: #060a14;
+  --surface: #0d1427;
+  --fg: #e6ebf5;
+  --fg-soft: #94a1bd;
+  --line: rgba(201, 210, 227, 0.12);
+  --grid: rgba(110, 160, 255, 0.07);
+  --accent: #6ea0ff;
+  --panel-light-border: transparent;
+  --font-display: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #eef1f7; --surface: #ffffff; --fg: #0b1530; --fg-soft: #4c5a78;
+    --line: rgba(11, 21, 48, 0.12); --grid: rgba(37, 99, 235, 0.06); --accent: #2563eb;
+    --panel-light-border: rgba(11, 21, 48, 0.12);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #eef1f7; --surface: #ffffff; --fg: #0b1530; --fg-soft: #4c5a78;
+  --line: rgba(11, 21, 48, 0.12); --grid: rgba(37, 99, 235, 0.06); --accent: #2563eb;
+  --panel-light-border: rgba(11, 21, 48, 0.12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap {
+  max-width: 1160px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 56px 80px;
+  display: grid; gap: 72px;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+
+/* ---------- abertura ---------- */
+.intro { display: grid; gap: 28px; }
+.intro h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.02; font-weight: 700; font-stretch: 118%; letter-spacing: -0.02em; max-width: 18ch; }
+.intro .lead { font-size: 1.1rem; color: var(--fg-soft); max-width: 66ch; }
+.brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.brief > div { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; min-width: 0; align-content: start; }
+.brief h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-soft); }
+.brief p { font-size: 0.96rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--fg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px 4px 5px; }
+.chip i { width: 16px; height: 16px; border-radius: 2px; display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); }
+
+/* ---------- opção ---------- */
+.option { display: grid; gap: 24px; scroll-margin-top: 24px; }
+.option-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 6px; align-items: baseline; }
+.option-code { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 2px 8px; align-self: center; }
+.option-head h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 700; font-stretch: 112%; letter-spacing: -0.015em; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.option-head .tagline { grid-column: 2; color: var(--fg-soft); font-size: 1rem; max-width: 72ch; }
+.badge { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: var(--ambar); color: var(--marinho); }
+
+.board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 12px; }
+.stage { border-radius: 14px; display: grid; place-items: center; padding: 56px 24px; min-height: 340px; position: relative; overflow: hidden; }
+.on-dark { background: var(--marinho); color: var(--titanio); }
+.on-dark.stage {
+  background:
+    linear-gradient(rgba(110,160,255,0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(110,160,255,0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(90% 80% at 85% 0%, rgba(37, 99, 235, 0.30), transparent 65%),
+    var(--tinta);
+  box-shadow: inset 0 0 0 1px rgba(110,160,255,0.14);
+}
+.on-light { background: var(--branco); color: var(--marinho); border: 1px solid var(--panel-light-border); }
+.stage-note { position: absolute; left: 16px; bottom: 12px; right: 16px; display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; opacity: 0.55; }
+.stage-note span:last-child { text-align: right; }
+.crop { position: absolute; width: 14px; height: 14px; border-color: rgba(110,160,255,0.45); border-style: solid; border-width: 0; }
+.crop.tl { top: 14px; left: 14px; border-top-width: 1px; border-left-width: 1px; }
+.crop.tr { top: 14px; right: 14px; border-top-width: 1px; border-right-width: 1px; }
+.side { display: grid; gap: 12px; grid-template-rows: auto 1fr; min-width: 0; }
+.side .stage { min-height: 170px; padding: 32px 16px; }
+.icons { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); padding: 20px; display: flex; align-items: flex-end; justify-content: space-around; gap: 12px; flex-wrap: wrap; }
+.icons figure { margin: 0; display: grid; justify-items: center; gap: 8px; }
+.icons figcaption { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); }
+.app { border-radius: 22%; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(255,255,255,0.08); }
+.app svg { width: 74%; height: 74%; }
+.app.round { border-radius: 50%; }
+.app.s72 { width: 72px; height: 72px; }
+.app.s44 { width: 44px; height: 44px; }
+.app.ink { background: linear-gradient(160deg, #142247, #060a14); }
+.app.paper { background: #ffffff; box-shadow: 0 6px 18px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(11,21,48,0.1); }
+.fav { width: 16px; height: 16px; display: block; }
+.fav32 { width: 32px; height: 32px; display: block; }
+
+/* ---------- assinatura ---------- */
+.lockup { --s: 96px; display: inline-flex; align-items: center; gap: calc(var(--s) * 0.22); }
+.lockup .sym { width: var(--s); height: var(--s); flex-shrink: 0; display: block; }
+.lockup .txt { display: grid; gap: calc(var(--s) * 0.09); }
+.wm { font-family: var(--font-display); line-height: 0.92; white-space: nowrap; font-size: calc(var(--s) * 0.5); }
+.wm.lower { font-weight: 600; font-stretch: 108%; letter-spacing: -0.035em; }
+.wm.lower b { font-weight: 400; }
+.wm.caps { text-transform: uppercase; font-weight: 600; font-stretch: 125%; letter-spacing: 0.06em; font-size: calc(var(--s) * 0.34); }
+.wm.heavy { text-transform: uppercase; font-weight: 800; font-stretch: 125%; letter-spacing: 0.02em; font-size: calc(var(--s) * 0.36); }
+.slogan {
+  font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; white-space: nowrap;
+  font-size: calc(var(--s) * 0.105); letter-spacing: 0.24em;
+  display: flex; align-items: center; gap: 0.9em;
+}
+.slogan::before { content: ""; width: 0.55em; height: 0.55em; background: var(--ambar); flex-shrink: 0; }
+.on-dark .wm { color: #ffffff; }
+.on-dark .wm b { color: var(--titanio); }
+.on-dark .slogan { color: var(--titanio); }
+.on-light .wm { color: var(--marinho); }
+.on-light .wm b { color: #42507a; }
+.on-light .slogan { color: #42507a; }
+
+/* ---------- defesa ---------- */
+.defense { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.defense > div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.defense h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-soft); }
+.defense p, .defense li { font-size: 0.97rem; }
+.defense ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.reads { font-family: var(--font-display); font-weight: 600; font-stretch: 108%; font-size: 1.12rem; line-height: 1.35; }
+.reads::before { content: "“"; color: var(--accent); }
+.reads::after { content: "”"; color: var(--accent); }
+hr.sep { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* ---------- aplicação: etiqueta ---------- */
+.apply { display: grid; gap: 20px; }
+.apply h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-stretch: 112%; letter-spacing: -0.015em; }
+.apply-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; }
+.tagcard {
+  border-radius: 14px; background: #ffffff; color: var(--marinho); border: 1px solid var(--panel-light-border);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); overflow: hidden; min-width: 0;
+}
+.tag-stub { background: var(--marinho); display: grid; align-content: space-between; justify-items: center; padding: 18px 14px; gap: 16px; }
+.tag-stub .hole { width: 18px; height: 18px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 4px var(--ambar); }
+.tag-stub svg { width: 52px; height: 52px; }
+.tag-body { padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.tag-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tag-top .wm { font-size: 22px; }
+.tag-code { font-family: var(--font-mono); font-size: 12px; color: #42507a; letter-spacing: 0.08em; }
+.route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.route b { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1; letter-spacing: 0.02em; }
+.route small { display: block; font-family: var(--font-mono); font-size: 11px; color: #42507a; letter-spacing: 0.06em; margin-top: 4px; }
+.route .path { height: 2px; background: repeating-linear-gradient(90deg, #2563eb 0 6px, transparent 6px 11px); position: relative; }
+.route .path::after { content: ""; position: absolute; right: -2px; top: -4px; width: 10px; height: 10px; background: var(--ambar); }
+.barcode { height: 46px; background: repeating-linear-gradient(90deg, #0b1530 0 3px, transparent 3px 5px, #0b1530 5px 6px, transparent 6px 9px, #0b1530 9px 13px, transparent 13px 15px, #0b1530 15px 16px, transparent 16px 20px); }
+.tag-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
+.status { display: inline-flex; align-items: center; gap: 8px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+.appbar { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); padding: 18px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.appbar-head { display: flex; align-items: center; gap: 10px; }
+.appbar-head svg { width: 28px; height: 28px; }
+.appbar-head span { font-family: var(--font-display); font-weight: 600; font-stretch: 108%; letter-spacing: -0.03em; font-size: 20px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.steps li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.94rem; }
+.steps li i { width: 10px; height: 10px; border: 2px solid var(--azul-claro); border-radius: 50%; }
+.steps li.done i { background: var(--azul-claro); }
+.steps li.now i { border-color: var(--ambar); background: var(--ambar); }
+.steps time { font-family: var(--font-mono); font-size: 12px; color: var(--fg-soft); font-variant-numeric: tabular-nums; }
+
+/* ---------- comparação ---------- */
+.compare { display: grid; gap: 20px; }
+.compare h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-stretch: 112%; letter-spacing: -0.015em; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); font-weight: 500; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-family: var(--font-display); font-weight: 600; font-stretch: 108%; white-space: nowrap; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; }
+.dot.alto { background: #22c55e; }
+.dot.medio { background: var(--ambar); }
+.dot.baixo { background: #f87171; }
+.verdict { border-radius: 14px; padding: 28px; display: grid; gap: 12px; background: var(--marinho); color: #e6ebf5; box-shadow: inset 0 0 0 1px rgba(110,160,255,0.18); }
+.verdict h3 { font-size: 1.4rem; font-stretch: 112%; color: #ffffff; }
+.verdict p { color: #c3cde2; max-width: 74ch; }
+.verdict strong { color: #ffffff; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .board, .apply-row { grid-template-columns: minmax(0, 1fr); }
+  .defense { grid-template-columns: minmax(0, 1fr); }
+  .stage { min-height: 240px; }
+  .option-head .tagline { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .lockup.big { --s: 62px !important; }
+  .side .lockup { --s: 52px !important; }
+  .tagcard { grid-template-columns: minmax(0, 1fr); }
+  .tag-stub { grid-auto-flow: column; justify-content: space-between; align-items: center; }
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+
+<!-- ===================== SÍMBOLOS (viewBox 120, grade de 8 u) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="r3-azul" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7aa8ff"/>
+      <stop offset="0.5" stop-color="#2f6bff"/>
+      <stop offset="1" stop-color="#1d4fd8"/>
+    </linearGradient>
+    <linearGradient id="r3-azul-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f86ff"/>
+      <stop offset="1" stop-color="#1d4fd8"/>
+    </linearGradient>
+    <linearGradient id="r3-frente" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a74ff"/>
+      <stop offset="1" stop-color="#1a45c4"/>
+    </linearGradient>
+    <mask id="r3-furo" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <circle cx="60" cy="26" r="5" fill="#000"/>
+    </mask>
+    <mask id="r3-pinmask" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <rect x="45" y="41" width="30" height="23" rx="4" fill="#000"/>
+      <path d="M53.5 41V37.5A3 3 0 0 1 56.5 34.5H63.5A3 3 0 0 1 66.5 37.5V41" fill="none" stroke="#000" stroke-width="4"/>
+    </mask>
+  </defs>
+
+  <!-- R1: monograma de rota — origem (anel) → m contínuo → destino (âmbar) -->
+  <symbol id="r-1" viewBox="0 0 120 120">
+    <path d="M24 84V46A18 18 0 0 1 60 46V100M60 46A18 18 0 0 1 96 46V82" fill="none" stroke="url(#r3-azul)" stroke-width="13" stroke-linejoin="round"/>
+    <circle cx="24" cy="95" r="5" fill="none" stroke="#6ea0ff" stroke-width="3"/>
+    <rect x="89" y="88" width="14" height="14" fill="#ffc21a"/>
+  </symbol>
+
+  <!-- R2: etiqueta-código — barras de leitura desenham o M -->
+  <symbol id="r-2" viewBox="0 0 120 120">
+    <path d="M30 14H90L98 22V100A6 6 0 0 1 92 106H28A6 6 0 0 1 22 100V22Z" fill="url(#r3-azul-v)" mask="url(#r3-furo)"/>
+    <circle cx="60" cy="26" r="7.5" fill="none" stroke="#ffc21a" stroke-width="2.5"/>
+    <g fill="#ffffff">
+      <rect x="34" y="42" width="6" height="52"/>
+      <rect x="43" y="42" width="3" height="52"/>
+      <rect x="48" y="52" width="4" height="42"/>
+      <rect x="54" y="62" width="2" height="32"/>
+      <rect x="58" y="70" width="4" height="24"/>
+      <rect x="64" y="62" width="2" height="32"/>
+      <rect x="68" y="52" width="4" height="42"/>
+      <rect x="74" y="42" width="3" height="52"/>
+      <rect x="80" y="42" width="6" height="52"/>
+    </g>
+  </symbol>
+
+  <!-- R3: bloco isométrico — a mala como volume técnico -->
+  <symbol id="r-3" viewBox="0 0 120 120">
+    <path d="M68 50L33.4 30L52.4 19L87 39Z" fill="#8db4ff"/>
+    <path d="M68 104L33.4 84V30L68 50Z" fill="url(#r3-frente)"/>
+    <path d="M68 104L87 93V39L68 50Z" fill="#14348f"/>
+    <g stroke="#ffffff" stroke-opacity="0.28" stroke-width="2.6" stroke-linecap="round">
+      <path d="M59.35 92V52"/><path d="M50.7 87V47"/><path d="M42.05 82V42"/>
+    </g>
+    <path d="M67.1 38.5V30.5L53.3 22.5V30.5" fill="none" stroke="#0b1530" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M71.8 57.8L83.2 51.2" stroke="#ffc21a" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- R4: pin de rastreio — mala em contraforma e sinal de telemetria -->
+  <symbol id="r-4" viewBox="0 0 120 120">
+    <path d="M77.7 9.9A42 42 0 0 1 98.1 30.2" fill="none" stroke="#6ea0ff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M81.1 2.7A50 50 0 0 1 105.3 26.9" fill="none" stroke="#6ea0ff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 108C60 108 26 76 26 50A34 34 0 0 1 94 50C94 76 60 108 60 108Z" fill="url(#r3-azul)" mask="url(#r3-pinmask)"/>
+    <rect x="58" y="44" width="4" height="17" fill="#ffc21a"/>
+  </symbol>
+
+  <!-- R5: rede em M — cinco nós de uma malha logística -->
+  <symbol id="r-5" viewBox="0 0 120 120">
+    <path d="M24 94V30L60 70L96 30V94" fill="none" stroke="#6ea0ff" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="24" cy="94" r="8.5" fill="#2563eb"/>
+    <circle cx="24" cy="30" r="8.5" fill="#2563eb"/>
+    <circle cx="60" cy="70" r="8.5" fill="#2563eb"/>
+    <circle cx="96" cy="30" r="8.5" fill="#2563eb"/>
+    <circle cx="96" cy="94" r="10" fill="#ffc21a"/>
+  </symbol>
+</svg>
+
+<main class="wrap">
+
+  <header class="intro">
+    <span class="eyebrow">Milebag · identidade visual · rodada 3</span>
+    <h1>Cinco marcas mais precisas para o Milebag</h1>
+    <p class="lead">Esta rodada troca a ilustração pela engenharia. Os símbolos são construídos numa grade de 8 unidades, com traço constante, poucas peças e nenhum detalhe decorativo. A paleta ficou mais contida: azul elétrico e marinho fazem o trabalho, o titânio dá o acabamento, e o âmbar aparece uma única vez em cada marca, sempre marcando o <strong>destino da mala</strong>.</p>
+    <div class="brief">
+      <div>
+        <h3>Direção</h3>
+        <p>Sofisticado, robusto e tecnológico. A marca precisa parecer uma empresa de logística com rastreio em tempo real, que uma companhia aérea confia para entregar a bagagem extraviada do passageiro.</p>
+      </div>
+      <div>
+        <h3>O que mudou desde a rodada 2</h3>
+        <p>Saíram avião, asas, cenas e brilhos. Entraram geometria pura, tipografia expandida com corte técnico, linguagem de código de barras e de etiqueta de bagagem, e um único ponto de cor.</p>
+      </div>
+      <div>
+        <h3>Paleta</h3>
+        <div class="chips">
+          <span class="chip"><i style="background:#060a14"></i>#060a14</span>
+          <span class="chip"><i style="background:#0b1530"></i>#0b1530</span>
+          <span class="chip"><i style="background:#2563eb"></i>#2563eb</span>
+          <span class="chip"><i style="background:#6ea0ff"></i>#6ea0ff</span>
+          <span class="chip"><i style="background:#c9d2e3"></i>#c9d2e3</span>
+          <span class="chip"><i style="background:#ffc21a"></i>#ffc21a</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== R1 ===================== -->
+  <section class="option" id="opcao-1">
+    <div class="option-head">
+      <span class="option-code">R3·01</span>
+      <h2>Monograma de rota <span class="badge">Recomendada</span></h2>
+      <p class="tagline">Um único traço sai da origem (o anel), desenha o “m” e termina no destino (o quadrado âmbar). As duas curvas do m lembram as alças de uma mala.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <i class="crop tl"></i><i class="crop tr"></i>
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#r-1"/></svg><span class="txt"><span class="wm lower">mile<b>bag</b></span><span class="slogan">Entrega de bagagens</span></span></div>
+        <span class="stage-note"><span>traço 13 u · raio 18 u</span><span>fundo #060a14</span></span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#r-1"/></svg><span class="txt"><span class="wm lower">mile<b>bag</b></span><span class="slogan">Entrega de bagagens</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72 ink"><svg aria-hidden="true"><use href="#r-1"/></svg></div><figcaption>app</figcaption></figure>
+          <figure><div class="app s44 round paper"><svg aria-hidden="true"><use href="#r-1"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#r-1"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#r-1"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Sabem por onde a minha mala passou e onde ela vai chegar.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>É uma letra, uma rota e uma mala ao mesmo tempo, com só três peças. O traço grosso e constante segura bem em 16 px, em bordado de uniforme e em adesivo de carro. O quadrado âmbar vira um sistema: é o mesmo ponto que marca “entregue” no rastreio do site e do app.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Stripe e Linear:</strong> marcas de tecnologia com geometria mínima e um único gesto.</li>
+          <li><strong>Mastercard e Monzo:</strong> poucos elementos, cor usada como função.</li>
+          <li><strong>Mapas de metrô:</strong> a linha contínua com estação de origem e de destino.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="apply" aria-labelledby="apl-titulo">
+    <span class="eyebrow">Aplicação da R3·01</span>
+    <h2 id="apl-titulo">Na etiqueta de entrega e no rastreio do app</h2>
+    <div class="apply-row">
+      <article class="tagcard" aria-label="Exemplo de etiqueta de entrega Milebag">
+        <div class="tag-stub"><span class="hole"></span><svg aria-hidden="true"><use href="#r-1"/></svg></div>
+        <div class="tag-body">
+          <div class="tag-top"><span class="wm lower">mile<b>bag</b></span><span class="tag-code">MB 0957 284113</span></div>
+          <div class="route">
+            <div><b>GRU</b><small>Terminal 2 · esteira 7</small></div>
+            <span class="path" aria-hidden="true"></span>
+            <div style="text-align:right"><b>PIN</b><small>Pinheiros · São Paulo</small></div>
+          </div>
+          <div class="barcode" aria-hidden="true"></div>
+          <div class="tag-foot"><span>Bagagem 1 de 2 · 23 kg</span><span class="status">Em rota</span></div>
+        </div>
+      </article>
+      <div class="appbar" aria-label="Exemplo de linha do tempo de rastreio">
+        <div class="appbar-head"><svg aria-hidden="true"><use href="#r-1"/></svg><span>mile<b style="font-weight:400">bag</b></span></div>
+        <ol class="steps">
+          <li class="done"><i></i><span>Mala localizada pela companhia</span><time>09:12</time></li>
+          <li class="done"><i></i><span>Retirada no GRU, esteira 7</span><time>10:40</time></li>
+          <li class="now"><i></i><span>A caminho de Pinheiros</span><time>11:05</time></li>
+          <li><i></i><span>Entregue ao passageiro</span><time>–</time></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- ===================== R2 ===================== -->
+  <section class="option" id="opcao-2">
+    <div class="option-head">
+      <span class="option-code">R3·02</span>
+      <h2>Etiqueta-código</h2>
+      <p class="tagline">A silhueta de uma etiqueta de bagagem, com ilhós âmbar. Dentro, as barras de leitura sobem e descem até desenhar um M.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <i class="crop tl"></i><i class="crop tr"></i>
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#r-2"/></svg><span class="txt"><span class="wm caps">Milebag</span><span class="slogan">Logística de bagagens</span></span></div>
+        <span class="stage-note"><span>9 barras · eixo simétrico</span><span>fundo #060a14</span></span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#r-2"/></svg><span class="txt"><span class="wm caps">Milebag</span><span class="slogan">Logística de bagagens</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72 ink"><svg aria-hidden="true"><use href="#r-2"/></svg></div><figcaption>app</figcaption></figure>
+          <figure><div class="app s44 round paper"><svg aria-hidden="true"><use href="#r-2"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#r-2"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#r-2"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Cada mala tem código e é rastreada.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>Fala a língua das companhias aéreas: etiqueta, código de barras, leitura. É a mais “infraestrutura” das cinco e passa seriedade para quem vai assinar contrato. Em 16 px as barras se fundem e sobra a etiqueta listrada, que ainda é reconhecível.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Etiqueta IATA de bagagem:</strong> o formato e o código que todo aeroporto lê.</li>
+          <li><strong>IBM:</strong> listras horizontais como assinatura de tecnologia.</li>
+          <li><strong>FedEx:</strong> a mensagem escondida na forma (a seta no espaço negativo).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- ===================== R3 ===================== -->
+  <section class="option" id="opcao-3">
+    <div class="option-head">
+      <span class="option-code">R3·03</span>
+      <h2>Bloco isométrico</h2>
+      <p class="tagline">A mala desenhada como um volume em perspectiva isométrica, com frisos de casco rígido, alça e uma luz âmbar na lateral.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <i class="crop tl"></i><i class="crop tr"></i>
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#r-3"/></svg><span class="txt"><span class="wm heavy">Milebag</span><span class="slogan">Entrega de bagagens</span></span></div>
+        <span class="stage-note"><span>isometria 30° · 3 faces</span><span>fundo #060a14</span></span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#r-3"/></svg><span class="txt"><span class="wm heavy">Milebag</span><span class="slogan">Entrega de bagagens</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72 ink"><svg aria-hidden="true"><use href="#r-3"/></svg></div><figcaption>app</figcaption></figure>
+          <figure><div class="app s44 round paper"><svg aria-hidden="true"><use href="#r-3"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#r-3"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#r-3"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Uma operação sólida, que trata a mala como carga de valor.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>É a mais robusta: tem peso, volume e cara de hardware. A isometria é a linguagem dos diagramas de armazém e de engenharia, o que reforça o lado de logística. Com o nome em caixa alta expandida e pesada, o conjunto lembra marca de equipamento.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Dropbox:</strong> a caixa em perspectiva como símbolo de guarda e transporte.</li>
+          <li><strong>Rimowa:</strong> o casco de frisos paralelos como assinatura da mala premium.</li>
+          <li><strong>Diagramas de armazém:</strong> volumes isométricos da logística.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- ===================== R4 ===================== -->
+  <section class="option" id="opcao-4">
+    <div class="option-head">
+      <span class="option-code">R3·04</span>
+      <h2>Pin de rastreio</h2>
+      <p class="tagline">Um marcador de mapa com a mala recortada em contraforma, uma faixa âmbar no centro dela e dois arcos de sinal emitidos em tempo real.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <i class="crop tl"></i><i class="crop tr"></i>
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#r-4"/></svg><span class="txt"><span class="wm lower">mile<b>bag</b></span><span class="slogan">Da esteira à porta</span></span></div>
+        <span class="stage-note"><span>contraforma · 2 arcos de sinal</span><span>fundo #060a14</span></span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#r-4"/></svg><span class="txt"><span class="wm lower">mile<b>bag</b></span><span class="slogan">Da esteira à porta</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72 ink"><svg aria-hidden="true"><use href="#r-4"/></svg></div><figcaption>app</figcaption></figure>
+          <figure><div class="app s44 round paper"><svg aria-hidden="true"><use href="#r-4"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#r-4"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#r-4"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Consigo ver no mapa onde está a minha mala.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>É a leitura mais imediata para o passageiro, porque todo mundo já conhece o pin dos apps de entrega. A mala em contraforma deixa o desenho leve e elegante. O ponto fraco é a exclusividade: pins são comuns no setor, então a mala recortada precisa ser bem defendida.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Google Maps e Waze:</strong> o pin como promessa de localização exata.</li>
+          <li><strong>Apple AirTag:</strong> rastrear objetos pessoais, com sinal discreto.</li>
+          <li><strong>Loggi:</strong> logística brasileira com marca limpa e tecnológica.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <!-- ===================== R5 ===================== -->
+  <section class="option" id="opcao-5">
+    <div class="option-head">
+      <span class="option-code">R3·05</span>
+      <h2>Rede em M</h2>
+      <p class="tagline">Cinco nós ligados formam um M angular, como um diagrama de malha logística. O último nó, maior e âmbar, é a casa do passageiro.</p>
+    </div>
+    <div class="board">
+      <div class="stage on-dark">
+        <i class="crop tl"></i><i class="crop tr"></i>
+        <div class="lockup big" style="--s:120px"><svg class="sym" aria-hidden="true"><use href="#r-5"/></svg><span class="txt"><span class="wm caps">Milebag</span><span class="slogan">Logística de bagagens</span></span></div>
+        <span class="stage-note"><span>5 nós · 4 conexões</span><span>fundo #060a14</span></span>
+      </div>
+      <div class="side">
+        <div class="stage on-light">
+          <div class="lockup" style="--s:64px"><svg class="sym" aria-hidden="true"><use href="#r-5"/></svg><span class="txt"><span class="wm caps">Milebag</span><span class="slogan">Logística de bagagens</span></span></div>
+        </div>
+        <div class="icons">
+          <figure><div class="app s72 ink"><svg aria-hidden="true"><use href="#r-5"/></svg></div><figcaption>app</figcaption></figure>
+          <figure><div class="app s44 round paper"><svg aria-hidden="true"><use href="#r-5"/></svg></div><figcaption>perfil</figcaption></figure>
+          <figure><svg class="fav32" aria-hidden="true"><use href="#r-5"/></svg><figcaption>32 px</figcaption></figure>
+          <figure><svg class="fav" aria-hidden="true"><use href="#r-5"/></svg><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="defense">
+      <div>
+        <h3>O cliente lê</h3>
+        <p class="reads">Uma plataforma que conecta aeroporto, motorista e passageiro.</p>
+      </div>
+      <div>
+        <h3>Por que funciona</h3>
+        <p>É a mais “startup de tecnologia”: parece diagrama de sistema, combina com apresentação para investidor e com a parte de API e integração com as companhias. Cada nó pode ganhar um papel na comunicação (aeroporto, triagem, motorista, destino). Perde um pouco a leitura de “mala”.</p>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul>
+          <li><strong>Diagramas de rede:</strong> nós e arestas como linguagem de sistema.</li>
+          <li><strong>Mapas de constelação:</strong> pontos que, ligados, formam uma figura.</li>
+          <li><strong>Twilio:</strong> pontos geométricos como marca de infraestrutura.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="comparacao">
+    <span class="eyebrow">Comparação</span>
+    <h2>Como cada opção se sai no que importa</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Opção</th><th>Sofisticação</th><th>Robustez</th><th>Tecnologia</th><th>Diz “bagagem”</th><th>Funciona em 16 px</th><th>Exclusividade</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01 · Monograma de rota</td><td><span class="dot alto"></span>Alta</td><td><span class="dot alto"></span>Alta</td><td><span class="dot alto"></span>Alta</td><td><span class="dot medio"></span>Pelas alças</td><td><span class="dot alto"></span>Sim</td><td><span class="dot alto"></span>Alta</td></tr>
+          <tr><td>02 · Etiqueta-código</td><td><span class="dot medio"></span>Média</td><td><span class="dot alto"></span>Alta</td><td><span class="dot alto"></span>Alta</td><td><span class="dot alto"></span>Alta</td><td><span class="dot medio"></span>Só a silhueta</td><td><span class="dot alto"></span>Alta</td></tr>
+          <tr><td>03 · Bloco isométrico</td><td><span class="dot medio"></span>Média</td><td><span class="dot alto"></span>Muito alta</td><td><span class="dot medio"></span>Média</td><td><span class="dot alto"></span>Alta</td><td><span class="dot medio"></span>Com ajuste</td><td><span class="dot medio"></span>Média</td></tr>
+          <tr><td>04 · Pin de rastreio</td><td><span class="dot alto"></span>Alta</td><td><span class="dot medio"></span>Média</td><td><span class="dot alto"></span>Alta</td><td><span class="dot alto"></span>Alta</td><td><span class="dot alto"></span>Sim</td><td><span class="dot baixo"></span>Baixa</td></tr>
+          <tr><td>05 · Rede em M</td><td><span class="dot alto"></span>Alta</td><td><span class="dot medio"></span>Média</td><td><span class="dot alto"></span>Muito alta</td><td><span class="dot baixo"></span>Baixa</td><td><span class="dot alto"></span>Sim</td><td><span class="dot medio"></span>Média</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="verdict">
+      <span class="eyebrow" style="color:#ffc21a">Recomendação</span>
+      <h3>Monograma de rota como marca principal</h3>
+      <p>O <strong>monograma de rota</strong> é o que melhor junta os três adjetivos do pedido: é sofisticado porque usa um gesto só, robusto porque o traço não quebra em nenhum tamanho, e tecnológico porque nasce da ideia de rastrear origem e destino. A <strong>etiqueta-código</strong> fica como linguagem de apoio, nas etiquetas, no comprovante de entrega e nas apresentações para companhias aéreas, onde o código de barras conversa com o processo delas.</p>
+    </div>
+  </section>
+
+</main>
