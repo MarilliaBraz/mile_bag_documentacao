@@ -189,9 +189,9 @@ Não integram esta versão: integração eletrônica direta com os sistemas das 
 
 **Código/ID do Projeto:** MLB-2026-01
 
-**Cliente/Organização:** Empresa terceirizada de entrega domiciliar de bagagens sediada em Goiânia (GO), participante do estudo de caso; no modelo SaaS, as demais empresas de entrega assinantes do serviço.
+**Cliente/Organização:** Mile Hub, empresa de entrega domiciliar de bagagens sediada em Goiânia (GO), participante do estudo de caso; no modelo SaaS, as demais empresas de entrega assinantes do serviço.
 
-**Patrocinador (Sponsor):** Direção da empresa Mile Hub Ltda, Inácio Barros Brito.
+**Patrocinador (Sponsor):** Mile Hub (empresa parceira), representada por Inácio Brito.
 
 **Gerente do Projeto:** Marillia Braz Neves Brito
 
@@ -216,7 +216,7 @@ Não integram esta versão: integração eletrônica direta com os sistemas das 
 | Versão | Data       | Alteração                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Aprovação                                                                 |
 |--------|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | 1.0    | 10/08/2026 | Versão inicial                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | —                                                                         |
-| 1.1    | 01/12/2026 | Companhias aéreas passam a usar o sistema: cadastro das companhias e dos funcionários, registro de bagagens encontradas com e sem etiqueta, consulta e encaminhamento para entrega (RF26 a RF30, HU33 a HU37). Novos requisitos de reagendamento, alerta de emergência, link “Acompanhe sua bagagem”, aviso de BDO novo, página institucional e correção dos dados do passageiro (RF22 a RF25, RF31, RF32, HU28 a HU32, HU38) e de estabilidade e bateria (RNF11). RF17 a RF20 passam a constar da especificação. Mensagens ao passageiro por Telegram, no lugar do WhatsApp. Revisão de 16/11/2026: perfis das empresas de entrega (grandes e locais, com e sem aplicativo) e registro das bagagens encontradas. CR-08: a captura do BDO por fotografia (RF01, HU01) foi substituída pela inclusão do BDO pela empresa no painel; o recebimento por e-mail (RF21) continua. Atualização com os dados do sistema em 01/12/2026: metodologia (1.5), tecnologias (2.5 e 3.11), premissas, restrições e dependências (3.9), riscos (3.10), orçamento realizado de R\$ 62,36 por mês (3.12), ambiente de produção na VPS da KingHost (7), descrição do desenvolvimento com os testes e as sessões com motoristas (9), considerações finais (10) e referências. | Gerente do projeto (CR-08 em 21/11/2026); aceite do patrocinador pendente |
+| 1.1    | 01/12/2026 | Companhias aéreas passam a usar o sistema: cadastro das companhias e dos funcionários, registro de bagagens encontradas com e sem etiqueta, consulta e encaminhamento para entrega (RF26 a RF30, HU33 a HU37). Novos requisitos de reagendamento, alerta de emergência, link “Acompanhe sua bagagem”, aviso de BDO novo, página institucional e correção dos dados do passageiro (RF22 a RF25, RF31, RF32, HU28 a HU32, HU38) e de estabilidade e bateria (RNF11). RF17 a RF20 passam a constar da especificação. Mensagens ao passageiro por Telegram, no lugar do WhatsApp. Revisão de 16/11/2026: perfis das empresas de entrega (grandes e locais, com e sem aplicativo) e registro das bagagens encontradas. CR-08: a captura do BDO por fotografia (RF01, HU01) foi substituída pela inclusão do BDO pela empresa no painel; o recebimento por e-mail (RF21) continua. Atualização com os dados do sistema em 01/12/2026: metodologia (1.5), tecnologias (2.5 e 3.11), premissas, restrições e dependências (3.9), riscos (3.10), orçamento realizado de R\$ 62,36 por mês (3.12), ambiente de produção na VPS da KingHost (7), descrição do desenvolvimento com os testes e as sessões com motoristas (9), considerações finais (10) e referências. Critérios de sucesso (3.13) da leitura do BDO e do custo ajustados à CR-08 e ao orçamento realizado. | Gerente do projeto (CR-08 em 21/11/2026); aceite do patrocinador pendente |
 
 ### 3.2 CONTEXTO E JUSTIFICATIVA
 
@@ -354,7 +354,7 @@ O objetivo será considerado alcançado quando o sistema estiver implantado e va
 
 | Stakeholder                     | Papel                                                                               | Interesse/Influência |
 |---------------------------------|-------------------------------------------------------------------------------------|----------------------|
-| Direção da empresa de entrega   | Patrocinador                                                                        | Alto                 |
+| Direção da Mile Hub (Inácio Brito)   | Patrocinador                                                                        | Alto                 |
 | Administração / back-office     | Usuário principal                                                                   | Alto                 |
 | Motoristas                      | Usuários em campo                                                                   | Alto                 |
 | Companhias aéreas contratantes  | Destinatárias da prestação de contas e usuárias do cadastro de bagagens encontradas | Alto                 |
@@ -506,7 +506,7 @@ Na expansão comercial do serviço podem surgir outros custos, fora do escopo de
 
 - MVP implantado e disponível até 7 de dezembro de 2026.
 
-- Extração automática correta de, no mínimo, 90% dos campos obrigatórios do BDO em amostra de documentos reais.
+- Leitura automática correta de, no mínimo, 90% dos campos obrigatórios do BDO a partir do telex do WorldTracer, em amostra de BDOs reais anonimizados.
 
 - Cem por cento das entregas realizadas no piloto encerradas com comprovante registrado, contendo foto, recebedor, data, hora e geolocalização.
 
@@ -518,7 +518,7 @@ Na expansão comercial do serviço podem surgir outros custos, fora do escopo de
 
 - Índice de satisfação superior a 80% entre os usuários no teste de aceitação.
 
-- Execução completa do piloto sem qualquer desembolso, mantendo o custo de licenças e de infraestrutura em R\$ 0,00.
+- Custos de hospedagem, domínio e e-mail mantidos em até R\$ 62,36 por mês durante o projeto, sem custo de licenças de software.
 
 ### 3.14 GOVERNANÇA E AUTORIDADE
 
@@ -538,7 +538,7 @@ Na expansão comercial do serviço podem surgir outros custos, fora do escopo de
 
 A aprovação deste documento representa a autorização formal para o início do projeto, considerando os objetivos, escopo, entregas, premissas, restrições, riscos e demais condições apresentadas neste documento.
 
-**Patrocinador:** Inácio Barros Brito
+**Patrocinador:** Inácio Brito (Mile Hub)
 
 Assinatura: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
