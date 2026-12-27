@@ -93,3 +93,4 @@ seguido de **Requisito(s) relacionado(s)** e **Critérios de aceite**.
 | HU36 | Consultar bagagens encontradas, emitir a ficha e buscar a etiqueta no país | Administrador / Funcionário da companhia aérea | RF29, RD20, RD21, RD22, RI23 | `companhia-aerea/HU36-consultar-bagagens-encontradas.md` |
 | HU37 | Encaminhar a bagagem encontrada para entrega | Administrador / Funcionário da companhia aérea / Administrador da plataforma | RF30, RD23, RI24 | `companhia-aerea/HU37-encaminhar-bagagem-para-entrega.md` |
 | HU38 | Conhecer o Milebag e pedir uma demonstração | Visitante (empresa de entrega / companhia aérea) | RF31, RI25 | `visitante/HU38-pagina-institucional.md` |
+| HU40 | Conferir a etiqueta na troca de custódia e relatório de conformidade (parte A) | Motorista / Administrador do tenant / Companhia aérea | RF34, RD26, RI27, RF30, RD20, RD23 | `companhia-aerea/HU40-conferir-etiqueta-e-relatorio-conformidade.md` |

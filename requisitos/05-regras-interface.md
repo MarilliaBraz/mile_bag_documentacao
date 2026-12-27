@@ -151,3 +151,9 @@ Regras sobre como o usuário interage com o sistema ou sobre o comportamento exi
 **Descrição:** A página inicial tem um cabeçalho fixo com a marca, "Entrar" e "Pedir demonstração", visíveis em toda a rolagem a partir de 360 px de largura. As seções seguem uma linha que leva a mala da esteira do aeroporto até a porta do passageiro, avançando com a rolagem: o problema, a jornada (registro na companhia, encaminhamento, motorista, acompanhamento pelo passageiro, comprovante e fechamento, cada parada com uma tela do app), para quem é (empresa de entrega e companhia aérea, em abas no celular), os diferenciais, como começar e o pedido de demonstração, onde a mala chega com o selo "Entregue". Visual escuro com as cores do app; animações desligadas com a preferência de movimento reduzido; textos em pt, es e en; aviso de uso dos dados do formulário no rodapé.
 
 **Origem:** Definida em sessão de trabalho de 2026-10-30 (RF31).
+
+## RI27 — Conferência da etiqueta
+
+**Descrição:** O quadro de malas da retirada e da entrega mostra uma linha por mala, com a etiqueta do BDO, o botão "Ler código de barras", o campo para digitar o número e "Não consigo ler a etiqueta". O número lido vai para a mala que o espera, em qualquer ordem. Etiqueta diferente aparece nas cores de erro, sempre com texto, mostrando a esperada e a lida, com a escolha do motivo ou "Ler de novo". Sem câmera ou sem permissão, a digitação continua disponível. Sem internet, o quadro usa a cópia guardada no aparelho (só números de BDO e de etiqueta); sem cópia, não aparece e não bloqueia a etapa. A ficha da companhia tem "Conferência da etiqueta" no quadro da entrega.
+
+**Origem:** Definida em sessão de trabalho de 2026-12-26, a partir das respostas da ANAC aos pedidos de informação e dos guias públicos da IATA sobre a Resolução 753.
